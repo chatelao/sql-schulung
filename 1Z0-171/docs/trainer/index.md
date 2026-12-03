@@ -106,4 +106,5 @@ Fällt eine Person wegen Projekt-/Kundenterminen aus, nutzt sie den **Nachhol-Pf
 ## Weiterführend im Trainer-Bereich
 - [Technik- & Raum-Checkliste Hybrid (3 vor Ort + 3 Teams)](hybrid-raum-checkliste.md)
 - [Sitzungspläne & Hybrid-Moderation (Phasen 1–10)](sitzungsplaene.md)
+- [Lektionsplanung 2027 (Donnerstag, 08:00 Uhr, ab CP-1)](lektionsplanung-2027.md)
 - [Hybrid-Foliendeck (Marp, Phasen 1–10)](../slides/phase-01-10-overview.md)
