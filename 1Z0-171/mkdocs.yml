@@ -30,6 +30,7 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.code.annotate
     - content.tabs.link
 
 markdown_extensions:
@@ -47,6 +48,17 @@ markdown_extensions:
   - tables
   - attr_list
   - def_list
+  - md_in_html
+  - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/phase1-variants.css
+
+extra_javascript:
+  - javascripts/phase1-gamify.js
 
 nav:
   - Start: index.md
@@ -62,6 +74,11 @@ nav:
       - Modernes HR Schema (Überblick): schemas/hr-schema.md
   - 200-Lektionen-Lehrbuch:
       - "Phase 1 (L001–L020): Grundlagen & SELECT": phases/phase-01-foundations.md
+      - "Phase 1a (Review): ☕ Kaffeetisch & Notizbuch": phases/phase-01a.md
+      - "Phase 1b (Review): 🛠️ SQL-Werkstatt (Karten & Tabs)": phases/phase-01b.md
+      - "Phase 1c (Review): 🎮 SQL-Questbook (Gamification & XP)": phases/phase-01c.md
+      - "Phase 1d (Review): 🧠 Predict–Run–Aha! (Coach-Dialog)": phases/phase-01d.md
+      - "Phase 1e (Review): 🔍 Detektei SCOTT & HR (Fallakten)": phases/phase-01e.md
       - "Phase 2 (L021–L042): Filtern, Sortieren & Variables": phases/phase-02-filtering-sorting.md
       - "Phase 3 (L043–L068): Single-Row & Conversion Functions": phases/phase-03-functions.md
       - "Phase 4 (L069–L082): Grouping & Aggregating": phases/phase-04-aggregation.md
