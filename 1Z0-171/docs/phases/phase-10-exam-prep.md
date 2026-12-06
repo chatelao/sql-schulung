@@ -51,14 +51,30 @@ Notiere für jede falsche oder glücklich geratene Frage aus Mock Exam #1:
 - Starte im Studio den **Domain-Fokus-Drill** ([Mock / Domain-Drill ↗](https://chatelao.github.io/sql-schulung/#mock)) für diese Domains und führe die passenden Live-Beispiele noch einmal in Oracle FreeSQL / deiner PDB aus.
 - Wiederhole in `L193` alle unsicheren Karten im [Flashcard Rapid Review ↗](https://chatelao.github.io/sql-schulung/#flashcards).
 
+- **Selbstlern-Aufgabe:** Starte mit diesem SQL-Warmup (ersetze beide `XXX`, um alle Mitarbeitenden **ohne** Provision samt Abteilungsnamen anzuzeigen) und öffne anschliessend die zwei schwächsten Domains aus Mock #1 im [Flashcard-Deck](https://chatelao.github.io/sql-schulung/#flashcards):
+```sql
+SELECT e.ename
+     , d.dname
+  FROM scott.emp  e
+  XXX  scott.dept d ON e.deptno = d.deptno
+ WHERE e.comm XXX
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT e.ename
+         , d.dname
+      FROM scott.emp  e
+      JOIN scott.dept d ON e.deptno = d.deptno
+     WHERE e.comm IS NULL
+    ;
+    ```
+    Wiederhole dazu mindestens 10 Aufgaben aus dem jeweiligen `docs/labs/phase-XX-*.sql`.
+
 ---
 
 ## Mock Exam #2 & Prüfungslogistik (`L194`–`L198`)
-
-- **Selbstlern-Aufgabe:** Lückentext-Warmup (`SELECT e.ename, d.dname FROM scott.emp e ___ scott.dept d ON e.deptno = d.deptno WHERE e.comm ___`) und öffne anschliessend die zwei schwächsten Domains aus Mock #1 im [Flashcard-Deck](https://chatelao.github.io/sql-schulung/#flashcards) und übe sie bis Status „Sicher“.
-
-??? success "Musterlösung & Erklärung"
-    Wiederhole dazu mindestens 10 Aufgaben aus dem jeweiligen `docs/labs/phase-XX-*.sql`.
 
 ### `L194`–`L196` — Vollständiges Timed Mock Exam #2 (Unabhängiger 60-Fragen-Pool!)
 - **Lernziel**: Du beherrschst und nutzt das Thema dieser Lektion sicher in der Praxis. *(Bloom: Anwenden)*
@@ -85,14 +101,14 @@ Starte **[Mock Exam #2 ↗](https://chatelao.github.io/sql-schulung/#mock/exam-2
 - Führe den Pearson/Oracle-Systemcheck für Online-Proctoring exakt auf dem Computer, mit der Webcam und im Netzwerk aus, die du am Prüfungstag nutzt.
 - Räume deinen Schreibtisch vollständig frei (nur ein gültiger amtlicher Lichtbildausweis ist erlaubt).
 
----
-
-## Identical Checkpoint #5 — Final Graduation (`L199`–`L200`)
-
 - **Selbstlern-Aufgabe:** Gehe die Proctoring-Checkliste durch: Lichtbildausweis, Systemtest (`OnVUE`/Oracle), ruhiger Raum, leere Schreibtischoberfläche.
 
 ??? success "Musterlösung & Erklärung"
     Plane den Systemtest mindestens 48 Stunden vor dem Prüfungstermin ein.
+
+---
+
+## Identical Checkpoint #5 — Final Graduation (`L199`–`L200`)
 
 ### `L199` — Identical Checkpoint #5 (Abschlusslauf + Answer Key freigeschaltet!)
 - **Lernziel**: Du beherrschst und nutzt das Thema dieser Lektion sicher in der Praxis. *(Bloom: Bewerten)*
@@ -110,12 +126,12 @@ Starte **[Mock Exam #2 ↗](https://chatelao.github.io/sql-schulung/#mock/exam-2
 - Exportiere dein finales Lernportfolio (`.json` und `.md`).
 - **Wie geht es nach `1Z0-171` weiter?** Starte direkt im Aufbau-Modul **[Advanced Oracle SQL (`A001`–`A060`)](../advanced/modul-01-hierarchies.md)** (Hierarchien, Regex, JSON, XML, Window Functions, `MATCH_RECOGNIZE`).
 
----
-
 - **Selbstlern-Aufgabe:** Exportiere dein finales `CP-0 → CP-5` Portfolio (`.json` + `.md`) und starte optional mit [Advanced SQL (`A001–A060`)](../advanced/modul-01-hierarchies.md).
 
 ??? success "Musterlösung & Erklärung"
     Herzlichen Glückwunsch zum Abschluss des 200-Lektionen-Curriculums!
+
+---
 
 ### Visuelle Orientierung: Prüfungsstrategie & Blind-Spot-Matrix
 

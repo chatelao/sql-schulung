@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft pädagogische Mindeststandards in 1Z0-171/docs/phases/*.md und advanced/docs/modul-*.md:
 - Jede ### `Lxxx`- bzw. `Axxx`-Lektion hat ein Lernziel mit Bloom-Stufe *(Bloom: ...)* und eine ??? success Musterlösung
-- Jede Phase hat >= 3 Mermaid-Diagramme mit Alt-Text, Lückentext-Fading (___), Gemischtes Training, Hybrid-Paaraufgaben und Praxis-Transfer
+- Jede Phase hat >= 3 Mermaid-Diagramme mit Alt-Text, Lückentext-Fading (XXX / ___), Gemischtes Training, Hybrid-Paaraufgaben und Praxis-Transfer
 - Alle 60 Advanced-Lektionen (A001..A060) sind vorhanden"""
 import glob, re, sys
 
@@ -20,8 +20,8 @@ for f in sorted(glob.glob("1Z0-171/docs/phases/phase-*.md")):
         errs.append(f"{name}: Weniger als 3 Mermaid-Diagramme ({s.count('```mermaid')})")
     if "*Alt-Text:" not in s:
         errs.append(f"{name}: Fehlender Alt-Text für Diagramme")
-    if "___" not in s:
-        errs.append(f"{name}: Keine Lückentext-Fading-Aufgabe (___)")
+    if "XXX" not in s and "___" not in s:
+        errs.append(f"{name}: Keine Lückentext-Fading-Aufgabe (XXX / ___)")
     if "## Gemischtes Training" not in s:
         errs.append(f"{name}: Fehlendes Gemischtes Training")
     if "## Hybrid-Paaraufgaben" not in s:

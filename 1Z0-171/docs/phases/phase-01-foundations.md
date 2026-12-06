@@ -15,7 +15,8 @@
   1. Lies den [Selbststudium-Leitfaden](../getting-started/self-study-guide.md) (10 Min.).
   2. Öffne **[`CP-0`](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0)** und beantworte die 22 Fragen + 3 SQL Tasks (25–30 Min.).
   3. Schätze in Teil C deine Sicherheit je Domain ein (wahrscheinlich überall `1/5`) und reiche `CP-0` ein.
-- !!! tip "Anfänger-Regel"
+
+!!! tip "Anfänger-Regel"
     Schlage während `CP-0` **nichts** nach. Raten ist ausdrücklich erwünscht (erwarteter Score: 10–25 %). So siehst du bis `CP-5` deinen echten Wissenszuwachs.
 
 - **Selbstlern-Aufgabe:** Öffne [CP-0 im Interactive Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0), bearbeite alle 22 Fragen **ohne Nachschlagen** und bewerte in Part C deine Sicherheit (1–5).
@@ -27,17 +28,15 @@
 - **Lernziel**: Du wertest deine Start-Prozentsätze aus und legst dein persönliches Wochenpensum fest. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L002`](https://chatelao.github.io/sql-schulung/#curriculum/L002) · [`CP-0` Reflexion](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0)
 - **Selbstlern-Aufgabe**:
-  1. Fülle die 4 Reflexionsfragen direkt unter `CP-0` aus und exportiere einen ersten Snapshot als JSON/Markdown.
-  2. Entscheide dich anhand des [200-Lektionen-Zeitplans](../getting-started/lesson-schedule.md) für 6, 10 oder 40 Lektionen pro Woche.
+  1. Fülle die 4 Reflexionsfragen direkt unter `CP-0` aus und exportiere deinen Snapshot (`.json`).
+  2. Notiere die **2 Domains** mit der größten Differenz zwischen Confidence und Score und wähle im [200-Lektionen-Zeitplan](../getting-started/lesson-schedule.md) `6`, `10` oder `40` Lektionen pro Woche.
+
+??? success "Musterlösung & Erklärung"
+    Typische Einsteiger-Lücke: `NULL`-Logik (`WHERE col = NULL`) und `GROUP BY`-Regeln. Dein Reflexions-Log bleibt im Studio gespeichert.
 
 ---
 
 ## Relational Foundations (`L003`–`L008`)
-
-- **Selbstlern-Aufgabe:** Exportiere nach `CP-0` deinen Snapshot (`.json`) und notiere die 2 Domains mit der grössten Differenz zwischen Confidence und Score.
-
-??? success "Musterlösung & Erklärung"
-    Typische Einsteiger-Lücke: `NULL`-Logik (`WHERE col = NULL`) und `GROUP BY`-Regeln. Dein Reflexions-Log bleibt im Studio gespeichert.
 
 ### `L003` — Warum Spreadsheets an Grenzen stoßen
 - **Lernziel**: Du erklärst, warum relationale Datenbanken Daten auf mehrere verknüpfte Tabellen aufteilen statt in einer einzigen Excel-Liste zu speichern. *(Bloom: Analysieren)*
@@ -60,7 +59,14 @@
 - **Lernziel**: Du identifizierst Tables, Rows (Tupel), Columns (Attribute) und Primary Keys anhand von `SCOTT.DEPT`. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L004`](https://chatelao.github.io/sql-schulung/#curriculum/L004) · [SQL Ref: Database Objects](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Database-Objects.html)
 - **Konzept**: Eine **Table** ist wie ein Aktenschrank für genau eine Objektart (z. B. `DEPT` für Abteilungen). Jede **Row** (Zeile) ist ein konkreter Datensatz, jede **Column** (Spalte) ein Merkmal (`deptno`, `dname`, `loc`). Der **Primary Key (PK)** ist die eindeutige ID jeder Zeile: Er darf **niemals doppelt** vorkommen und **niemals `NULL`** (leer) sein.
-- **Beispiel (`SCOTT.DEPT`)**: `DEPTNO` (`10, 20, 30, 40`) ist der Primary Key; `EMPNO` (`7369`..`7934`) ist der Primary Key in `SCOTT.EMP`.
+- **Beispiel (`SCOTT.DEPT` — direkt ausführbar)**:
+  ```sql
+  SELECT deptno
+       , dname
+       , loc
+    FROM scott.dept
+  ;
+  ```
 - **Selbstlern-Aufgabe**: Prüfe die Datentabelle in [`SCOTT/TIGER`](../schemas/scott-tiger.md): Warum taugt `ENAME` in `SCOTT.EMP` **nicht** als Primary Key, auch wenn aktuell alle 14 Namen verschieden sind?
 
 ??? success "Musterlösung & Erklärung"
@@ -70,6 +76,13 @@
 - **Lernziel**: Du verstehst, wie ein Foreign Key (FK) zwei Tabellen über einen Primary Key verbindet und ungültige Verweise verhindert. *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L005`](https://chatelao.github.io/sql-schulung/#curriculum/L005) · [SQL Ref: constraint](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/constraint.html)
 - **Konzept**: `EMP.DEPTNO` ist ein **Foreign Key (FK)**, der auf den Primary Key `DEPT.DEPTNO` zeigt. Oracle garantiert dadurch **Referential Integrity**: Du kannst in `EMP` keinen Mitarbeiter mit `deptno = 99` anlegen, solange `99` nicht in `DEPT` existiert.
+- **Beispiel**:
+  ```sql
+  SELECT ename
+       , deptno
+    FROM scott.emp
+  ;
+  ```
 - **Selbstlern-Aufgabe**: Schau in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows): Welche zweite Spalte in `EMP` verweist ebenfalls auf einen Mitarbeiter in derselben Tabelle (`EMPNO`)?
 
 ??? success "Musterlösung & Erklärung"
@@ -84,6 +97,8 @@
 erDiagram
     DEPT ||--o{ EMP : "hat Mitarbeiter"
 ```
+*Alt-Text: ER-Diagramm der 1:M-Beziehung zwischen SCOTT.DEPT (genau eins) und SCOTT.EMP (null, ein oder viele).*
+
   - `||` (links bei `DEPT`): **genau ein** Department.
   - `o{` (rechts bei `EMP`, der „Krähenfuß“ / Crow's Foot): **null, ein oder viele** Employees.
 - **Selbstlern-Aufgabe**: Im [`HR`-ERD](../schemas/hr-schema.md#entity-relationship-diagram-erd) steht `LOCATIONS ||--o{ DEPARTMENTS`. Was bedeutet das fachlich?
@@ -98,13 +113,24 @@ erDiagram
   - **Entity** (Rechteck im ERD) → **Table** in `FROM dept`
   - **Attribute** (Eigenschaft im Rechteck) → **Column** in `SELECT dname, loc` / `WHERE`
   - **Relationship** (Linie mit Krähenfuß) → **Join Condition** (`ON e.deptno = d.deptno`)
-- !!! warning "1Z0-171 Exam Trap"
+
+!!! warning "1Z0-171 Exam Trap"
     Verwechsle **Entity** und **Attribute** nicht mit einzelnen Zeilen: Eine **Row** ist eine *Instanz* einer Entity, keine Tabellenspalte.
 
-- **Selbstlern-Aufgabe:** Lückentext: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die Name und Abteilungsnummer aller Angestellten zeigt:
-```sql
-SELECT ___, ___ FROM scott.___;
-```
+- **Beispiel (`SCOTT.DEPT`)**:
+  ```sql
+  SELECT dname
+       , loc
+    FROM scott.dept
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die Name (`ename`) und Abteilungsnummer (`deptno`) aller Angestellten in `emp` zeigt:
+  ```sql
+  SELECT XXX
+       , XXX
+    FROM scott.XXX
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -141,36 +167,101 @@ SELECT ___, ___ FROM scott.___;
 - **Schritte**:
   - **Variante A**: Verbinde VS Code / SQL Developer oder `sqlcl` mit `FREEPDB1` / `PDB_TRAINING` (siehe [Variante A Setup](../getting-started/variant-a-inhouse.md)).
   - **Variante B**: Melde dich bei [freesql.com](https://freesql.com/) an oder klicke oben auf **Phase 1 in FreeSQL öffnen ↗**.
-
-- **Selbstlern-Aufgabe:** Führe den Smoke-Test `SELECT COUNT(*) FROM scott.emp;` in deiner gewählten Umgebung (Variante A oder FreeSQL) aus.
+- **Beispiel (Smoke-Test auf `scott.dept`)**:
+  ```sql
+  SELECT COUNT(*)
+    FROM scott.dept
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe analog die Anzahl der Zeilen in `scott.emp` (setze `emp` für `XXX` ein):
+  ```sql
+  SELECT COUNT(*)
+    FROM scott.XXX
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.emp
+    ;
+    ```
     Erwartete Ausgabe: `14`. Wenn du `ORA-00942` erhältst, fehlt das `scott.`-Präfix oder der `GRANT SELECT`.
 
-### `L010` — Dein erstes `SELECT *` & `DESCRIBE`
-- **Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
-- **Studio-Link**: [Tracker `L010`](https://chatelao.github.io/sql-schulung/#curriculum/L010) · [SQL Ref: SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
+### `L010a` — Tabellenstruktur prüfen mit `DESCRIBE`
+- **Lernziel**: Du inspizierst Spaltennamen, Nullability und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+- **Studio-Link**: [Tracker `L010`](https://chatelao.github.io/sql-schulung/#curriculum/L010) · [SQL Ref: DESCRIBE (SQL*Plus)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html)
 - **Beispiel**:
   ```sql
   DESCRIBE scott.dept;
-  SELECT * FROM scott.dept;
   ```
-  **Erwartete Ausgabe**: 4 Zeilen (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
-- **Selbstlern-Aufgabe**: Führe `DESCRIBE scott.emp;` und `SELECT * FROM scott.emp;` aus. Wie viele Zeilen und wie viele Spalten hat `SCOTT.EMP`?
+  **Erwartete Ausgabe**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) samt Datentyp.
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Inspiziere die Struktur von `scott.emp` (ersetze `XXX` durch `emp`). Wie viele Spalten besitzt `SCOTT.EMP`?
+  ```sql
+  DESCRIBE scott.XXX;
+  ```
 
 ??? success "Musterlösung & Erklärung"
-    `14` Zeilen und `8` Spalten (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+    ```sql
+    DESCRIBE scott.emp;
+    ```
+    `8` Spalten (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+### `L010b` — Alle Zeilen und Spalten abrufen mit `SELECT *`
+- **Lernziel**: Du fragst sämtliche Zeilen und Spalten einer Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
+- **Studio-Link**: [Tracker `L010`](https://chatelao.github.io/sql-schulung/#curriculum/L010) · [SQL Ref: SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
+- **Beispiel**:
+  ```sql
+  SELECT *
+    FROM scott.dept
+  ;
+  ```
+  **Erwartete Ausgabe**: 4 Zeilen (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Frage alle Daten aus `scott.emp` ab (ersetze `XXX` durch `emp`). Wie viele Zeilen liefert die Query?
+  ```sql
+  SELECT *
+    FROM scott.XXX
+  ;
+  ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT *
+      FROM scott.emp
+    ;
+    ```
+    Liefert **14 Zeilen** mit jeweils 8 Spalten.
 
 ### `L011` — `ORA-`-Fehlermeldungen gelassen lesen
 - **Lernziel**: Du erkennst die häufigsten Einsteiger-Fehler `ORA-00942` und `ORA-00904` und behebst sie gezielt. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L011`](https://chatelao.github.io/sql-schulung/#curriculum/L011) · [ORA-Fehler-Lexikon](../cheatsheets/ora-errors.md)
-- **Selbstlern-Aufgabe (Fehler absichtlich provozieren!)**:
-  1. Führe `SELECT * FROM scott.empp;` aus → Lies den genauen Fehlertext.
-  2. Führe `SELECT enmae FROM scott.emp;` aus → Lies den genauen Fehlertext.
+- **Beispiel 1 (`ORA-00942` provozieren & verstehen)**:
+  ```sql
+  SELECT *
+    FROM scott.empp
+  ;
+  ```
+- **Beispiel 2 (`ORA-00904` provozieren & verstehen)**:
+  ```sql
+  SELECT enmae
+    FROM scott.emp
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Repariere den fehlerhaften Tabellen- und Spaltennamen in einer lauffähigen Abfrage auf `scott.emp`:
+  ```sql
+  SELECT XXX
+    FROM scott.XXX
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
-    1. `ORA-00942: table or view does not exist` → Tabellenname oder Schema-Prefix falsch.
-    2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname falsch geschrieben.
+    1. `ORA-00942: table or view does not exist` → `scott.empp` korrigieren zu `scott.emp`.
+    2. `ORA-00904: "ENMAE": invalid identifier` → `enmae` korrigieren zu `ename`.
+    ```sql
+    SELECT ename
+      FROM scott.emp
+    ;
+    ```
 
 ### `L012` — Einstieg in das `HR`-Schema
 - **Lernziel**: Du skalierst von `SCOTT` auf das größere `HR`-Schema und begrenzt erste Ausgaben. *(Bloom: Anwenden)*
@@ -186,14 +277,24 @@ SELECT ___, ___ FROM scott.___;
   ;
   ```
   **Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
-- **Selbstlern-Aufgabe**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Schreibe die passende `SELECT`-Abfrage.
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Ersetze `XXX` durch `departments`:
+  ```sql
+  SELECT *
+    FROM hr.XXX
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
-    `SELECT * FROM hr.departments;` liefert **27 Zeilen**.
+    ```sql
+    SELECT *
+      FROM hr.departments
+    ;
+    ```
+    Liefert **27 Zeilen**.
 
 ---
 
-## Projections, Arithmetic & `NULL` (`L013`–`L016`)
+## Projections, Arithmetic & `NULL` (`L013`–`L016b`)
 
 ### `L013` — Bestimmte Spalten auswählen (Projection)
 - **Lernziel**: Du wählst gezielt benötigte Spalten aus statt `SELECT *` zu verwenden. *(Bloom: Anwenden)*
@@ -208,7 +309,14 @@ SELECT ___, ___ FROM scott.___;
   ;
   ```
   **Erwartete Ausgabe**: 14 Zeilen, aber nur noch 4 statt 8 Spalten.
-- **Selbstlern-Aufgabe**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus.
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus:
+  ```sql
+  SELECT XXX
+       , XXX
+       , XXX
+    FROM hr.jobs
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -217,8 +325,8 @@ SELECT ___, ___ FROM scott.___;
          , max_salary
       FROM hr.jobs
     ;
-    -- 19 Zeilen
     ```
+    Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 ### `L014` — Arithmetische Ausdrücke (`+`, `-`, `*`, `/`)
 - **Lernziel**: Du berechnest abgeleitete Werte direkt in der `SELECT`-Liste, ohne die Tabelle zu verändern. *(Bloom: Anwenden)*
@@ -233,11 +341,13 @@ SELECT ___, ___ FROM scott.___;
   ;
   ```
   **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
-
-- **Selbstlern-Aufgabe:** Lückentext: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus einen einmaligen Bonus von `500`:
-```sql
-SELECT ename, sal * ___ + ___ AS jahrespaket FROM scott.emp;
-```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus einen einmaligen Bonus von `500`:
+  ```sql
+  SELECT ename
+       , sal * XXX + XXX AS jahrespaket
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -251,20 +361,39 @@ SELECT ename, sal * ___ + ___ AS jahrespaket FROM scott.emp;
 ### `L015` — Operator Precedence (Punkt vor Strich)
 - **Lernziel**: Du wendest Oracles Auswertungsreihenfolge (`*`, `/` vor `+`, `-`) und Klammern korrekt an. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L015`](https://chatelao.github.io/sql-schulung/#curriculum/L015) · [SQL Ref: About SQL Operators](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/About-SQL-Operators.html)
-- **Selbstlern-Aufgabe**: Sage für `SMITH` (`sal = 800`) das Ergebnis beider Ausdrücke voraus, bevor du sie ausführst:
-  1. `sal + 200 * 12`
-  2. `(sal + 200) * 12`
+- **Beispiel**:
+  ```sql
+  SELECT ename
+       , sal + 100 * 12 AS mit_einmalbonus
+       , (sal + 100) * 12 AS mit_monatsplus
+    FROM scott.emp
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sage für `SMITH` (`sal = 800`) das Ergebnis beider Ausdrücke voraus und setze dann `200` für `XXX` ein:
+  ```sql
+  SELECT ename
+       , sal + XXX * 12 AS ohne_klammern
+       , (sal + XXX) * 12 AS mit_klammern
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     1. `800 + 2400 = 3200` (Multiplikation bindet stärker!)
     2. `1000 * 12 = 12000` (Klammern erzwingen Addition zuerst).
+    ```sql
+    SELECT ename
+         , sal + 200 * 12 AS ohne_klammern
+         , (sal + 200) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
 
-### `L016` — Die goldene Regel für `NULL`
+### `L016a` — Die goldene Regel für `NULL` in der Arithmetik
 - **Lernziel**: Du unterscheidest `NULL` (unbekannt/leer) sauber von `0` und weißt, warum Arithmetik mit `NULL` immer `NULL` ergibt. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L016`](https://chatelao.github.io/sql-schulung/#curriculum/L016) · [SQL Ref: Nulls](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html)
 - **Beispiel**:
   ```sql
-  -- Achte genau auf SMITH vs. ALLEN vs. TURNER!
   SELECT ename
        , sal
        , comm
@@ -276,17 +405,55 @@ SELECT ename, sal * ___ + ___ AS jahrespaket FROM scott.emp;
   - `SMITH`: `sal = 800`, `comm = NULL` → `total_pay = NULL`
   - `ALLEN`: `sal = 1600`, `comm = 300` → `total_pay = 1900`
   - `TURNER`: `sal = 1500`, `comm = 0` → `total_pay = 1500`
-- !!! warning "1Z0-171 Exam Trap"
+
+!!! warning "1Z0-171 Exam Trap"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt `NULL`!
 
----
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe denselben Effekt in `hr.employees`: Ersetze `XXX` durch `commission_pct` und beobachte, bei welchen Mitarbeitenden das Ergebnis `NULL` wird:
+  ```sql
+  SELECT first_name
+       , last_name
+       , salary
+       , commission_pct
+       , salary + salary * XXX AS gesamt_test
+    FROM hr.employees
+   FETCH FIRST 10 ROWS ONLY
+  ;
+  ```
 
-## Aliases, Concatenation, `DISTINCT` & `DUAL` (`L017`–`L020`)
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * commission_pct AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+    Da `commission_pct` bei Mitarbeitenden ohne Provision `NULL` ist, wird der gesamte Ausdruck `salary + salary * commission_pct` ebenfalls `NULL`!
 
-- **Selbstlern-Aufgabe:** Lückentext: Berechne `sal + comm` in `scott.emp` so, dass `NULL` bei `comm` als `0` gezählt wird:
-```sql
-SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
-```
+### `L016b` — `NULL` sicher durch einen Standardwert ersetzen mit `NVL`
+- **Lernziel**: Du schützt arithmetische Berechnungen mit `NVL(spalte, ersatzwert)` vor unerwarteten `NULL`-Ergebnissen. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L016`](https://chatelao.github.io/sql-schulung/#curriculum/L016) · [SQL Ref: NVL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html)
+- **Beispiel (`NVL` isoliert)**:
+  ```sql
+  SELECT ename
+       , comm
+       , NVL(comm, 0) AS comm_sicher
+    FROM scott.emp
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne `sal + comm` in `scott.emp` so, dass `NULL` bei `comm` als `0` gezählt wird:
+  ```sql
+  SELECT ename
+       , sal
+       , comm
+       , sal + XXX(comm, 0) AS gesamt
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -299,63 +466,145 @@ SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
     ```
     Ohne `NVL` liefert `sal + comm` für 10 von 14 Mitarbeitenden `NULL`!
 
-### `L017` — Column Aliases (`AS` vs. `"Double Quotes"`)
-- **Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+---
+
+## Aliases, Concatenation, `DISTINCT` & `DUAL` (`L017a`–`L020b`)
+
+### `L017a` — Column Aliases mit `AS`
+- **Lernziel**: Du benennst Ausgabespalten mit `AS` lesbar um und kennst die automatische Großschreibung. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L017`](https://chatelao.github.io/sql-schulung/#curriculum/L017)
 - **Beispiel**:
   ```sql
   SELECT ename AS employee_name
-       , sal * 12 "Annual Salary"
+       , sal * 12 AS annual_sal
     FROM scott.emp
   ;
   ```
-- !!! warning "1Z0-171 Exam Trap"
-    Aliases ohne Anführungszeichen werden automatisch `UPPERCASE` (`EMPLOYEE_NAME`). Leerzeichen, Sonderzeichen oder erhaltene Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
-
-- **Selbstlern-Aufgabe:** Welcher Unterschied besteht zwischen `AS jahres_gehalt` und `AS "Jahres Gehalt"`?
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Benenne in `scott.emp` die Spalte `ename` mit `mitarbeiter` und `sal * 12` mit `jahres_gehalt` um:
+  ```sql
+  SELECT ename AS XXX
+       , sal * 12 AS XXX
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
-    `AS jahres_gehalt` wird im Ergebnis zu `JAHRES_GEHALT` (Grossbuchstaben). Doppelte Anführungszeichen `"Jahres Gehalt"` erzwingen exakte Gross-/Kleinschreibung und erlauben Leerzeichen.
+    ```sql
+    SELECT ename AS mitarbeiter
+         , sal * 12 AS jahres_gehalt
+      FROM scott.emp
+    ;
+    ```
+    Aliases ohne Anführungszeichen werden im Ergebnis automatisch zu Großbuchstaben (`MITARBEITER`, `JAHRES_GEHALT`).
 
-### `L018` — Concatenation (`||`), Literals & Alternative Quotes (`q'[...]'`)
-- **Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+### `L017b` — Leerzeichen & Schreibweise mit `"Double Quotes"`
+- **Lernziel**: Du verwendest doppelte Anführungszeichen (`"..."`) gezielt für Aliase mit Leerzeichen oder exakter Groß-/Kleinschreibung. *(Bloom: Analysieren)*
+- **Studio-Link**: [Tracker `L017`](https://chatelao.github.io/sql-schulung/#curriculum/L017)
+
+!!! warning "1Z0-171 Exam Trap"
+    Aliases ohne Anführungszeichen werden automatisch `UPPERCASE`. Leerzeichen, Sonderzeichen oder erhaltene Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
+
+- **Beispiel**:
+  ```sql
+  SELECT ename AS "Employee Name"
+       , sal * 12 AS "Annual Salary"
+    FROM scott.emp
+  ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Vergib für `sal * 12` den exakten Spaltentitel `"Jahres Gehalt"` (mit Leerzeichen und Großbuchstaben):
+  ```sql
+  SELECT ename AS "Mitarbeiter"
+       , sal * 12 AS "XXX"
+    FROM scott.emp
+  ;
+  ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "Jahres Gehalt"
+      FROM scott.emp
+    ;
+    ```
+    Doppelte Anführungszeichen erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen im Spaltentitel.
+
+### `L018a` — Concatenation (`||`) & Textliterale
+- **Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L018`](https://chatelao.github.io/sql-schulung/#curriculum/L018) · [SQL Ref: Concatenation Operator](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html)
 - **Beispiel**:
   ```sql
   SELECT ename || ' works as a ' || job AS summary
     FROM scott.emp
   ;
+  ```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und prüfe vorab: Was liefert `'Hello ' || NULL || 'World'`? (Tipp: Vergleiche mit `L016a`!)
+  ```sql
+  SELECT 'Hello ' || XXX || 'World' AS greeting
+    FROM dual
+  ;
+  ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 'Hello ' || NULL || 'World' AS greeting
+      FROM dual
+    ;
+    ```
+    Ergebnis: `'Hello World'`! Anders als Arithmetik (`+`) ignoriert der Verkettungsoperator `||` ein `NULL` und behandelt es wie einen leeren String.
+
+### `L018b` — Alternative Quote Operator (`q'[...]'`)
+- **Lernziel**: Du verwendest `q'[...]'`, um Apostrophe sicher in Textliteralen unterzubringen. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L018`](https://chatelao.github.io/sql-schulung/#curriculum/L018) · [SQL Ref: Text Literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html)
+- **Beispiel**:
+  ```sql
   SELECT q'[Department's Name: ]' || dname AS label
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe**: Was liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? (Tipp: Vergleiche mit `L016`!)
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Erzeuge mit `q'[...]'` für jeden Mitarbeiter in `scott.emp` den Text `Employee's Name: SMITH`:
+  ```sql
+  SELECT q'[Employee's Name: ]' || XXX AS emp_label
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
-    `'Hello World'`! Anders als Arithmetik (`+`) ignoriert der Verkettungsoperator `||` ein `NULL` und behandelt es wie einen leeren String.
+    ```sql
+    SELECT q'[Employee's Name: ]' || ename AS emp_label
+      FROM scott.emp
+    ;
+    ```
+    Statt `[...]` funktionieren als Begrenzer auch `(...)`, `{...}` oder `!...!`.
 
 ### `L019` — Duplikate entfernen mit `DISTINCT`
 - **Lernziel**: Du entfernst doppelte Ergebniszeilen und kennst die Syntaxregeln von `DISTINCT`. *(Bloom: Erinnern)*
 - **Studio-Link**: [Tracker `L019`](https://chatelao.github.io/sql-schulung/#curriculum/L019)
-- **Beispiel**:
+- **Beispiel 1 (Eine Spalte — liefert 3 Zeilen: `10`, `20`, `30`)**:
   ```sql
   SELECT DISTINCT deptno
     FROM scott.emp
   ;
-  -- 3 Zeilen (10, 20, 30)
+  ```
+- **Beispiel 2 (Zwei Spalten kombiniert — liefert 9 eindeutige Paare)**:
+  ```sql
   SELECT DISTINCT deptno
        , job
     FROM scott.emp
   ;
-  -- 9 eindeutige Paare
   ```
-- !!! warning "1Z0-171 Exam Trap"
+
+!!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **Kombination aller Spalten** und darf nur **einmal direkt nach `SELECT`** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
 
-- **Selbstlern-Aufgabe:** Lückentext: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal aus:
-```sql
-SELECT ___ deptno, job FROM scott.emp ORDER BY deptno, job;
-```
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal sortiert aus:
+  ```sql
+  SELECT XXX deptno
+       , job
+    FROM scott.emp
+   ORDER BY deptno
+       , job
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -368,18 +617,46 @@ SELECT ___ deptno, job FROM scott.emp ORDER BY deptno, job;
     ```
     `DISTINCT` gilt immer für die gesamte Spaltenkombination (`9 Zeilen`).
 
-### `L020` — Die `DUAL`-Tabelle & Phase-1-Review
-- **Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+### `L020a` — Einmalige Berechnungen mit `DUAL`
+- **Lernziel**: Du nutzt die Ein-Zeilen-Tabelle `DUAL` für Berechnungen unabhängig von Benutzertabellen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L020`](https://chatelao.github.io/sql-schulung/#curriculum/L020) · [SQL Ref: Selecting from DUAL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html)
 - **Beispiel**:
   ```sql
   SELECT 24 * 60 AS mins_per_day
-       , SYSDATE
     FROM dual
   ;
   ```
   *(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;`, für `1Z0-171` bleibt `FROM dual` der Prüfungsstandard.
-- **Phase-1-Abschlussaufgabe**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeiter den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt.
+- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne mit `DUAL` die Anzahl Stunden einer Woche (`7 * 24`):
+  ```sql
+  SELECT XXX * 24 AS stunden_pro_woche
+    FROM dual
+  ;
+  ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 7 * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+    Erwartete Ausgabe: `168` in genau **1 Zeile**.
+
+### `L020b` — Aktuelles Datum mit `SYSDATE` & Phase-1-Review
+- **Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datenbankdatum ab und kombinierst alle Phase-1-Konzepte in einer Abschlussabfrage. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L020`](https://chatelao.github.io/sql-schulung/#curriculum/L020) · [SQL Ref: SYSDATE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html)
+- **Beispiel**:
+  ```sql
+  SELECT SYSDATE AS heute
+    FROM dual
+  ;
+  ```
+- **Phase-1-Abschlussaufgabe (Ersetze `XXX`)**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeiter den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt:
+  ```sql
+  SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+    FROM scott.emp
+  ;
+  ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql

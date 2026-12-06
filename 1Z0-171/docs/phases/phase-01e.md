@@ -1,4 +1,4 @@
-# Phase 1e: 🔍 Detektei SCOTT & HR — 20 Fälle in Daten (`L001`–`L020`)
+# Phase 1e: 🔍 Detektei SCOTT & HR — 25 Fälle in Daten (`L001`–`L020b`)
 
 <div class="p1-variant-theme p1-theme-e" aria-hidden="true"></div>
 
@@ -12,28 +12,28 @@
   <a href="../phase-01e/" class="is-active">1e 🔍 Detektei</a>
 </div>
 
-Willkommen in unserer kleinen **Daten-Detektei SCOTT & HR**! Als Chef-Ermittler begrüße ich dich herzlich an deinem neuen Schreibtisch. Gute SQL-Profis sind im Herzen neugierige Detektive: Sie schauen genau auf die Beweisstücke, lassen sich von `NULL` nicht hinters Licht führen und wissen immer, wo ein `ORA-`-Hinweis hindeutet.
+Willkommen in unserer **Daten-Detektei SCOTT & HR**! Als Chef-Ermittler begrüße ich dich herzlich an deinem neuen Schreibtisch. In **4 Fallakten mit 25 präzisen Einzelfällen** nehmen wir immer **genau eine einzige SQL-Funktion oder einen Befehl pro Fall** unter die Lupe.
 
-In **4 Fallakten mit 20 knackigen Fällen** lösen wir zusammen erst ein *Muster-Indiz (Lernbeispiel)* und übergeben dir direkt danach einen *leicht abgewandelten Anschlussfall*. Am Ende jeder Akte hängt ein **Spick-Poster** für deinen Schreibtisch!
+Jedes SQL-Beweisstück lässt sich **sofort 1:1 per Copy-Paste in Oracle ausführen** (immer genau ein Statement pro Box). Wo du einen Anschlussfall selbst anpassen sollst, zeigt dir **`XXX`** sofort die exakte Eingriffsstelle.
 
 **Exam Domains**: Domain 1 (*Relational Database Concepts*, 5 %) + Domain 2 Teil 1 (*Retrieving Data*, ca. 5 %) · **Schemas**: `SCOTT/TIGER` → `HR` · **Interactive Studio**: [Phase 1 Tracker](https://chatelao.github.io/sql-schulung/#curriculum/phase-1) · [FreeSQL Sandbox](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1) · [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) · [Flashcards D2](https://chatelao.github.io/sql-schulung/#flashcards/D2)
 
-<div class="p1-gamify-root" data-variant="1e" data-mode="cases" data-total="20">
+<div class="p1-gamify-root" data-variant="1e" data-mode="cases" data-total="25">
   <div class="p1-hud-top">
     <div class="p1-hud-title">🔍 Fallakten-Pinnwand (Phase 1)</div>
     <div class="p1-hud-stats">
-      <span data-p1-counter>0 / 20 Fälle gelöst</span>
+      <span data-p1-counter>0 / 25 Fälle gelöst</span>
       <span class="p1-hud-rank" data-p1-rank>Praktikant:in ☕</span>
     </div>
   </div>
-  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
     <div class="p1-progress-fill"></div>
   </div>
   <div class="p1-badges">
     <span class="p1-badge" data-requires="L001,L002">📁 Akte I: Aufnahme</span>
     <span class="p1-badge" data-requires="L003,L004,L005,L006,L007,L008">📁 Akte II: Spuren im Schema</span>
-    <span class="p1-badge" data-requires="L009,L010,L011,L012">📁 Akte III: Tatort Oracle</span>
-    <span class="p1-badge" data-requires="L013,L014,L015,L016,L017,L018,L019,L020">📁 Akte IV: Verhör & Abschluss</span>
+    <span class="p1-badge" data-requires="L009,L010a,L010b,L011,L012">📁 Akte III: Tatort Oracle</span>
+    <span class="p1-badge" data-requires="L013,L014,L015,L016a,L016b,L017a,L017b,L018a,L018b,L019,L020a,L020b">📁 Akte IV: Verhör &amp; Abschluss</span>
   </div>
   <div class="p1-hud-footer">
     <span class="p1-feedback" data-p1-feedback aria-live="polite">Stemple jede gelöste Akte ab — dein Ermittlungsstand bleibt lokal gespeichert.</span>
@@ -172,7 +172,15 @@ In **4 Fallakten mit 20 knackigen Fällen** lösen wir zusammen erst ein *Muster
 
 **Lernziel**: Du identifizierst Tables, Rows (Tupel), Columns (Attribute) und Primary Keys anhand von `SCOTT.DEPT`. *(Bloom: Analysieren)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**: In der **Table** `SCOTT.DEPT` bildet jede **Row** eine Abteilung und jede **Column** ein Merkmal (`DEPTNO`, `DNAME`, `LOC`). Der **Primary Key (PK)** `DEPTNO` (`10, 20, 30, 40`) ist der unverwechselbare Fingerabdruck: ==niemals doppelt, niemals `NULL`==.
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT deptno
+     , dname
+     , loc
+  FROM scott.dept
+;
+```
+Der **Primary Key (PK)** `DEPTNO` (`10, 20, 30, 40`) ist der unverwechselbare Fingerabdruck: ==niemals doppelt, niemals `NULL`==.
 
 **📝 Dein Anschlussfall**: Schau ins Beweisstück [`SCOTT/TIGER`](../schemas/scott-tiger.md#emp-14-rows): Alle 14 Namen (`ENAME`) sind dort aktuell einmalig. Warum darf der Personalchef `ENAME` trotzdem **nicht** zum Primary Key machen?
 
@@ -202,7 +210,14 @@ In **4 Fallakten mit 20 knackigen Fällen** lösen wir zusammen erst ein *Muster
 
 **Lernziel**: Du verstehst, wie ein Foreign Key (FK) zwei Tabellen über einen Primary Key verbindet und ungültige Verweise verhindert. *(Bloom: Verstehen)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**: Die Spalte `EMP.DEPTNO` ist ein **Foreign Key (FK)** auf `DEPT.DEPTNO`. Dank **Referential Integrity** lehnt Oracle jeden Falschverweis (z. B. `deptno = 99`) sofort ab, solange Abteilung `99` in `DEPT` nicht existiert.
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , deptno
+  FROM scott.emp
+;
+```
+Die Spalte `EMP.DEPTNO` ist ein **Foreign Key (FK)** auf `DEPT.DEPTNO`. Dank **Referential Integrity** lehnt Oracle jeden Falschverweis (z. B. `deptno = 99`) sofort ab.
 
 **📝 Dein Anschlussfall**: In der Akte [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows) existiert eine zweite Foreign-Key-Spalte, die nicht auf `DEPT`, sondern zurück in *dieselbe* Tabelle `EMP` (`EMPNO`) verweist. Welche Spalte ist es, und wer ist damit der Chef von `SMITH`?
 
@@ -270,7 +285,7 @@ erDiagram
 !!! warning "1Z0-171 Exam Trap"
     Verwechsle **Entity** und **Attribute** nicht mit einzelnen Zeilen: Eine **Row** ist eine *Instanz* einer Entity, keine Tabellenspalte!
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**: **Entity** (`DEPT`) → Table (`FROM scott.dept`); **Attribute** (`dname`, `loc`) → Columns (`SELECT dname, loc`); **Relationship** → Join (`ON ...`).
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT dname
      , loc
@@ -278,11 +293,11 @@ SELECT dname
 ;
 ```
 
-**📝 Dein Anschlussfall (Lückentext)**: Übersetze `SCOTT.EMP` in einen Fahndungsbefehl, der Name (`ename`) und Abteilungsnummer (`deptno`) aller 14 Personen liefert:
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Übersetze `SCOTT.EMP` in einen Fahndungsbefehl, der Name (`ename`) und Abteilungsnummer (`deptno`) aller 14 Personen liefert:
 ```sql
-SELECT ___
-     , ___
-  FROM scott.___
+SELECT XXX
+     , XXX
+  FROM scott.XXX
 ;
 ```
 
@@ -376,23 +391,78 @@ flowchart LR
 
 **Lernziel**: Du verbindest dich erfolgreich mit deiner Oracle-26ai/23ai-Umgebung und führst das Phase-1-Lab-Skript aus. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 - **Variante A**: Verbinde VS Code / SQL Developer oder `sqlcl` mit `FREEPDB1` / `PDB_TRAINING` ([Variante A Setup](../getting-started/variant-a-inhouse.md)).
 - **Variante B**: Klicke auf **[Phase 1 in FreeSQL öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1)**.
+```sql
+SELECT COUNT(*)
+  FROM scott.dept
+;
+```
 
-**📝 Dein Anschlussfall**: Führe den Smoke-Test `SELECT COUNT(*) FROM scott.emp;` aus und prüfe das Ergebnis!
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Prüfe analog `scott.emp` (ersetze `XXX` durch `emp`) — wie viele Datensätze liefert der Smoke-Test?
+```sql
+SELECT COUNT(*)
+  FROM scott.XXX
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
     Meldet Oracle `ORA-00942`, prüfe das `scott.`-Präfix oder den `GRANT SELECT`.
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.emp
+    ;
+    ```
     Erwartete Ausgabe: **`14`**. Das Ermittlungsarchiv ist vollständig erreichbar!
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L009" data-label-todo="📁 Fall #09 zu den Akten" data-label-done="✅ Fall #09 gelöst">📁 Fall #09 zu den Akten</button>
 </div>
 
-### `L010` — Fall #10: Inventur mit `DESCRIBE` & `SELECT *`
+### `L010a` — Fall #10: Bauplan-Röntgen (`DESCRIBE`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L010">Studio <code>L010</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+<div class="p1-case-banner">
+  <span>🗂️ <strong>Fallakte #10</strong> — Spalten &amp; Datentypen vermessen</span>
+  <span class="p1-stamp">Akte III</span>
+</div>
+
+**Lernziel**: Du inspizierst Spaltennamen und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+DESCRIBE scott.dept;
+```
+**Befund**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`).
+
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Vermiss die Aktenstruktur von `scott.emp` (ersetze `XXX` durch `emp`) — wie viele Spalten enthält sie?
+```sql
+DESCRIBE scott.XXX;
+```
+
+??? tip "🔍 Lupe / Ermittlungshinweis"
+    `DESCRIBE` listet alle Spalten untereinander auf — genau so zählst du die Spaltenzahl im Handumdrehen!
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    DESCRIBE scott.emp;
+    ```
+    **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L010a" data-label-todo="📁 Fall #10 zu den Akten" data-label-done="✅ Fall #10 gelöst">📁 Fall #10 zu den Akten</button>
+</div>
+
+### `L010b` — Fall #11: Vollständige Aktensicht (`SELECT *`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -402,32 +472,43 @@ flowchart LR
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #10</strong> — Aktenstruktur &amp; Inhalt zweier Tabellen vermessen</span>
+  <span>🗂️ <strong>Fallakte #11</strong> — Sämtliche Datensätze einer Tabelle sichten</span>
   <span class="p1-stamp">Akte III</span>
 </div>
 
-**Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
+**Lernziel**: Du fragst sämtliche Zeilen und Spalten einer kleinen Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
-DESCRIBE scott.dept;
-SELECT * FROM scott.dept;
+SELECT *
+  FROM scott.dept
+;
 ```
-**Befund**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) und 4 Zeilen (`10 ACCOUNTING` bis `40 OPERATIONS`).
+**Befund**: 4 Zeilen (`10 ACCOUNTING` bis `40 OPERATIONS`).
 
-**📝 Dein Anschlussfall**: Führe `DESCRIBE scott.emp;` und `SELECT * FROM scott.emp;` aus. Wie viele Zeilen und wie viele Spalten enthält `SCOTT.EMP`?
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Frage sämtliche Zeilen von `scott.emp` ab (ersetze `XXX` durch `emp`) — wie viele Zeilen erscheinen?
+```sql
+SELECT *
+  FROM scott.XXX
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    `DESCRIBE` listet alle Spalten untereinander auf — genau so zählst du die Spaltenzahl im Handumdrehen!
+    Schau auf die Zeilenanzahl in deinem Abfrage-Ergebnis!
 
 ??? success "Musterlösung & Erklärung"
-    **`14` Zeilen** und **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+    ```sql
+    SELECT *
+      FROM scott.emp
+    ;
+    ```
+    Liefert genau **`14` Zeilen**.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L010" data-label-todo="📁 Fall #10 zu den Akten" data-label-done="✅ Fall #10 gelöst">📁 Fall #10 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L010b" data-label-todo="📁 Fall #11 zu den Akten" data-label-done="✅ Fall #11 gelöst">📁 Fall #11 zu den Akten</button>
 </div>
 
-### `L011` — Fall #11: Die zwei rätselhaften `ORA-`-Tatorte
+### `L011` — Fall #12: Die zwei rätselhaften `ORA-`-Tatorte
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -437,32 +518,50 @@ SELECT * FROM scott.dept;
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #11</strong> — Tatort-Spurensicherung bei <code>ORA-00942</code> und <code>ORA-00904</code></span>
+  <span>🗂️ <strong>Fallakte #12</strong> — Tatort-Spurensicherung bei <code>ORA-00942</code> und <code>ORA-00904</code></span>
   <span class="p1-stamp">Akte III</span>
 </div>
 
 **Lernziel**: Du erkennst die häufigsten Einsteiger-Fehler `ORA-00942` und `ORA-00904` und behebst sie gezielt. *(Bloom: Analysieren)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
-- `SELECT * FROM scott.salgradee;` → `ORA-00942: table or view does not exist` (Tabelle oder Präfix falsch)
-- `SELECT losall FROM scott.salgrade;` → `ORA-00904: "LOSALL": invalid identifier` (Spaltenname falsch)
+**🔎 Muster-Ermittlung 1 (`ORA-00942` provozieren)**:
+```sql
+SELECT *
+  FROM scott.empp
+;
+```
 
-**📝 Dein Anschlussfall (Fehler absichtlich provozieren!)**:
-1. Führe `SELECT * FROM scott.empp;` aus und notiere den Fehlercode.
-2. Führe `SELECT enmae FROM scott.emp;` aus und lies das markierte Wort im Fehlertext.
+**🔎 Muster-Ermittlung 2 (`ORA-00904` provozieren)**:
+```sql
+SELECT enmae
+  FROM scott.emp
+;
+```
+
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Repariere beide Fehler für `scott.dept`, sodass alle Abteilungsnamen ausgegeben werden:
+```sql
+SELECT XXX
+  FROM scott.XXX
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Das in Anführungszeichen gedruckte Wort bei `ORA-00904` zeigt exakt auf deinen Tippfehler!
+    Die Tabelle heißt `dept`, die Spalte für den Namen heißt `dname`.
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT dname
+      FROM scott.dept
+    ;
+    ```
     1. `ORA-00942: table or view does not exist` → Tabellenname oder Schema-Prefix falsch.
     2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname falsch geschrieben.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L011" data-label-todo="📁 Fall #11 zu den Akten" data-label-done="✅ Fall #11 gelöst">📁 Fall #11 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L011" data-label-todo="📁 Fall #12 zu den Akten" data-label-done="✅ Fall #12 gelöst">📁 Fall #12 zu den Akten</button>
 </div>
 
-### `L012` — Fall #12: Das große `HR`-Revier betreten
+### `L012` — Fall #13: Das große `HR`-Revier betreten
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -471,13 +570,13 @@ SELECT * FROM scott.dept;
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #12</strong> — Große Tabellen mit <code>FETCH FIRST</code> im Zaum halten</span>
+  <span>🗂️ <strong>Fallakte #13</strong> — Große Tabellen mit <code>FETCH FIRST</code> im Zaum halten</span>
   <span class="p1-stamp">Akte III</span>
 </div>
 
 **Lernziel**: Du skalierst von `SCOTT` auf das größere `HR`-Schema und begrenzt erste Ausgaben. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT employee_id
      , first_name
@@ -487,31 +586,41 @@ SELECT employee_id
  FETCH FIRST 5 ROWS ONLY
 ;
 ```
-**Befund**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
+**Befund**: 5 Zeilen (`100 Steven King 24000` bis `104 Bruce Ernst 6000`).
 
-**📝 Dein Anschlussfall**: Wie viele Abteilungen gehören zu `HR.DEPARTMENTS`? Schreibe die passende `SELECT`-Abfrage!
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Wie viele Abteilungen gehören zu `HR.DEPARTMENTS`? Ersetze `XXX` durch `departments`:
+```sql
+SELECT *
+  FROM hr.XXX
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Frage alle Spalten oder `COUNT(*)` aus `hr.departments` ab.
+    Frage alle Spalten aus `hr.departments` ab und lies die Gesamtzeilenzahl ab.
 
 ??? success "Musterlösung & Erklärung"
-    `SELECT * FROM hr.departments;` liefert exakt **27 Zeilen**.
+    ```sql
+    SELECT *
+      FROM hr.departments
+    ;
+    ```
+    Liefert exakt **27 Zeilen**.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L012" data-label-todo="📁 Fall #12 zu den Akten" data-label-done="✅ Fall #12 gelöst">📁 Fall #12 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L012" data-label-todo="📁 Fall #13 zu den Akten" data-label-done="✅ Fall #13 gelöst">📁 Fall #13 zu den Akten</button>
 </div>
 
 <div class="p1-poster">
   <div class="p1-poster-title">📌 Spick-Poster Akte III — Erste Queries &amp; Fehlercodes</div>
-  <code>DESCRIBE schema.tabelle;</code> → Spalten &amp; Datentypen zeigen · <code>FETCH FIRST 5 ROWS ONLY</code> → Zeilen begrenzen.<br>
+  <code>DESCRIBE schema.tabelle;</code> → Bauplan zeigen · <code>SELECT *</code> → alle Spalten &amp; Zeilen · <code>FETCH FIRST 5 ROWS ONLY</code> → Zeilen begrenzen.<br>
   <code>ORA-00942</code> → Tabelle/View unbekannt (Schema-Präfix prüfen!) · <code>ORA-00904</code> → Spaltenname falsch geschrieben.
 </div>
 
 ---
 
-## 📁 Akte IV: Verhör der Zahlen, `NULL`-Geister & Berichte (`L013`–`L020`)
+## 📁 Akte IV: Verhör der Zahlen, `NULL`-Geister & Berichte (`L013`–`L020b`)
 
-### `L013` — Fall #13: Selektive Beweisaufnahme (Projection)
+### `L013` — Fall #14: Selektive Beweisaufnahme (Projection)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -520,13 +629,13 @@ SELECT employee_id
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #13</strong> — Nur relevante Spalten aus der Tabelle holen</span>
+  <span>🗂️ <strong>Fallakte #14</strong> — Nur relevante Spalten aus der Tabelle holen</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
 **Lernziel**: Du wählst gezielt benötigte Spalten aus statt `SELECT *` zu verwenden. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT empno
      , ename
@@ -537,10 +646,17 @@ SELECT empno
 ```
 **Befund**: Alle **14 Zeilen**, aber fokussiert auf 4 statt 8 Spalten.
 
-**📝 Dein Anschlussfall**: Extrahiere aus `HR.JOBS` gezielt nur die 3 Beweisspalten `job_id`, `job_title` und `max_salary`.
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Extrahiere aus `HR.JOBS` gezielt nur die 3 Beweisspalten `job_id`, `job_title` und `max_salary`:
+```sql
+SELECT XXX
+     , XXX
+     , XXX
+  FROM hr.jobs
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Denke an den 6-Char-River-Stil: Spalte 1 hinter `SELECT`, weitere Spalten jeweils mit `, ` darunter.
+    Setze `job_id`, `job_title`, `max_salary` im 6-Char-River-Stil ein.
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -549,14 +665,14 @@ SELECT empno
          , max_salary
       FROM hr.jobs
     ;
-    -- 19 Zeilen
     ```
+    Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L013" data-label-todo="📁 Fall #13 zu den Akten" data-label-done="✅ Fall #13 gelöst">📁 Fall #13 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L013" data-label-todo="📁 Fall #14 zu den Akten" data-label-done="✅ Fall #14 gelöst">📁 Fall #14 zu den Akten</button>
 </div>
 
-### `L014` — Fall #14: Der Spesen-Rechner im `SELECT`
+### `L014` — Fall #15: Der Spesen-Rechner im `SELECT`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -566,13 +682,13 @@ SELECT empno
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #14</strong> — Rechenformeln direkt in der Abfrage ohne Datenzugriff</span>
+  <span>🗂️ <strong>Fallakte #15</strong> — Rechenformeln direkt in der Abfrage ohne Datenzugriff</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
 **Lernziel**: Du berechnest abgeleitete Werte direkt in der `SELECT`-Liste, ohne die Tabelle zu verändern. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -583,16 +699,16 @@ SELECT ename
 ```
 **Befund** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
-**📝 Dein Anschlussfall (Lückentext)**: Berechne für jede Person in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus als `jahrespaket`:
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Berechne für jede Person in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus als `jahrespaket`:
 ```sql
 SELECT ename
-     , sal * ___ + ___ AS jahrespaket
+     , sal * XXX + XXX AS jahrespaket
   FROM scott.emp
 ;
 ```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Zuerst die 12 Monate, dann der Einmalbetrag 500!
+    Zuerst `12` Monate, dann der Einmalbetrag `500`!
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -604,10 +720,10 @@ SELECT ename
     Multiplikation hat Vorrang vor Addition (`14 Zeilen`).
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L014" data-label-todo="📁 Fall #14 zu den Akten" data-label-done="✅ Fall #14 gelöst">📁 Fall #14 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L014" data-label-todo="📁 Fall #15 zu den Akten" data-label-done="✅ Fall #15 gelöst">📁 Fall #15 zu den Akten</button>
 </div>
 
-### `L015` — Fall #15: Die fehlenden Klammern im Gehalts-Indiz
+### `L015` — Fall #16: Die fehlenden Klammern im Gehalts-Indiz
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -617,13 +733,13 @@ SELECT ename
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #15</strong> — Warum Punkt vor Strich über 8.800 Dollar entscheidet</span>
+  <span>🗂️ <strong>Fallakte #16</strong> — Warum Punkt vor Strich über 8.800 Dollar entscheidet</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
 **Lernziel**: Du wendest Oracles Auswertungsreihenfolge (`*`, `/` vor `+`, `-`) und Klammern korrekt an. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal + 100 * 12 AS ohne_klammern
@@ -632,32 +748,43 @@ SELECT ename
 ;
 ```
 
-**📝 Dein Anschlussfall**: Berechne für **`SMITH`** (`sal = 800`) das exakte Ergebnis beider Ausdrücke im Kopf, bevor du sie ausführst:
-1. `sal + 200 * 12`
-2. `(sal + 200) * 12`
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Berechne für **`SMITH`** (`sal = 800`) die Werte für `+ 200` im Kopf und ersetze dann beide `XXX` durch `200`:
+```sql
+SELECT ename
+     , sal + XXX * 12 AS ohne_klammern
+     , (sal + XXX) * 12 AS mit_klammern
+  FROM scott.emp
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
     Multiplikation (`*`) wird immer vor Addition (`+`) ausgeführt, sofern keine Klammern stehen.
 
 ??? success "Musterlösung & Erklärung"
-    1. `800 + 2400 = 3200` (Multiplikation bindet stärker!)
-    2. `1000 * 12 = 12000` (Klammern erzwingen Addition zuerst).
+    ```sql
+    SELECT ename
+         , sal + 200 * 12 AS ohne_klammern
+         , (sal + 200) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
+    Bei `SMITH`: `3200` vs. `12000`.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L015" data-label-todo="📁 Fall #15 zu den Akten" data-label-done="✅ Fall #15 gelöst">📁 Fall #15 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L015" data-label-todo="📁 Fall #16 zu den Akten" data-label-done="✅ Fall #16 gelöst">📁 Fall #16 zu den Akten</button>
 </div>
 
-### `L016` — Fall #16: Der Fall der verschwundenen Gehälter (`NULL`)
+### `L016a` — Fall #17: Der Fall der verschwundenen Gehälter (`NULL`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT → HR</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio <code>L016</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html">Oracle 26ai Ref ↗</a>
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #16</strong> — Warum 10 Gehälter in <code>sal + comm</code> verschwinden</span>
+  <span>🗂️ <strong>Fallakte #17</strong> — Warum 10 Gehälter in <code>sal + comm</code> verschwinden</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
@@ -667,14 +794,14 @@ SELECT ename
 flowchart LR
     T["Tatverdacht: sal + comm"] -->|"comm IS NULL (10 Personen)"| Null["Ergebnis wird NULL"]
     T -->|"comm = 0 (TURNER)"| Zero["1500 + 0 = 1500"]
-    T -->|"Rettung: NVL(comm, 0)"| Safe["sal + 0 = Grundgehalt bleibt!"]
+    T -->|"comm = 300 (ALLEN)"| Pos["1600 + 300 = 1900"]
 ```
-*Alt-Text: Flussdiagramm zur Ermittlung von sal + comm bei NULL, 0 und Absicherung per NVL(comm, 0).*
+*Alt-Text: Flussdiagramm zur Ermittlung von sal + comm bei NULL, 0 und positivem Wert.*
 
 !!! warning "1Z0-171 Exam Trap"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt `NULL`!
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -685,18 +812,75 @@ SELECT ename
 ```
 **Befund**: `SMITH (800 + NULL -> NULL)`, `ALLEN (1600 + 300 -> 1900)`, `TURNER (1500 + 0 -> 1500)`.
 
-**📝 Dein Anschlussfall (Lückentext)**: Rette die 10 verschwundenen Gehälter mit `NVL`, sodass jedes `NULL` in `comm` als `0` gerechnet wird:
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Prüfe dieselbe `NULL`-Falle im `HR`-Revier (ersetze `XXX` durch `commission_pct`):
+```sql
+SELECT first_name
+     , last_name
+     , salary
+     , commission_pct
+     , salary + salary * XXX AS gesamt_test
+  FROM hr.employees
+ FETCH FIRST 10 ROWS ONLY
+;
+```
+
+??? tip "🔍 Lupe / Ermittlungshinweis"
+    Die Provisionsspalte in `hr.employees` heißt `commission_pct`.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * commission_pct AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+    Da alle 10 gelieferten Mitarbeitenden `commission_pct = NULL` haben, ergibt der gesamte Ausdruck `NULL`!
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L016a" data-label-todo="📁 Fall #17 zu den Akten" data-label-done="✅ Fall #17 gelöst">📁 Fall #17 zu den Akten</button>
+</div>
+
+### `L016b` — Fall #18: Der Rettungsring `NVL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio <code>L016</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html">Oracle 26ai Ref ↗</a>
+</div>
+
+<div class="p1-case-banner">
+  <span>🗂️ <strong>Fallakte #18</strong> — Mit <code>NVL(comm, 0)</code> fehlende Werte sicher ersetzen</span>
+  <span class="p1-stamp">Akte IV</span>
+</div>
+
+**Lernziel**: Du verwendest `NVL(spalte, ersatzwert)`, um fehlende Werte gezielt vor einer Berechnung durch `0` zu ersetzen. *(Bloom: Anwenden)*
+
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , comm
+     , NVL(comm, 0) AS comm_sicher
+  FROM scott.emp
+;
+```
+
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Rette die 10 verschwundenen Gehälter mit `NVL`, sodass jedes `NULL` in `comm` als `0` gerechnet wird:
 ```sql
 SELECT ename
      , sal
      , comm
-     , sal + ___(comm, 0) AS gesamt
+     , sal + XXX(comm, 0) AS gesamt
   FROM scott.emp
 ;
 ```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Welche Oracle-Funktion ersetzt einen `NULL`-Wert in genau einem Argument durch einen Ersatzwert `0`?
+    Setze `NVL` für `XXX` direkt vor `(comm, 0)` ein!
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -710,10 +894,10 @@ SELECT ename
     Ohne `NVL` liefert `sal + comm` für 10 von 14 Mitarbeitenden `NULL`!
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L016" data-label-todo="📁 Fall #16 zu den Akten" data-label-done="✅ Fall #16 gelöst">📁 Fall #16 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L016b" data-label-todo="📁 Fall #18 zu den Akten" data-label-done="✅ Fall #18 gelöst">📁 Fall #18 zu den Akten</button>
 </div>
 
-### `L017` — Fall #17: Falsche Anführungszeichen am Tatort (`Aliases`)
+### `L017a` — Fall #19: Einheitliche Spaltenschilder (`AS`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -722,36 +906,95 @@ SELECT ename
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #17</strong> — Doppelte vs. einfache Anführungszeichen bei Spaltentiteln</span>
+  <span>🗂️ <strong>Fallakte #19</strong> — Column Aliases mit <code>AS</code> &amp; automatische Großschreibung</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
-**Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+**Lernziel**: Du benennst Ausgabespalten mit `AS` um und kennst die automatische Großschreibung unquotierter Aliase. *(Bloom: Analysieren)*
 
-!!! warning "1Z0-171 Exam Trap"
-    Aliases ohne Anführungszeichen werden automatisch `UPPERCASE`. Leerzeichen oder gemischte Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
-
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename AS employee_name
-     , sal * 12 "Annual Salary"
+     , sal * 12 AS annual_sal
   FROM scott.emp
 ;
 ```
 
-**📝 Dein Anschlussfall**: Welcher exakte Unterschied erscheint im Tabellenkopf zwischen `AS jahres_gehalt` und `AS "Jahres Gehalt"`?
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Benenne `ename` mit `mitarbeiter` und `sal * 12` mit `jahres_gehalt`:
+```sql
+SELECT ename AS XXX
+     , sal * 12 AS XXX
+  FROM scott.emp
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Achte auf Buchstabengröße und das Leerzeichen!
+    Einfache Bezeichner ohne Leerzeichen brauchen keine Anführungszeichen.
 
 ??? success "Musterlösung & Erklärung"
-    `AS jahres_gehalt` wird im Ergebnis zu `JAHRES_GEHALT` (Großbuchstaben). Doppelte Anführungszeichen `"Jahres Gehalt"` erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen.
+    ```sql
+    SELECT ename AS mitarbeiter
+         , sal * 12 AS jahres_gehalt
+      FROM scott.emp
+    ;
+    ```
+    Oracle gibt die Titel im Ergebnis als `MITARBEITER` und `JAHRES_GEHALT` aus.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L017" data-label-todo="📁 Fall #17 zu den Akten" data-label-done="✅ Fall #17 gelöst">📁 Fall #17 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L017a" data-label-todo="📁 Fall #19 zu den Akten" data-label-done="✅ Fall #19 gelöst">📁 Fall #19 zu den Akten</button>
 </div>
 
-### `L018` — Fall #18: Das geheimnisvolle Apostroph (`||` & `q'[...]'`)
+### `L017b` — Fall #20: Falsche Anführungszeichen am Tatort (`"Double Quotes"`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio <code>L017</code></a>
+</div>
+
+<div class="p1-case-banner">
+  <span>🗂️ <strong>Fallakte #20</strong> — Doppelte vs. einfache Anführungszeichen bei Spaltentiteln</span>
+  <span class="p1-stamp">Akte IV</span>
+</div>
+
+**Lernziel**: Du verwendest `"Double Quotes"` für Aliase mit Leerzeichen oder exakter Groß-/Kleinschreibung. *(Bloom: Analysieren)*
+
+!!! warning "1Z0-171 Exam Trap"
+    Leerzeichen oder gemischte Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
+
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename AS "Employee Name"
+     , sal * 12 AS "Annual Salary"
+  FROM scott.emp
+;
+```
+
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Gib `sal * 12` exakt den Titel `"Jahres Gehalt"` (mit Leerzeichen):
+```sql
+SELECT ename AS "Mitarbeiter"
+     , sal * 12 AS "XXX"
+  FROM scott.emp
+;
+```
+
+??? tip "🔍 Lupe / Ermittlungshinweis"
+    Die doppelten Anführungszeichen stehen bereits rund um `"XXX"`.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "Jahres Gehalt"
+      FROM scott.emp
+    ;
+    ```
+    Leerzeichen und Groß-/Kleinschreibung bleiben exakt erhalten.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L017b" data-label-todo="📁 Fall #20 zu den Akten" data-label-done="✅ Fall #20 gelöst">📁 Fall #20 zu den Akten</button>
+</div>
+
+### `L018a` — Fall #21: Text-Spuren zusammenkleben (`||`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -761,35 +1004,87 @@ SELECT ename AS employee_name
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #18</strong> — Textverkettung ohne Syntax-Stolpern &amp; das Rätsel von <code>|| NULL</code></span>
+  <span>🗂️ <strong>Fallakte #21</strong> — Textverkettung mit <code>||</code> &amp; das Rätsel von <code>|| NULL</code></span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
-**Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+**Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename || ' works as a ' || job AS summary
   FROM scott.emp
 ;
-SELECT q'[Department's Name: ]' || dname AS label
-  FROM scott.dept
-;
 ```
 
-**📝 Dein Anschlussfall**: Was liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? *(Tipp: Vergleiche direkt mit `L016`!)*
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und vergleiche direkt mit `L016a`:
+```sql
+SELECT 'Hello ' || XXX || 'World' AS greeting
+  FROM dual
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
     Anders als `+` lässt sich `||` von einem `NULL` nicht stoppen!
 
 ??? success "Musterlösung & Erklärung"
-    **`'Hello World'`**! Anders als Arithmetik (`+`) ignoriert der Verkettungsoperator `||` ein `NULL` und behandelt es wie einen leeren String.
+    ```sql
+    SELECT 'Hello ' || NULL || 'World' AS greeting
+      FROM dual
+    ;
+    ```
+    **`'Hello World'`**! Anders als Arithmetik (`+`) ignoriert `||` ein `NULL` und behandelt es wie einen leeren String.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L018" data-label-todo="📁 Fall #18 zu den Akten" data-label-done="✅ Fall #18 gelöst">📁 Fall #18 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L018a" data-label-todo="📁 Fall #21 zu den Akten" data-label-done="✅ Fall #21 gelöst">📁 Fall #21 zu den Akten</button>
 </div>
 
-### `L019` — Fall #19: Doppelgänger in der Liste (`DISTINCT`)
+### `L018b` — Fall #22: Das geheimnisvolle Apostroph (`q'[...]'`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L018">Studio <code>L018</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html">Oracle 26ai Ref ↗</a>
+</div>
+
+<div class="p1-case-banner">
+  <span>🗂️ <strong>Fallakte #22</strong> — Apostrophe sicher mit <code>q'[...]'</code> verpacken</span>
+  <span class="p1-stamp">Akte IV</span>
+</div>
+
+**Lernziel**: Du verwendest den Alternative Quote Operator `q'[...]'`, um Apostrophe sicher in Textliteralen unterzubringen. *(Bloom: Anwenden)*
+
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT q'[Department's Name: ]' || dname AS label
+  FROM scott.dept
+;
+```
+
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Erzeuge mit `q'[...]'` für alle 14 Mitarbeitenden in `scott.emp` den Text `Employee's Name: SMITH` (ersetze `XXX` durch `ename`):
+```sql
+SELECT q'[Employee's Name: ]' || XXX AS emp_label
+  FROM scott.emp
+;
+```
+
+??? tip "🔍 Lupe / Ermittlungshinweis"
+    Setze die Namensspalte `ename` für `XXX` ein.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT q'[Employee's Name: ]' || ename AS emp_label
+      FROM scott.emp
+    ;
+    ```
+    Erzeugt alle 14 Zeilen sauber mit echtem Apostroph!
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L018b" data-label-todo="📁 Fall #22 zu den Akten" data-label-done="✅ Fall #22 gelöst">📁 Fall #22 zu den Akten</button>
+</div>
+
+### `L019` — Fall #23: Doppelgänger in der Liste (`DISTINCT`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Erinnern</span>
@@ -798,7 +1093,7 @@ SELECT q'[Department's Name: ]' || dname AS label
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #19</strong> — Duplikate sauber herausfiltern</span>
+  <span>🗂️ <strong>Fallakte #23</strong> — Duplikate sauber herausfiltern</span>
   <span class="p1-stamp">Akte IV</span>
 </div>
 
@@ -807,23 +1102,24 @@ SELECT q'[Department's Name: ]' || dname AS label
 !!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **Kombination aller Spalten** und darf nur **einmal direkt nach `SELECT`** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung 1 (1 Spalte → 3 Zeilen `10, 20, 30`)**:
 ```sql
 SELECT DISTINCT deptno
   FROM scott.emp
 ;
--- 3 Zeilen (10, 20, 30)
+```
 
+**🔎 Muster-Ermittlung 2 (2 Spalten → 9 eindeutige Paare)**:
+```sql
 SELECT DISTINCT deptno
      , job
   FROM scott.emp
 ;
--- 9 eindeutige Paare
 ```
 
-**📝 Dein Anschlussfall (Lückentext)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal sortiert aus:
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal sortiert aus:
 ```sql
-SELECT ___ deptno
+SELECT XXX deptno
      , job
   FROM scott.emp
  ORDER BY deptno
@@ -846,38 +1142,87 @@ SELECT ___ deptno
     `DISTINCT` gilt immer für die gesamte Spaltenkombination (`9 Zeilen`).
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L019" data-label-todo="📁 Fall #19 zu den Akten" data-label-done="✅ Fall #19 gelöst">📁 Fall #19 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L019" data-label-todo="📁 Fall #23 zu den Akten" data-label-done="✅ Fall #23 gelöst">📁 Fall #23 zu den Akten</button>
 </div>
 
-### `L020` — Fall #20: Das Ein-Zeilen-Geheimnis `DUAL` & Abschlussbericht
+### `L020a` — Fall #24: Das Ein-Zeilen-Geheimnis `DUAL`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio <code>L020</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
 </div>
 
 <div class="p1-case-banner">
-  <span>🗂️ <strong>Fallakte #20</strong> — Abschlussbericht über alle 14 Personen</span>
-  <span class="p1-stamp">Akte IV · Finale</span>
+  <span>🗂️ <strong>Fallakte #24</strong> — Einmalige Berechnungen auf der Hilfstabelle <code>DUAL</code></span>
+  <span class="p1-stamp">Akte IV</span>
 </div>
 
-**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen unabhängig von Benutzertabellen. *(Bloom: Anwenden)*
 
-**🔎 Muster-Ermittlung (Lernbeispiel)**:
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT 24 * 60 AS mins_per_day
-     , SYSDATE
   FROM dual
 ;
 ```
 *(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;`, für `1Z0-171` bleibt `FROM dual` der Prüfungsstandard.
 
-**📝 Dein Abschlussfall**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den sauberen Ermittlungs-Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt.
+**📝 Dein Anschlussfall (Ersetze `XXX`)**: Berechne mit `DUAL`, wie viele Stunden eine Woche hat (`7 * 24`):
+```sql
+SELECT XXX * 24 AS stunden_pro_woche
+  FROM dual
+;
+```
 
 ??? tip "🔍 Lupe / Ermittlungshinweis"
-    Nutze `||` zwischen Spalten und Textbausteinen sowie `"Double Quotes"` für den Alias mit Leerzeichen.
+    Eine Woche zählt `7` Tage.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 7 * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+    Ergebnis: `168` in genau **1 Zeile**.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L020a" data-label-todo="📁 Fall #24 zu den Akten" data-label-done="✅ Fall #24 gelöst">📁 Fall #24 zu den Akten</button>
+</div>
+
+### `L020b` — Fall #25: `SYSDATE` & großer Abschlussbericht
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio <code>L020</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+<div class="p1-case-banner">
+  <span>🗂️ <strong>Fallakte #25</strong> — Aktuelles Datum per <code>SYSDATE</code> &amp; Abschlussbericht</span>
+  <span class="p1-stamp">Akte IV · Finale</span>
+</div>
+
+**Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datenbankdatum ab und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+
+**🔎 Muster-Ermittlung (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT SYSDATE AS heute
+  FROM dual
+;
+```
+
+**📝 Dein Abschlussfall (Ersetze `XXX`)**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den sauberen Ermittlungs-Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt (ersetze beide `XXX` durch `job` und `sal`):
+```sql
+SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+  FROM scott.emp
+;
+```
+
+??? tip "🔍 Lupe / Ermittlungshinweis"
+    Zwischen `' ('` und `') earns '` steht `job`, danach folgt `sal`.
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -888,14 +1233,14 @@ SELECT 24 * 60 AS mins_per_day
     Fallakte Phase 1 abgeschlossen! Wiederhole jetzt die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und starte in Phase 2.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L020" data-label-todo="📁 Fall #20 zu den Akten" data-label-done="🕵️ Alle 20 Fälle gelöst!">📁 Fall #20 zu den Akten</button>
+  <button type="button" class="p1-check-btn" data-lesson="L020b" data-label-todo="📁 Fall #25 zu den Akten" data-label-done="🕵️ Alle 25 Fälle gelöst!">📁 Fall #25 zu den Akten</button>
 </div>
 
 <div class="p1-poster">
   <div class="p1-poster-title">📌 Spick-Poster Akte IV — Rechnen, <code>NULL</code>, Texte &amp; Duplikate</div>
   <strong>Punkt vor Strich</strong>: <code>*</code>, <code>/</code> vor <code>+</code>, <code>-</code> → im Zweifel immer <code>( )</code> setzen!<br>
   <strong><code>NULL</code>-Regel</strong>: Arithmetik (<code>+</code>) mit <code>NULL</code> = <code>NULL</code> (Lösung: <code>NVL(comm, 0)</code>) · Verkettung (<code>||</code>) ignoriert <code>NULL</code>.<br>
-  <strong>Quoting &amp; Filter</strong>: Aliase mit Leerzeichen in <code>"..."</code> · Apostrophe in <code>q'[...]'</code> · <code>DISTINCT</code> einmal nach <code>SELECT</code> · Einmal-Rechnung aus <code>DUAL</code>.
+  <strong>Quoting &amp; Filter</strong>: Aliase mit Leerzeichen in <code>"..."</code> · Apostrophe in <code>q'[...]'</code> · <code>DISTINCT</code> einmal nach <code>SELECT</code> · Einmal-Rechnung &amp; <code>SYSDATE</code> aus <code>DUAL</code>.
 </div>
 
 ---

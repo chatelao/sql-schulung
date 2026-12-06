@@ -17,9 +17,12 @@
 | `ALL_*` | Eigene Objekte **plus** für den aktuellen User freigegebene Objekte (mit `OWNER`) | Jeder User |
 | `DBA_*` | **Alle** Objekte in der gesamten Datenbank | DBA / `SELECT_CATALOG_ROLE` |
 
-- **Selbstlern-Aufgabe:** Lückentext: Suche im Data Dictionary nach allen Views, die das Wort `'CONSTRAINT'` im Namen enthalten:
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um im Data Dictionary nach allen Views zu suchen, die das Wort `'CONSTRAINT'` im Namen enthalten:
 ```sql
-SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
+SELECT table_name
+  FROM XXX
+ WHERE table_name LIKE '%CONSTRAINT%'
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
@@ -34,13 +37,16 @@ SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
 ### `L164` — Tables, Columns & Objects inspizieren
 - **Lernziel**: Du prüfst bestehende Tabellen, Spalten und Objektstatus per SQL. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L164`](https://chatelao.github.io/sql-schulung/#curriculum/L164)
-- **Beispiel**:
+- **Beispiel (Eigene Objekte)**:
   ```sql
   SELECT object_name
        , object_type
        , status
     FROM user_objects
   ;
+  ```
+- **Beispiel (Spalten von `MY_EMP`)**:
+  ```sql
   SELECT table_name
        , column_name
        , data_type
@@ -71,9 +77,13 @@ SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
   ```
 - **Constraint-Typen**: `P` (Primary Key), `R` (Referential / FK), `U` (Unique), `C` (Check **oder** `NOT NULL`!).
 
-- **Selbstlern-Aufgabe:** Lückentext: Prüfe den Typ (`P`, `R`, `U`, `C`) aller Constraints deiner Tabelle `MY_EMP`:
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den Typ (`P`, `R`, `U`, `C`) aller Constraints deiner Tabelle `MY_EMP` zu prüfen:
 ```sql
-SELECT constraint_name, constraint_type FROM ___ WHERE table_name = 'MY_EMP';
+SELECT constraint_name
+     , constraint_type
+  FROM XXX
+ WHERE table_name = 'MY_EMP'
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
@@ -89,32 +99,39 @@ SELECT constraint_name, constraint_type FROM ___ WHERE table_name = 'MY_EMP';
 ### `L166` — Metadaten-Kommentare hinzufügen (`COMMENT ON`)
 - **Lernziel**: Du dokumentierst Tabellen und Spalten direkt in der Datenbank. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L166`](https://chatelao.github.io/sql-schulung/#curriculum/L166) · [SQL Ref: COMMENT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/COMMENT.html)
-- **Beispiel**:
+- **Beispiel (Kommentar setzen)**:
   ```sql
   COMMENT ON TABLE my_emp IS 'Writable copy of classic SCOTT.EMP for training';
+  ```
+- **Beispiel (Kommentar auslesen)**:
+  ```sql
   SELECT comments
     FROM user_tab_comments
    WHERE table_name = 'MY_EMP'
   ;
   ```
 
----
-
-## Time Zones & Interval Data Types (`L167`–`L172`)
-
-- **Selbstlern-Aufgabe:** Lückentext: Hinterlege einen Tabellenkommentar für `my_emp` und lies ihn aus `USER_TAB_COMMENTS` aus:
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um einen Tabellenkommentar für `my_emp` zu hinterlegen:
 ```sql
-___ TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
+XXX TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 ```
 
 ??? success "Musterlösung & Erklärung"
+    1. Kommentar setzen:
     ```sql
     COMMENT ON TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
+    ```
+    2. Gegenprüfung im Data Dictionary:
+    ```sql
     SELECT comments
       FROM user_tab_comments
      WHERE table_name = 'MY_EMP'
     ;
     ```
+
+---
+
+## Time Zones & Interval Data Types (`L167`–`L172`)
 
 ### `L167` — `TIMESTAMP`, `TIMESTAMP WITH TIME ZONE`, `TIMESTAMP WITH LOCAL TIME ZONE`
 - **Lernziel**: Du unterscheidest Oracles drei Timestamp-Varianten sicher. *(Bloom: Verstehen)*
@@ -122,15 +139,24 @@ ___ TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 - `TIMESTAMP(p)`: Genauigkeit der Sekundenbruchteile (`0`–`9`, Standard `6`).
 - `TIMESTAMP WITH TIME ZONE`: speichert exakt die Zeitzonenregion oder den Offset (`+02:00`, `Europe/Berlin`).
 - `TIMESTAMP WITH LOCAL TIME ZONE`: normalisiert beim Speichern auf **`DBTIMEZONE`** und rechnet bei der Abfrage dynamisch in **`SESSIONTIMEZONE`** um!
+- **Beispiel**:
+  ```sql
+  CREATE TABLE events_tz (
+      event_id   NUMBER(6)
+    , ts_plain   TIMESTAMP(3)
+    , ts_tz      TIMESTAMP WITH TIME ZONE
+    , ts_local   TIMESTAMP WITH LOCAL TIME ZONE
+  );
+  ```
 
 - **Selbstlern-Aufgabe:** Welcher Unterschied besteht zwischen `TIMESTAMP WITH TIME ZONE` und `TIMESTAMP WITH LOCAL TIME ZONE`?
 
 ??? success "Musterlösung & Erklärung"
     `WITH TIME ZONE` speichert die übergebene Zeitzone mit ab. `WITH LOCAL TIME ZONE` normalisiert auf die DB-Zeitzone und zeigt beim `SELECT` immer die Zeitzone der abfragenden Session.
 
-### `L168` — `CURRENT_DATE`, `CURRENT_TIMESTAMP` & `LOCALTIMESTAMP`
-- **Lernziel**: Du erkennst, welche Funktion Serverzeit vs. Session-Zeit liefert. *(Bloom: Anwenden)*
-- **Studio-Link**: [Tracker `L168`](https://chatelao.github.io/sql-schulung/#curriculum/L168) · [SQL Ref: CURRENT_TIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CURRENT_TIMESTAMP.html)
+### `L168a` — `CURRENT_DATE` (Session-Datum vs. `SYSDATE`)
+- **Lernziel**: Du gibst Datum und Uhrzeit als `DATE` in der aktuellen `SESSIONTIMEZONE` zurück. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L168`](https://chatelao.github.io/sql-schulung/#curriculum/L168) · [SQL Ref: CURRENT_DATE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CURRENT_DATE.html)
 
 | Function | Rückgabetyp | Verwendete Time Zone |
 | :--- | :--- | :--- |
@@ -140,50 +166,186 @@ ___ TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 | `CURRENT_TIMESTAMP` | `TIMESTAMP WITH TIME ZONE` | `SESSIONTIMEZONE` |
 | `LOCALTIMESTAMP` | `TIMESTAMP` (ohne TZ!) | `SESSIONTIMEZONE` |
 
-- **Selbstlern-Aufgabe:** Warum unterscheiden sich `SYSDATE` und `CURRENT_DATE` manchmal um mehrere Stunden?
-
-??? success "Musterlösung & Erklärung"
-    `SYSDATE` liefert Datum/Uhrzeit des **Datenbank-Servers**; `CURRENT_DATE` liefert Datum/Uhrzeit in der **`SESSIONTIMEZONE`** des Clients.
-
-### `L169` — `DBTIMEZONE`, `SESSIONTIMEZONE`, `TZ_OFFSET` & `FROM_TZ`
-- **Lernziel**: Du änderst Session-Zeitzonen und versiehst Timestamps mit Zeitzonen. *(Bloom: Anwenden)*
-- **Studio-Link**: [Tracker `L169`](https://chatelao.github.io/sql-schulung/#curriculum/L169) · [SQL Ref: FROM_TZ](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/FROM_TZ.html)
 - **Beispiel**:
   ```sql
-  ALTER SESSION SET TIME_ZONE = '+02:00';
-  SELECT SESSIONTIMEZONE
-       , TZ_OFFSET('America/New_York')
-       , FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC')
+  SELECT CURRENT_DATE
+       , SYSDATE
     FROM dual
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Lückentext: Setze die Session-Zeitzone auf `'Europe/Zurich'` und prüfe `CURRENT_TIMESTAMP`:
+- **Selbstlern-Aufgabe:** Warum unterscheiden sich `SYSDATE` und `CURRENT_DATE` manchmal um mehrere Stunden?
+
+??? success "Musterlösung & Erklärung"
+    `SYSDATE` liefert Datum/Uhrzeit des **Datenbank-Servers**; `CURRENT_DATE` liefert Datum/Uhrzeit als `DATE` in der **`SESSIONTIMEZONE`** des Clients.
+
+### `L168b` — `CURRENT_TIMESTAMP`
+- **Lernziel**: Du liest die Session-Zeit inklusive Sekundenbruchteilen und Zeitzone als `TIMESTAMP WITH TIME ZONE`. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L168`](https://chatelao.github.io/sql-schulung/#curriculum/L168) · [SQL Ref: CURRENT_TIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CURRENT_TIMESTAMP.html)
+- **Beispiel**:
+  ```sql
+  SELECT CURRENT_TIMESTAMP
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die aktuelle Zeit der Client-Session inklusive Zeitzonen-Offset und Sekundenbruchteilen auszugeben:
 ```sql
-ALTER SESSION SET ___ = 'Europe/Zurich';
-SELECT CURRENT_TIMESTAMP FROM dual;
+SELECT XXX
+  FROM dual
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    ALTER SESSION SET TIME_ZONE = 'Europe/Zurich';
-    SELECT CURRENT_TIMESTAMP FROM dual;
+    SELECT CURRENT_TIMESTAMP
+      FROM dual
+    ;
     ```
 
-### `L170` — `INTERVAL YEAR TO MONTH` & `INTERVAL DAY TO SECOND`
-- **Lernziel**: Du addierst und subtrahierst Zeitspannen exakt per Intervall-Literal. *(Bloom: Anwenden)*
-- **Studio-Link**: [Tracker `L170`](https://chatelao.github.io/sql-schulung/#curriculum/L170)
+### `L168c` — `LOCALTIMESTAMP`
+- **Lernziel**: Du erhältst die Session-Zeit als `TIMESTAMP` ohne Zeitzonen-Anhang. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L168`](https://chatelao.github.io/sql-schulung/#curriculum/L168) · [SQL Ref: LOCALTIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LOCALTIMESTAMP.html)
 - **Beispiel**:
   ```sql
-  SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18m
-       , SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m
+  SELECT LOCALTIMESTAMP
     FROM dual
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Lückentext: Addiere genau **1 Jahr und 6 Monate** zu `SYSDATE` mithilfe eines Intervall-Literals:
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um das aktuelle Session-Datum als `TIMESTAMP` **ohne** Zeitzonen-Information abzurufen:
 ```sql
-SELECT SYSDATE + INTERVAL '1-6' ___ FROM dual;
+SELECT XXX
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT LOCALTIMESTAMP
+      FROM dual
+    ;
+    ```
+    Im Gegensatz zu `CURRENT_TIMESTAMP` (`TIMESTAMP WITH TIME ZONE`) liefert `LOCALTIMESTAMP` den Datentyp `TIMESTAMP`.
+
+### `L169a` — `DBTIMEZONE`
+- **Lernziel**: Du prüfst die konfigurierte Zeitzone der Datenbank (relevant für `TIMESTAMP WITH LOCAL TIME ZONE`). *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L169`](https://chatelao.github.io/sql-schulung/#curriculum/L169) · [SQL Ref: DBTIMEZONE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/DBTIMEZONE.html)
+- **Beispiel**:
+  ```sql
+  SELECT DBTIMEZONE
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die Zeitzone der Datenbank auszugeben:
+```sql
+SELECT XXX
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT DBTIMEZONE
+      FROM dual
+    ;
+    ```
+
+### `L169b` — `SESSIONTIMEZONE` & `ALTER SESSION SET TIME_ZONE`
+- **Lernziel**: Du liest und änderst die Zeitzone deiner aktuellen Client-Session. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L169`](https://chatelao.github.io/sql-schulung/#curriculum/L169) · [SQL Ref: SESSIONTIMEZONE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SESSIONTIMEZONE.html)
+- **Beispiel (Session-Zeitzone ändern)**:
+  ```sql
+  ALTER SESSION SET TIME_ZONE = '+02:00';
+  ```
+- **Beispiel (Session-Zeitzone prüfen)**:
+  ```sql
+  SELECT SESSIONTIMEZONE
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um deine Session-Zeitzone auf `'Europe/Zurich'` umzustellen (danach kannst du `SELECT CURRENT_TIMESTAMP FROM dual;` ausführen):
+```sql
+ALTER SESSION SET XXX = 'Europe/Zurich';
+```
+
+??? success "Musterlösung & Erklärung"
+    1. Session-Zeitzone setzen:
+    ```sql
+    ALTER SESSION SET TIME_ZONE = 'Europe/Zurich';
+    ```
+    2. Gegenprüfung:
+    ```sql
+    SELECT CURRENT_TIMESTAMP
+      FROM dual
+    ;
+    ```
+
+### `L169c` — `TZ_OFFSET`
+- **Lernziel**: Du ermittelst den aktuellen UTC-Offset einer Zeitzonenregion per Name. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L169`](https://chatelao.github.io/sql-schulung/#curriculum/L169) · [SQL Ref: TZ_OFFSET](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TZ_OFFSET.html)
+- **Beispiel**:
+  ```sql
+  SELECT TZ_OFFSET('America/New_York') AS ny_offset
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den Offset der Zeitzone `'Europe/Berlin'` (oder einer Region deiner Wahl) zu ermitteln:
+```sql
+SELECT TZ_OFFSET('XXX') AS offset_wert
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT TZ_OFFSET('Europe/Berlin') AS offset_wert
+      FROM dual
+    ;
+    ```
+
+### `L169d` — `FROM_TZ`
+- **Lernziel**: Du versiehst einen `TIMESTAMP` ohne Zeitzone explizit mit einer Zeitzone (`TIMESTAMP WITH TIME ZONE`). *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L169`](https://chatelao.github.io/sql-schulung/#curriculum/L169) · [SQL Ref: FROM_TZ](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/FROM_TZ.html)
+- **Beispiel**:
+  ```sql
+  SELECT FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC') AS ts_utc
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den `TIMESTAMP '2026-11-19 09:00:00'` mit der Zeitzone `'Europe/Berlin'` zu versehen:
+```sql
+SELECT XXX(TIMESTAMP '2026-11-19 09:00:00', 'Europe/Berlin') AS ts_berlin
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'Europe/Berlin') AS ts_berlin
+      FROM dual
+    ;
+    ```
+
+### `L170a` — `INTERVAL YEAR TO MONTH`
+- **Lernziel**: Du addierst und subtrahierst Jahres- und Monatsabstände exakt per Intervall-Literal. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L170`](https://chatelao.github.io/sql-schulung/#curriculum/L170)
+- **Beispiel**:
+  ```sql
+  SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18m
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um genau **1 Jahr und 6 Monate** zu `SYSDATE` zu addieren:
+```sql
+SELECT SYSDATE + INTERVAL '1-6' XXX
+  FROM dual
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
@@ -193,24 +355,47 @@ SELECT SYSDATE + INTERVAL '1-6' ___ FROM dual;
     ;
     ```
 
-### `L171` — `EXTRACT`, `TO_TIMESTAMP`, `TO_YMINTERVAL` & `TO_DSINTERVAL`
-- **Lernziel**: Du extrahierst Datumsteile mit `EXTRACT` und konvertierst Strings in Timestamps/Intervalle. *(Bloom: Anwenden)*
-- **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: TO_TIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_TIMESTAMP.html)
+### `L170b` — `INTERVAL DAY TO SECOND`
+- **Lernziel**: Du addierst und subtrahierst exakte Tage, Stunden, Minuten und Sekunden per Intervall-Literal. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L170`](https://chatelao.github.io/sql-schulung/#curriculum/L170)
 - **Beispiel**:
   ```sql
-  SELECT EXTRACT(YEAR FROM hiredate) AS yr
+  SELECT SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um genau **2 Tage und 5 Stunden** zu `SYSTIMESTAMP` zu addieren:
+```sql
+SELECT SYSTIMESTAMP + INTERVAL '2 05:00:00' XXX
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT SYSTIMESTAMP + INTERVAL '2 05:00:00' DAY TO SECOND
+      FROM dual
+    ;
+    ```
+
+### `L171a` — `EXTRACT`
+- **Lernziel**: Du extrahierst einzelne Datums- und Zeitkomponenten (`YEAR`, `MONTH`, `DAY`, `HOUR` ...) per ANSI-Syntax. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: EXTRACT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/EXTRACT-datetime.html)
+- **Beispiel**:
+  ```sql
+  SELECT ename
+       , EXTRACT(YEAR FROM hiredate)  AS yr
        , EXTRACT(MONTH FROM hiredate) AS mo
     FROM scott.emp
   ;
-  SELECT DATE '2026-01-15' + TO_YMINTERVAL('02-03')
-    FROM dual
-  ;
-  -- 2028-04-15
   ```
 
-- **Selbstlern-Aufgabe:** Lückentext: Extrahiere nur das Jahr aus `SYSDATE` per ANSI-Funktion:
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um nur das Jahr aus `SYSDATE` per ANSI-Funktion zu extrahieren:
 ```sql
-SELECT ___(YEAR FROM SYSDATE) FROM dual;
+SELECT XXX(YEAR FROM SYSDATE)
+  FROM dual
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
@@ -220,6 +405,79 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
     ;
     ```
     Für `HOUR`/`MINUTE`/`SECOND` benötigt `EXTRACT` einen `TIMESTAMP` (nicht `DATE`).
+
+### `L171b` — `TO_TIMESTAMP`
+- **Lernziel**: Du wandelst einen formatierten Datum/Zeit-String in einen `TIMESTAMP`-Wert um. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: TO_TIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_TIMESTAMP.html)
+- **Beispiel**:
+  ```sql
+  SELECT TO_TIMESTAMP('2026-11-19 14:30:05.250', 'YYYY-MM-DD HH24:MI:SS.FF3') AS ts_wert
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `'19.11.2026 09:15:00'` in einen `TIMESTAMP` umzuwandeln:
+```sql
+SELECT XXX('19.11.2026 09:15:00', 'DD.MM.YYYY HH24:MI:SS') AS ergebnis
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT TO_TIMESTAMP('19.11.2026 09:15:00', 'DD.MM.YYYY HH24:MI:SS') AS ergebnis
+      FROM dual
+    ;
+    ```
+
+### `L171c` — `TO_YMINTERVAL`
+- **Lernziel**: Du konvertierst eine Zeichenkette (`'YY-MM'`) in ein `INTERVAL YEAR TO MONTH`. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: TO_YMINTERVAL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_YMINTERVAL.html)
+- **Beispiel**:
+  ```sql
+  SELECT DATE '2026-01-15' + TO_YMINTERVAL('02-03') AS plus_2y_3m
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um auf `DATE '2026-01-15'` dynamisch 1 Jahr und 6 Monate aufzuschlagen:
+```sql
+SELECT DATE '2026-01-15' + XXX('01-06') AS ziel_datum
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT DATE '2026-01-15' + TO_YMINTERVAL('01-06') AS ziel_datum
+      FROM dual
+    ;
+    ```
+    Ergebnis: `2027-07-15`.
+
+### `L171d` — `TO_DSINTERVAL`
+- **Lernziel**: Du konvertierst eine Zeichenkette (`'D HH:MI:SS'`) in ein `INTERVAL DAY TO SECOND`. *(Bloom: Anwenden)*
+- **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: TO_DSINTERVAL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_DSINTERVAL.html)
+- **Beispiel**:
+  ```sql
+  SELECT SYSTIMESTAMP + TO_DSINTERVAL('0 04:30:00') AS plus_4h30m
+    FROM dual
+  ;
+  ```
+
+- **Selbstlern-Aufgabe:** Ersetze `XXX`, um zu `TIMESTAMP '2026-11-19 08:00:00'` per Funktion **3 Tage und 2 Stunden** zu addieren:
+```sql
+SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT TIMESTAMP '2026-11-19 08:00:00' + TO_DSINTERVAL('3 02:00:00') AS ende
+      FROM dual
+    ;
+    ```
 
 ### `L172` — Global Flight Schedule Time-Zone Lab
 - **Lernziel**: Du berechnest internationale Abflug- und Ankunftszeiten über Zeitzonen hinweg. *(Bloom: Anwenden)*
@@ -231,8 +489,8 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
     SELECT (FROM_TZ(TIMESTAMP '2026-11-19 10:00:00', 'Europe/Berlin') + TO_DSINTERVAL('0 09:15:00')) AT TIME ZONE 'America/New_York' AS arrival_ny
       FROM dual
     ;
-    -- Ergebnis: 2026-11-19 13:15:00 AMERICA/NEW_YORK (6h Zeitdifferenz!)
     ```
+    Ergebnis: `2026-11-19 13:15:00 AMERICA/NEW_YORK` (6 Stunden Zeitdifferenz!).
 
 ---
 
@@ -251,13 +509,26 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 ### `L174` — Users anlegen, Passwörter ändern & Roles
 - **Lernziel**: Du erstellst User und Roles und weist Rechte gebündelt zu. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L174`](https://chatelao.github.io/sql-schulung/#curriculum/L174)
-- **Beispiel**:
+- **Beispiele** *(erfordern DBA-/Admin-Rechte; ersetze Usernamen/Passwörter nach Bedarf — `XXX` bei Übungs-Usern)*:
+  1. User anlegen:
   ```sql
-  CREATE USER alice IDENTIFIED BY Secret123!;
+  CREATE USER alice IDENTIFIED BY "Secret123!";
+  ```
+  2. Role anlegen:
+  ```sql
   CREATE ROLE hr_reader;
+  ```
+  3. Login-Recht der Role geben:
+  ```sql
   GRANT CREATE SESSION TO hr_reader;
+  ```
+  4. Role dem User zuweisen:
+  ```sql
   GRANT hr_reader TO alice;
-  ALTER USER alice IDENTIFIED BY NewSecret456!;
+  ```
+  5. Passwort ändern:
+  ```sql
+  ALTER USER alice IDENTIFIED BY "NewSecret456!";
   ```
 
 - **Selbstlern-Aufgabe:** Was fehlt nach `CREATE USER u1 IDENTIFIED BY secret;` noch, damit `u1` sich einloggen kann?
@@ -268,8 +539,14 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 ### `L175` — `WITH GRANT OPTION` vs. `WITH ADMIN OPTION`
 - **Lernziel**: Du vergibst weitergebbare Rechte mit der jeweils richtigen Klausel. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L175`](https://chatelao.github.io/sql-schulung/#curriculum/L175)
-- `GRANT SELECT ON my_emp TO alice WITH GRANT OPTION;` (**Object Privilege**).
-- `GRANT CREATE TABLE TO alice WITH ADMIN OPTION;` (**System Privilege / Role**).
+- **Beispiel (Objektprivileg)**:
+  ```sql
+  GRANT SELECT ON my_emp TO alice WITH GRANT OPTION;
+  ```
+- **Beispiel (Systemprivileg / Role)**:
+  ```sql
+  GRANT CREATE TABLE TO alice WITH ADMIN OPTION;
+  ```
 
 - **Selbstlern-Aufgabe:** Welche Option gehört zu Systemprivilegien und welche zu Objektprivilegien?
 
@@ -280,7 +557,8 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 ### `L176` — Die kritische `REVOKE`-Kaskadenregel (Prüfungsliebling!)
 - **Lernziel**: Du sagst bei mehrstufigen Rechteketten sofort voraus, wer sein Recht behält und wer es verliert. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L176`](https://chatelao.github.io/sql-schulung/#curriculum/L176) · [SQL Ref: REVOKE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/REVOKE.html)
-- !!! warning "1Z0-171 Exam Trap (Kaskadenregel)"
+
+!!! warning "1Z0-171 Exam Trap (Kaskadenregel)"
     - **Object Privilege (`WITH GRANT OPTION`)**: Bei `SYS → Alice → Bob` **KASKADIERT** `REVOKE SELECT ON ... FROM alice` und entzieht das Recht automatisch auch **Bob**!
     - **System Privilege (`WITH ADMIN OPTION`)**: Bei `SYS → Alice → Bob` **KASKADIERT** `REVOKE CREATE TABLE FROM alice` **NICHT** – **Bob behält `CREATE TABLE`**!
 
@@ -302,12 +580,12 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 | **5** | `alice` | `GRANT SELECT ON scott.emp TO bob;` | `bob` darf `scott.emp` abfragen |
 | **6** | `ADMIN` / `SYS` | `REVOKE SELECT ON scott.emp FROM alice;` | **Sowohl `alice` als auch `bob` verlieren `SELECT`!** |
 
----
-
 - **Selbstlern-Aufgabe:** Spiele das 3-User-DCL-Drehbuch in `docs/labs/phase-09-dict-tz-dcl.sql` durch (oder mit `student_0X_peer`) und prüfe `USER_TAB_PRIVS`.
 
 ??? success "Musterlösung & Erklärung"
     Nach dem `REVOKE` bei Objektprivilegien verschwindet der Eintrag von User C ebenfalls aus den Privileg-Views.
+
+---
 
 ### Visuelle Orientierung: Data Dictionary, Zeitzonen & DCL-Kaskaden
 

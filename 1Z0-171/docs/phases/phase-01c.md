@@ -1,4 +1,4 @@
-# Phase 1c: 🎮 SQL-Questbook — Abenteuer, XP & Bosskampf (`L001`–`L020`)
+# Phase 1c: 🎮 SQL-Questbook — Abenteuer, XP & Bosskampf (`L001`–`L020b`)
 
 <div class="p1-variant-theme p1-theme-c" aria-hidden="true"></div>
 
@@ -12,29 +12,29 @@
   <a href="../phase-01e/">1e 🔍 Detektei</a>
 </div>
 
-Willkommen in der **Gilde der Daten-Abenteurer**! Dein Lehrer heute ist dein Gilden-Mentor, und statt trockener Paragraphen erwarten dich **20 handliche Quests in 4 Welten**. Jede Quest besteht aus einem kurzen *Mentoren-Briefing*, einer *Trainings-Runde (Lernbeispiel)* zum Warmwerden und deiner *eigenen leicht abgewandelten Quest* — gekrönt vom großen **Bosskampf in `L020`**.
+Willkommen in der **Gilde der Daten-Abenteurer**! Dein Gilden-Mentor führt dich heute durch **25 fokussierte Quests in 4 Welten** — jede Quest widmet sich genau **einer einzigen Funktion oder einem Befehl**. Jedes SQL-Beispiel lässt sich direkt **1:1 per Copy-Paste in Oracle ausführen**, und bei anpassbaren Übungen zeigt dir **`XXX`** sofort, wo dein Zauber hingehört.
 
-Sammle `50 XP` pro abgeschlossener Quest (bis `1000 XP`), verdiene optionale `⚡ Bonus-Sterne (+10 XP)` und steige vom **Daten-Lehrling** zum **Phase-1-Champion** auf!
+Sammle `50 XP` pro Quest (bis `1250 XP`), verdiene optionale `⚡ Bonus-Sterne (+10 XP)` und steige vom **Daten-Lehrling** zum **Phase-1-Champion** auf!
 
 **Exam Domains**: Domain 1 (*Relational Database Concepts*, 5 %) + Domain 2 Teil 1 (*Retrieving Data*, ca. 5 %) · **Schemas**: `SCOTT/TIGER` → `HR` · **Interactive Studio**: [Phase 1 Tracker](https://chatelao.github.io/sql-schulung/#curriculum/phase-1) · [FreeSQL Sandbox](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1) · [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) · [Flashcards D2](https://chatelao.github.io/sql-schulung/#flashcards/D2)
 
-<div class="p1-gamify-root" data-variant="1c" data-mode="rpg" data-total="20">
+<div class="p1-gamify-root" data-variant="1c" data-mode="rpg" data-total="25">
   <div class="p1-hud-top">
     <div class="p1-hud-title">🎮 Abenteurer-Status (Phase 1)</div>
     <div class="p1-hud-stats">
-      <span data-p1-counter>0 / 20 Quests · 0 XP</span>
+      <span data-p1-counter>0 / 25 Quests · 0 XP</span>
       <span class="p1-hud-rank" data-p1-rank>Daten-Lehrling 🌱</span>
     </div>
   </div>
-  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
     <div class="p1-progress-fill"></div>
   </div>
   <div class="p1-badges">
     <span class="p1-badge" data-requires="L001,L002">🏕️ Basislager-Pass</span>
     <span class="p1-badge" data-requires="L003,L004,L005,L006,L007,L008">🏰 Turm-Architekt:in</span>
-    <span class="p1-badge" data-requires="L009,L010,L011,L012">🗝️ Tor-Schlüssel</span>
-    <span class="p1-badge" data-requires="L013,L014,L015,L016,L017,L018,L019">🛡️ NULL-Bändiger:in</span>
-    <span class="p1-badge" data-requires="L020">🐉 Boss besiegt</span>
+    <span class="p1-badge" data-requires="L009,L010a,L010b,L011,L012">🗝️ Tor-Schlüssel</span>
+    <span class="p1-badge" data-requires="L013,L014,L015,L016a,L016b,L017a,L017b,L018a,L018b,L019,L020a">🛡️ NULL-Bändiger:in</span>
+    <span class="p1-badge" data-requires="L020b">🐉 Boss besiegt</span>
     <span class="p1-badge" data-requires="bonus:3">⚡ Stern-Sammler:in (3+ Bonus)</span>
   </div>
   <div class="p1-hud-footer">
@@ -160,7 +160,14 @@ Sammle `50 XP` pro abgeschlossener Quest (bis `1000 XP`), verdiene optionale `�
 
 **🧙 Mentoren-Briefing**: Jede **Table** sammelt genau eine Objektart (`DEPT`). Jede **Row** ist ein konkreter Datensatz, jede **Column** eine Eigenschaft (`deptno`, `dname`, `loc`). Der **Primary Key (PK)** ist das magische Identitäts-Siegel jeder Zeile: ==niemals doppelt und niemals `NULL`==!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**: In `SCOTT.DEPT` sind `10`, `20`, `30`, `40` der Primary Key (`DEPTNO`), in `SCOTT.EMP` ist es `EMPNO` (`7369`..`7934`).
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT deptno
+     , dname
+     , loc
+  FROM scott.dept
+;
+```
 
 **🎯 Deine Quest**: Prüfe [`SCOTT/TIGER`](../schemas/scott-tiger.md#emp-14-rows): Obwohl aktuell alle 14 Nachnamen (`ENAME`) unterschiedlich sind — warum wäre `ENAME` ein fataler Primary Key?
 
@@ -191,14 +198,18 @@ Sammle `50 XP` pro abgeschlossener Quest (bis `1000 XP`), verdiene optionale `�
 
 **🧙 Mentoren-Briefing**: `EMP.DEPTNO` ist ein **Foreign Key (FK)**, der direkt auf den Primary Key `DEPT.DEPTNO` zeigt. Dank **Referential Integrity** schützt Oracle die Brücke: Niemand kann mit `deptno = 99` angelegt werden, solange es keine Abteilung `99` in `DEPT` gibt!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
-- `ALLEN` hat `DEPTNO = 30` → gültiger Verweis auf `DEPT 30 (SALES)`.
-- `INSERT` mit `DEPTNO = 99` → blockiert durch Foreign Key Constraint!
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , deptno
+  FROM scott.emp
+;
+```
 
-**🎯 Deine Quest**: Finde in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows) die zweite Spalte, die auf ein Mitglied *derselben Tabelle (`EMPNO`)* verweist — und wer damit `SMITH`s Vorgesetzter ist.
+**🎯 Deine Quest**: Finde in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows) die zweite Spalte, die auf einen Vorgesetzten *derselben Tabelle (`EMPNO`)* verweist — und wer damit `SMITH`s Chef ist.
 
 ??? tip "Schriftrolle des Tipps"
-    Schau bei `SMITH (7369)` in die Spalte `MGR` und suche diese Nummer dann in `EMPNO`.
+    Schau bei `SMITH (7369)` in die Spalte `MGR` und suche diese Nummer in `EMPNO`.
 
 ??? success "Musterlösung & Erklärung"
     `MGR` (Manager-ID) verweist auf `EMPNO` des Vorgesetzten (`SMITH` hat `MGR = 7902` → das ist `FORD`). Nur Präsident `KING` hat `MGR = NULL`.
@@ -260,7 +271,7 @@ erDiagram
 !!! warning "🔮 Orakel-Warnung (1Z0-171 Exam Trap)"
     Verwechsle **Entity** und **Attribute** nicht mit einer **Row**: Eine Row ist eine konkrete *Instanz* einer Entity!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT dname
      , loc
@@ -268,11 +279,11 @@ SELECT dname
 ;
 ```
 
-**🎯 Deine Quest (Lückentext-Runen)**: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die `ename` und `deptno` aller Angestellten ausgibt:
+**🎯 Deine Quest (Ersetze `XXX`)**: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die `ename` und `deptno` aller Angestellten ausgibt:
 ```sql
-SELECT ___
-     , ___
-  FROM scott.___
+SELECT XXX
+     , XXX
+  FROM scott.XXX
 ;
 ```
 
@@ -358,27 +369,74 @@ flowchart LR
 
 **🧙 Mentoren-Briefing**: Genug Theorie — wir öffnen das echte Datenbank-Tor! Entweder über deine firmeninterne PDB (**Variante A**, [Setup](../getting-started/variant-a-inhouse.md)) oder sofort im Browser über **[Phase 1 in FreeSQL öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1)** (**Variante B**).
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT COUNT(*)
   FROM scott.dept
 ;
--- Erwartet: 4
 ```
 
-**🎯 Deine Quest**: Führe den Smoke-Test `SELECT COUNT(*) FROM scott.emp;` in deiner gewählten Umgebung aus und prüfe die genaue Zahl!
+**🎯 Deine Quest (Ersetze `XXX`)**: Prüfe auf dieselbe Art `scott.emp` (ersetze `XXX` durch `emp`) — welche Zahl erscheint?
+```sql
+SELECT COUNT(*)
+  FROM scott.XXX
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
     Erscheint `ORA-00942`, prüfe kurz das `scott.`-Präfix oder lade das Phase-1-Lab-Skript in FreeSQL!
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.emp
+    ;
+    ```
     Erwartete Ausgabe: **`14`**. Das Tor zur Oracle-Welt steht weit offen!
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L009" data-xp="50" data-label-todo="⚔️ Quest L009 abschließen (+50 XP)" data-label-done="✅ L009 geschafft (+50 XP)">⚔️ Quest L009 abschließen (+50 XP)</button>
 </div>
 
-### `L010` — Quest 10: Die Röntgenbrille (`DESCRIBE` & `SELECT *`)
+### `L010a` — Quest 10a: Der Röntgenblick (`DESCRIBE`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">+50 XP · ★☆☆</span>
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L010">Studio <code>L010</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du inspizierst Spaltennamen und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+
+**🧙 Mentoren-Briefing**: Mit `DESCRIBE` röntgst du jede unbekannte Tabelle auf ihre Spalten und Datentypen — ohne eine einzige Datenzeile zu laden!
+
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+DESCRIBE scott.dept;
+```
+**Erwartete Ausgabe**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`).
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Röntge **`SCOTT.EMP`** (ersetze `XXX` durch `emp`) — wie viele Spalten besitzt die Tabelle?
+```sql
+DESCRIBE scott.XXX;
+```
+
+??? tip "Schriftrolle des Tipps"
+    Die Anzahl der Ausgabezeilen bei `DESCRIBE` verrät exakt die Spaltenanzahl!
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    DESCRIBE scott.emp;
+    ```
+    **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L010a" data-xp="50" data-label-todo="⚔️ Quest L010a abschließen (+50 XP)" data-label-done="✅ L010a geschafft (+50 XP)">⚔️ Quest L010a abschließen (+50 XP)</button>
+</div>
+
+### `L010b` — Quest 10b: Alles ans Licht (`SELECT *`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">+50 XP · ★☆☆</span>
@@ -388,27 +446,38 @@ SELECT COUNT(*)
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
+**Lernziel**: Du fragst sämtliche Zeilen und Spalten einer kleinen Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
 
-**🧙 Mentoren-Briefing**: Mit `DESCRIBE` röntgst du jede unbekannte Tabelle auf ihre Spalten und Datentypen. Mit `SELECT *` holst du alle Zeilen ins Licht!
+**🧙 Mentoren-Briefing**: Mit `SELECT *` holst du alle Zeilen und alle Spalten einer Tabelle ins Licht.
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
-DESCRIBE scott.dept;
-SELECT * FROM scott.dept;
+SELECT *
+  FROM scott.dept
+;
 ```
-**Erwartete Ausgabe**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) und 4 Zeilen (`10 ACCOUNTING` bis `40 OPERATIONS`).
+**Erwartete Ausgabe**: 4 Zeilen (`10 ACCOUNTING` bis `40 OPERATIONS`).
 
-**🎯 Deine Quest**: Röntge **`SCOTT.EMP`** mit `DESCRIBE scott.emp;` und `SELECT * FROM scott.emp;` — wie viele Zeilen und wie viele Spalten besitzt die Tabelle?
+**🎯 Deine Quest (Ersetze `XXX`)**: Frage sämtliche Zeilen von **`SCOTT.EMP`** ab (ersetze `XXX` durch `emp`) — wie viele Zeilen erscheinen?
+```sql
+SELECT *
+  FROM scott.XXX
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
-    Die Anzahl der Ausgabelinien bei `DESCRIBE` verrät die Spaltenzahl, `SELECT *` zeigt alle 14 Personen.
+    Zähle die gelieferten Mitarbeiterzeilen im Ergebnis-Grid!
 
 ??? success "Musterlösung & Erklärung"
-    **`14` Zeilen** und **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+    ```sql
+    SELECT *
+      FROM scott.emp
+    ;
+    ```
+    Liefert genau **`14` Zeilen**.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L010" data-xp="50" data-label-todo="⚔️ Quest L010 abschließen (+50 XP)" data-label-done="✅ L010 geschafft (+50 XP)">⚔️ Quest L010 abschließen (+50 XP)</button>
+  <button type="button" class="p1-check-btn" data-lesson="L010b" data-xp="50" data-label-todo="⚔️ Quest L010b abschließen (+50 XP)" data-label-done="✅ L010b geschafft (+50 XP)">⚔️ Quest L010b abschließen (+50 XP)</button>
 </div>
 
 ### `L011` — Quest 11: Die zwei `ORA-`-Kobolde bändigen
@@ -425,20 +494,38 @@ SELECT * FROM scott.dept;
 
 **🧙 Mentoren-Briefing**: Wer `ORA-`-Fehler lesen kann, verliert sofort jede Scheu vor roten Zeilen! Wir locken die zwei häufigsten Kobolde jetzt absichtlich aus ihrem Versteck.
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
-- `SELECT * FROM scott.salgradee;` → `ORA-00942: table or view does not exist` (Tabellenname falsch!)
-- `SELECT hisall FROM scott.salgrade;` → `ORA-00904: "HISALL": invalid identifier` (Spaltenname falsch!)
+**⚔️ Trainings-Runde 1 (`ORA-00942` — Tabellenfehler testen)**:
+```sql
+SELECT *
+  FROM scott.empp
+;
+```
 
-**🎯 Deine Quest (Fehler absichtlich provozieren!)**:
-1. Führe `SELECT * FROM scott.empp;` aus und lies den genauen Fehlercode.
-2. Führe `SELECT enmae FROM scott.emp;` aus und lies den genauen Fehlertext.
+**⚔️ Trainings-Runde 2 (`ORA-00904` — Spaltenfehler testen)**:
+```sql
+SELECT enmae
+  FROM scott.emp
+;
+```
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Bändige beide Fehler für `scott.dept`, sodass die Abteilungsnamen sauber erscheinen:
+```sql
+SELECT XXX
+  FROM scott.XXX
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
-    Achte auf den Unterschied: Einmal fehlt die ganze Tabelle (`942`), einmal nur eine einzelne Spalte (`904`).
+    `ORA-00942` = Tabelle falsch (`dept`), `ORA-00904` = Spalte falsch (`dname`).
 
 ??? success "Musterlösung & Erklärung"
-    1. `ORA-00942: table or view does not exist` → Tabellenname oder Schema-Prefix falsch (`scott.emp`).
-    2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname falsch geschrieben (`ename`).
+    ```sql
+    SELECT dname
+      FROM scott.dept
+    ;
+    ```
+    1. `ORA-00942: table or view does not exist` → Tabellenname oder Schema-Prefix falsch.
+    2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname falsch geschrieben.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L011" data-xp="50" data-label-todo="⚔️ Quest L011 abschließen (+50 XP)" data-label-done="✅ L011 geschafft (+50 XP)">⚔️ Quest L011 abschließen (+50 XP)</button>
@@ -457,7 +544,7 @@ SELECT * FROM scott.dept;
 
 **🧙 Mentoren-Briefing**: Auf ins Königreich `HR` (107 Mitarbeitende, 27 Abteilungen)! Um nicht von hunderten Zeilen erschlagen zu werden, setzen wir mit `FETCH FIRST 5 ROWS ONLY` ein sauber begrenztes Sichtfenster.
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT employee_id
      , first_name
@@ -467,17 +554,27 @@ SELECT employee_id
  FETCH FIRST 5 ROWS ONLY
 ;
 ```
-**Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
+**Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000` bis `104 Bruce Ernst 6000`).
 
-**🎯 Deine Quest**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Schreibe die passende `SELECT`-Abfrage!
+**🎯 Deine Quest (Ersetze `XXX`)**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Ersetze `XXX` durch `departments`:
+```sql
+SELECT *
+  FROM hr.XXX
+;
+```
 
 **⚡ Bonus-Stern (+10 XP)**: Begrenze die Ausgabe von `HR.DEPARTMENTS` testweise auf nur **3 Zeilen**!
 
 ??? tip "Schriftrolle des Tipps"
-    Mit `SELECT * FROM hr.departments;` siehst du alle Zeilen, mit `FETCH FIRST 3 ROWS ONLY` nur eine kleine Vorschau.
+    Mit `FETCH FIRST 3 ROWS ONLY` holst du dir nur eine kleine Vorschau.
 
 ??? success "Musterlösung & Erklärung"
-    `SELECT * FROM hr.departments;` liefert **27 Zeilen**. *(Bonus: `SELECT * FROM hr.departments FETCH FIRST 3 ROWS ONLY;`)*
+    ```sql
+    SELECT *
+      FROM hr.departments
+    ;
+    ```
+    Liefert **27 Zeilen**. *(Bonus: `SELECT * FROM hr.departments FETCH FIRST 3 ROWS ONLY;`)*
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L012" data-xp="50" data-label-todo="⚔️ Quest L012 abschließen (+50 XP)" data-label-done="✅ L012 geschafft (+50 XP)">⚔️ Quest L012 abschließen (+50 XP)</button>
@@ -486,7 +583,7 @@ SELECT employee_id
 
 ---
 
-## Welt 3: Die Schatzkammer der Queries (`L013`–`L020`)
+## Welt 3: Die Schatzkammer der Queries (`L013`–`L020b`)
 
 ### `L013` — Quest 13: Gezielte Beute (Projection)
 
@@ -501,7 +598,7 @@ SELECT employee_id
 
 **🧙 Mentoren-Briefing**: Profis schleppen niemals den ganzen Tresor durch die Gegend — sie greifen per **Projection** exakt nur die Spalten heraus, die für den Bericht zählen.
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT empno
      , ename
@@ -512,10 +609,17 @@ SELECT empno
 ```
 **Erwartete Ausgabe**: 14 Zeilen, aber nur noch **4 statt 8 Spalten**.
 
-**🎯 Deine Quest**: Hole aus `HR.JOBS` ausschließlich die Spalten `job_id`, `job_title` und `max_salary`.
+**🎯 Deine Quest (Ersetze `XXX`)**: Hole aus `HR.JOBS` ausschließlich die Spalten `job_id`, `job_title` und `max_salary`:
+```sql
+SELECT XXX
+     , XXX
+     , XXX
+  FROM hr.jobs
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
-    Schreibe die drei Spaltennamen im 6-Char-River-Stil hinter `SELECT` und nenne dahinter `FROM hr.jobs`.
+    Setze die drei Spaltennamen im 6-Char-River-Stil ein (`job_id`, `job_title`, `max_salary`).
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -524,8 +628,8 @@ SELECT empno
          , max_salary
       FROM hr.jobs
     ;
-    -- 19 Zeilen
     ```
+    Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L013" data-xp="50" data-label-todo="⚔️ Quest L013 abschließen (+50 XP)" data-label-done="✅ L013 geschafft (+50 XP)">⚔️ Quest L013 abschließen (+50 XP)</button>
@@ -545,7 +649,7 @@ SELECT empno
 
 **🧙 Mentoren-Briefing**: Verwandle Monatsgehälter live in Jahrespakete — und zwar völlig risikolos, denn die echte Tabelle auf dem Server ändert sich durch ein `SELECT` keinen Millimeter!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -556,16 +660,16 @@ SELECT ename
 ```
 **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
-**🎯 Deine Quest (Lückentext)**: Berechne für alle 14 Personen in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus als `jahrespaket`:
+**🎯 Deine Quest (Ersetze `XXX`)**: Berechne für alle 14 Personen in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus als `jahrespaket`:
 ```sql
 SELECT ename
-     , sal * ___ + ___ AS jahrespaket
+     , sal * XXX + XXX AS jahrespaket
   FROM scott.emp
 ;
 ```
 
 ??? tip "Schriftrolle des Tipps"
-    Zwölf Monate mal Gehalt plus einmalig `500`!
+    Zwölf Monate mal Gehalt (`12`) plus einmalig `500`!
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -594,37 +698,47 @@ SELECT ename
 
 **🧙 Mentoren-Briefing**: `*` und `/` binden immer stärker als `+` und `-`. Nur runde Klammern `( )` zwingen Oracle, zuerst zu addieren!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal + 100 * 12 AS mit_einmalbonus
      , (sal + 100) * 12 AS mit_monatsplus
   FROM scott.emp
 ;
--- Bei ALLEN (sal = 1600): 2800 vs. 20400!
 ```
 
-**🎯 Deine Quest**: Berechne für **`SMITH`** (`sal = 800`) im Kopf das exakte Ergebnis beider Ausdrücke, *bevor* du sie ausführst:
-1. `sal + 200 * 12`
-2. `(sal + 200) * 12`
+**🎯 Deine Quest (Ersetze `XXX`)**: Berechne für **`SMITH`** (`sal = 800`) die Ergebnisse für `+ 200` im Kopf und ersetze dann beide `XXX` durch `200`:
+```sql
+SELECT ename
+     , sal + XXX * 12 AS ohne_klammern
+     , (sal + XXX) * 12 AS mit_klammern
+  FROM scott.emp
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
-    Bei (1) rechnest du `200 * 12` zuerst; bei (2) addierst du erst `800 + 200`.
+    Bei `ohne_klammern` rechnest du `200 * 12` zuerst; bei `mit_klammern` addierst du erst `800 + 200`.
 
 ??? success "Musterlösung & Erklärung"
-    1. `800 + 2400 = 3200` (Multiplikation bindet stärker!)
-    2. `1000 * 12 = 12000` (Klammern erzwingen Addition zuerst).
+    ```sql
+    SELECT ename
+         , sal + 200 * 12 AS ohne_klammern
+         , (sal + 200) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
+    Bei `SMITH`: `3200` vs. `12000`.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L015" data-xp="50" data-label-todo="⚔️ Quest L015 abschließen (+50 XP)" data-label-done="✅ L015 geschafft (+50 XP)">⚔️ Quest L015 abschließen (+50 XP)</button>
 </div>
 
-### `L016` — Quest 16: Der Endgegner-Trick namens `NULL`
+### `L016a` — Quest 16a: Der Fluch der unbekannten `NULL`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">+50 XP · ★★★</span>
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT → HR</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio <code>L016</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html">Oracle 26ai Ref ↗</a>
 </div>
@@ -637,14 +751,14 @@ SELECT ename
 flowchart LR
     Q["sal + comm"] -->|"comm ist NULL (SMITH)"| N["Ergebnis: NULL"]
     Q -->|"comm ist 0 (TURNER)"| T["Ergebnis: 1500"]
-    Q -->|"mit Schutzschild NVL(comm, 0)"| S["Ergebnis: 800 + 0 = 800"]
+    Q -->|"comm ist 300 (ALLEN)"| A["Ergebnis: 1900"]
 ```
-*Alt-Text: Flussdiagramm zum Verhalten von NULL vs. 0 und der Absicherung mit NVL(comm, 0).*
+*Alt-Text: Flussdiagramm zum Verhalten von NULL (SMITH) vs. 0 (TURNER) und 300 (ALLEN).*
 
 !!! warning "🔮 Orakel-Warnung (1Z0-171 Exam Trap)"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt `NULL`!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -655,12 +769,67 @@ SELECT ename
 ```
 **Erwartete Ausgabe**: `SMITH (800 + NULL -> NULL)`, `ALLEN (1600 + 300 -> 1900)`, `TURNER (1500 + 0 -> 1500)`.
 
-**🎯 Deine Quest (Lückentext)**: Rüste deine Query mit dem `NVL`-Schutzschild aus, damit `NULL` bei `comm` als `0` gezählt wird:
+**🎯 Deine Quest (Ersetze `XXX`)**: Prüfe dieselbe `NULL`-Falle im `HR`-Reich! Ersetze `XXX` durch `commission_pct` und schau, bei welchen Zeilen `gesamt_test` zu `NULL` wird:
+```sql
+SELECT first_name
+     , last_name
+     , salary
+     , commission_pct
+     , salary + salary * XXX AS gesamt_test
+  FROM hr.employees
+ FETCH FIRST 10 ROWS ONLY
+;
+```
+
+??? tip "Schriftrolle des Tipps"
+    Die Spalte heißt `commission_pct` — bei Nicht-Vertriebsmitarbeitenden enthält sie `NULL`.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * commission_pct AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+    Da `commission_pct` bei allen 10 gezeigten Mitarbeitenden `NULL` ist, liefert `salary + salary * commission_pct` ebenfalls `NULL`!
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L016a" data-xp="50" data-label-todo="⚔️ Quest L016a abschließen (+50 XP)" data-label-done="✅ L016a geschafft (+50 XP)">⚔️ Quest L016a abschließen (+50 XP)</button>
+</div>
+
+### `L016b` — Quest 16b: Das Schutzschild `NVL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">+50 XP · ★★☆</span>
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio <code>L016</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du schützt Rechnungen mit `NVL(spalte, ersatzwert)` vor unerwarteten `NULL`-Werten. *(Bloom: Anwenden)*
+
+**🧙 Mentoren-Briefing**: Mit dem Schutzschild **`NVL(ausdruck, ersatzwert)`** verwandelst du jedes `NULL` gezielt in eine sichere Zahl wie `0` — bevor du rechnest!
+
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , comm
+     , NVL(comm, 0) AS comm_sicher
+  FROM scott.emp
+;
+```
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Rüste die Gehaltsabfrage mit dem `NVL`-Schutzschild aus, damit `NULL` bei `comm` als `0` gezählt wird:
 ```sql
 SELECT ename
      , sal
      , comm
-     , sal + ___(comm, 0) AS gesamt
+     , sal + XXX(comm, 0) AS gesamt
   FROM scott.emp
 ;
 ```
@@ -668,7 +837,7 @@ SELECT ename
 **⚡ Bonus-Stern (+10 XP)**: Warum wäre `NVL(sal + comm, 0)` statt `sal + NVL(comm, 0)` ein grober Bug?
 
 ??? tip "Schriftrolle des Tipps"
-    Setze den Schutzschild direkt um `comm` (`NVL(comm, 0)`), bevor `+` rechnet!
+    Setze `NVL` direkt an der `XXX`-Stelle vor `(comm, 0)` ein!
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -682,11 +851,56 @@ SELECT ename
     Ohne `NVL` liefert `sal + comm` für 10 von 14 Mitarbeitenden `NULL`! *(Bonus: `NVL(sal + comm, 0)` würde bei `SMITH` zuerst `800 + NULL = NULL` rechnen und dann das gesamte Gehalt auf `0` löschen!)*
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L016" data-xp="50" data-label-todo="⚔️ Quest L016 abschließen (+50 XP)" data-label-done="✅ L016 geschafft (+50 XP)">⚔️ Quest L016 abschließen (+50 XP)</button>
-  <button type="button" class="p1-bonus-btn" data-lesson="L016" data-bonus="10" data-label-todo="⚡ Bonus-Stern (+10 XP)" data-label-done="🌟 Bonus gesichert (+10 XP)">⚡ Bonus-Stern (+10 XP)</button>
+  <button type="button" class="p1-check-btn" data-lesson="L016b" data-xp="50" data-label-todo="⚔️ Quest L016b abschließen (+50 XP)" data-label-done="✅ L016b geschafft (+50 XP)">⚔️ Quest L016b abschließen (+50 XP)</button>
+  <button type="button" class="p1-bonus-btn" data-lesson="L016b" data-bonus="10" data-label-todo="⚡ Bonus-Stern (+10 XP)" data-label-done="🌟 Bonus gesichert (+10 XP)">⚡ Bonus-Stern (+10 XP)</button>
 </div>
 
-### `L017` — Quest 17: Banner & Schilder (`AS` vs. `"Double Quotes"`)
+### `L017a` — Quest 17a: Banner & Schilder mit `AS`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">+50 XP · ★☆☆</span>
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio <code>L017</code></a>
+</div>
+
+**Lernziel**: Du benennst Ausgabespalten mit `AS` lesbar um und kennst die automatische Großschreibung. *(Bloom: Analysieren)*
+
+**🧙 Mentoren-Briefing**: Gib deinen Ergebnisspalten saubere Namen mit `AS`! Ohne Anführungszeichen macht Oracle daraus automatisch `GROSSBUCHSTABEN`.
+
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT ename AS employee_name
+     , sal * 12 AS annual_sal
+  FROM scott.emp
+;
+```
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Vergib für `ename` den Alias `mitarbeiter` und für `sal * 12` den Alias `jahres_gehalt`:
+```sql
+SELECT ename AS XXX
+     , sal * 12 AS XXX
+  FROM scott.emp
+;
+```
+
+??? tip "Schriftrolle des Tipps"
+    Ohne Leerzeichen brauchst du keine Anführungszeichen — nur den Bezeichner mit Unterstrich.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT ename AS mitarbeiter
+         , sal * 12 AS jahres_gehalt
+      FROM scott.emp
+    ;
+    ```
+    In der Ausgabe erscheinen `MITARBEITER` und `JAHRES_GEHALT`.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L017a" data-xp="50" data-label-todo="⚔️ Quest L017a abschließen (+50 XP)" data-label-done="✅ L017a geschafft (+50 XP)">⚔️ Quest L017a abschließen (+50 XP)</button>
+</div>
+
+### `L017b` — Quest 17b: Edle Schilder mit `"Double Quotes"`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">+50 XP · ★★☆</span>
@@ -695,34 +909,46 @@ SELECT ename
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio <code>L017</code></a>
 </div>
 
-**Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+**Lernziel**: Du nutzt doppelte Anführungszeichen (`"..."`) für Spalten-Aliase mit Leerzeichen und exakter Schreibweise. *(Bloom: Analysieren)*
 
-**🧙 Mentoren-Briefing**: Gib deinen Ergebnisspalten saubere Namen! Ohne Anführungszeichen macht Oracle daraus `GROSSBUCHSTABEN`; mit `"Double Quotes"` bewahrst du Leerzeichen und exakte Schreibweise.
+**🧙 Mentoren-Briefing**: Mit `"Double Quotes"` bewahrst du Leerzeichen und exakte Groß-/Kleinschreibung in deinen Spaltentiteln.
 
 !!! warning "🔮 Orakel-Warnung (1Z0-171 Exam Trap)"
     Verwende für Spalten-Aliases **niemals** `'Single Quotes'` — sonst wirft Oracle `ORA-00923`!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
-SELECT ename AS employee_name
-     , sal * 12 "Annual Salary"
+SELECT ename AS "Employee Name"
+     , sal * 12 AS "Annual Salary"
   FROM scott.emp
 ;
 ```
 
-**🎯 Deine Quest**: Welcher exakte Unterschied zeigt sich im Tabellenkopf zwischen `AS jahres_gehalt` und `AS "Jahres Gehalt"`?
+**🎯 Deine Quest (Ersetze `XXX`)**: Setze für `sal * 12` den exakten Titel `"Jahres Gehalt"` (mit Leerzeichen!) ein:
+```sql
+SELECT ename AS "Mitarbeiter"
+     , sal * 12 AS "XXX"
+  FROM scott.emp
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
-    Achte auf Groß-/Kleinschreibung und das Leerzeichen!
+    Die doppelten Anführungszeichen stehen schon um `"XXX"` herum!
 
 ??? success "Musterlösung & Erklärung"
-    `AS jahres_gehalt` wird zu **`JAHRES_GEHALT`** (Großbuchstaben). Doppelte Anführungszeichen `"Jahres Gehalt"` erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen.
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "Jahres Gehalt"
+      FROM scott.emp
+    ;
+    ```
+    Leerzeichen und Groß-/Kleinschreibung bleiben exakt erhalten.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L017" data-xp="50" data-label-todo="⚔️ Quest L017 abschließen (+50 XP)" data-label-done="✅ L017 geschafft (+50 XP)">⚔️ Quest L017 abschließen (+50 XP)</button>
+  <button type="button" class="p1-check-btn" data-lesson="L017b" data-xp="50" data-label-todo="⚔️ Quest L017b abschließen (+50 XP)" data-label-done="✅ L017b geschafft (+50 XP)">⚔️ Quest L017b abschließen (+50 XP)</button>
 </div>
 
-### `L018` — Quest 18: Textschmiede (`||` & `q'[...]'`)
+### `L018a` — Quest 18a: Textschmiede mit `||`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">+50 XP · ★★☆</span>
@@ -732,30 +958,80 @@ SELECT ename AS employee_name
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+**Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 
-**🧙 Mentoren-Briefing**: Der Doppel-Balken **`||`** schmiedet Spalten und `'Text-Literale'` nahtlos zusammen — und `q'[...]'` rettet dich entspannt bei Apostrophen wie `Department's`!
+**🧙 Mentoren-Briefing**: Der Doppel-Balken **`||`** schmiedet Spalten und `'Text-Literale'` nahtlos zusammen!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
 SELECT ename || ' works as a ' || job AS summary
   FROM scott.emp
 ;
-SELECT q'[Department's Name: ]' || dname AS label
-  FROM scott.dept
-;
 ```
 
-**🎯 Deine Quest**: Was liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? *(Tipp: Vergleiche das Ergebnis mit `L016`!)*
+**🎯 Deine Quest (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und vergleiche das Ergebnis bewusst mit `L016a`:
+```sql
+SELECT 'Hello ' || XXX || 'World' AS greeting
+  FROM dual
+;
+```
 
 ??? tip "Schriftrolle des Tipps"
     Anders als `+` stürzt `||` bei `NULL` nicht ab!
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 'Hello ' || NULL || 'World' AS greeting
+      FROM dual
+    ;
+    ```
     **`'Hello World'`**! Anders als Arithmetik (`+`) ignoriert `||` ein `NULL` und behandelt es wie eine leere Zeichenkette.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L018" data-xp="50" data-label-todo="⚔️ Quest L018 abschließen (+50 XP)" data-label-done="✅ L018 geschafft (+50 XP)">⚔️ Quest L018 abschließen (+50 XP)</button>
+  <button type="button" class="p1-check-btn" data-lesson="L018a" data-xp="50" data-label-todo="⚔️ Quest L018a abschließen (+50 XP)" data-label-done="✅ L018a geschafft (+50 XP)">⚔️ Quest L018a abschließen (+50 XP)</button>
+</div>
+
+### `L018b` — Quest 18b: Apostroph-Schild `q'[...]'`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">+50 XP · ★★☆</span>
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L018">Studio <code>L018</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du schreibst Apostrophe in Textliteralen sauber und ohne doppeltes Escaping über `q'[...]'`. *(Bloom: Anwenden)*
+
+**🧙 Mentoren-Briefing**: Steckt ein englisches Apostroph wie `Department's` im Text, rettet dich **`q'[...]'`** vor zerbrochenen Strings!
+
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT q'[Department's Name: ]' || dname AS label
+  FROM scott.dept
+;
+```
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Erzeuge mit `q'[...]'` für alle 14 Mitarbeitenden in `scott.emp` den Text `Employee's Name: SMITH` (ersetze `XXX` durch `ename`):
+```sql
+SELECT q'[Employee's Name: ]' || XXX AS emp_label
+  FROM scott.emp
+;
+```
+
+??? tip "Schriftrolle des Tipps"
+    Die Mitarbeiterspalte heißt `ename`.
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT q'[Employee's Name: ]' || ename AS emp_label
+      FROM scott.emp
+    ;
+    ```
+    Statt `[...]` funktionieren auch `(...)`, `{...}` oder `!...!`.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L018b" data-xp="50" data-label-todo="⚔️ Quest L018b abschließen (+50 XP)" data-label-done="✅ L018b geschafft (+50 XP)">⚔️ Quest L018b abschließen (+50 XP)</button>
 </div>
 
 ### `L019` — Quest 19: Duplikat-Bann mit `DISTINCT`
@@ -774,23 +1050,24 @@ SELECT q'[Department's Name: ]' || dname AS label
 !!! warning "🔮 Orakel-Warnung (1Z0-171 Exam Trap)"
     `DISTINCT` darf nur **einmal direkt nach `SELECT`** stehen und wirkt immer auf **alle** gelisteten Spalten gemeinsam (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`)!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde 1 (1 Spalte → 3 Zeilen `10, 20, 30`)**:
 ```sql
 SELECT DISTINCT deptno
   FROM scott.emp
 ;
--- 3 Zeilen (10, 20, 30)
+```
 
+**⚔️ Trainings-Runde 2 (2 Spalten → 9 eindeutige Paare)**:
+```sql
 SELECT DISTINCT deptno
      , job
   FROM scott.emp
 ;
--- 9 eindeutige Paare
 ```
 
-**🎯 Deine Quest (Lückentext)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und sortiert aus:
+**🎯 Deine Quest (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und sortiert aus:
 ```sql
-SELECT ___ deptno
+SELECT XXX deptno
      , job
   FROM scott.emp
  ORDER BY deptno
@@ -816,34 +1093,81 @@ SELECT ___ deptno
   <button type="button" class="p1-check-btn" data-lesson="L019" data-xp="50" data-label-todo="⚔️ Quest L019 abschließen (+50 XP)" data-label-done="✅ L019 geschafft (+50 XP)">⚔️ Quest L019 abschließen (+50 XP)</button>
 </div>
 
-### `L020` — 🐉 Bosskampf: Die `DUAL`-Tabelle & der Phase-1-Schwur
+### `L020a` — Quest 20a: Die kleine Rechentafel `DUAL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">+50 XP · ★☆☆</span>
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio <code>L020</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen unabhängig von Benutzertabellen. *(Bloom: Anwenden)*
+
+**🧙 Mentoren-Briefing**: Für einmalige Berechnungen besitzt Oracle die winzige 1-Zeilen-Tabelle **`DUAL`** (Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;` ohne `FROM`, für `1Z0-171` bleibt `FROM dual` der Goldstandard).
+
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
+```sql
+SELECT 24 * 60 AS mins_per_day
+  FROM dual
+;
+```
+
+**🎯 Deine Quest (Ersetze `XXX`)**: Berechne über `DUAL` die Stunden einer Woche (`7 * 24`):
+```sql
+SELECT XXX * 24 AS stunden_pro_woche
+  FROM dual
+;
+```
+
+??? tip "Schriftrolle des Tipps"
+    Eine Woche hat `7` Tage!
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 7 * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+    Liefert `168` in genau **1 Zeile**.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L020a" data-xp="50" data-label-todo="⚔️ Quest L020a abschließen (+50 XP)" data-label-done="✅ L020a geschafft (+50 XP)">⚔️ Quest L020a abschließen (+50 XP)</button>
+</div>
+
+### `L020b` — 🐉 Bosskampf: `SYSDATE` & der Phase-1-Schwur
 
 <div class="p1-meta">
   <span class="p1-meta-pill">+50 XP · ★★★ BOSS</span>
   <span class="p1-meta-pill">Bloom: Anwenden</span>
   <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio <code>L020</code></a>
-  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+**Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datum ab und beweist deinen Phase-1-Gesamtüberblick. *(Bloom: Anwenden)*
 
-**🧙 Mentoren-Briefing**: Letzte Prüfung vor Welt 2! Für einmalige Berechnungen oder `SYSDATE` besitzt Oracle die 1-Zeilen-Tabelle **`DUAL`** (Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;` ohne `FROM`, für `1Z0-171` bleibt `FROM dual` der Goldstandard).
+**🧙 Mentoren-Briefing**: Letzte Prüfung vor Welt 2! Mit **`SYSDATE`** (ohne Klammern!) fragst du das aktuelle Datenbankdatum ab — und im Bosskampf kombinierst du alle Werkzeuge dieser Phase!
 
-**⚔️ Trainings-Runde (Lernbeispiel)**:
+**⚔️ Trainings-Runde (Lernbeispiel — Copy-Paste ausführbar)**:
 ```sql
-SELECT 24 * 60 AS mins_per_day
-     , SYSDATE
+SELECT SYSDATE AS heute
   FROM dual
 ;
 ```
 
-**🎯 Bosskampf (Phase-1-Abschlussaufgabe)**: Kombiniere Projektion, Textverkettung und Double-Quote-Alias in einer Query auf `SCOTT.EMP`, sodass für alle 14 Mitarbeitenden der Satz `SMITH (CLERK) earns 800 per month` in der Spalte `"Employee Summary"` erscheint!
+**🎯 Bosskampf (Ersetze `XXX`)**: Kombiniere Projektion, Textverkettung und Double-Quote-Alias auf `SCOTT.EMP`, sodass für alle 14 Mitarbeitenden der Satz `SMITH (CLERK) earns 800 per month` in `"Employee Summary"` erscheint (ersetze beide `XXX` durch `job` und `sal`):
+```sql
+SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+  FROM scott.emp
+;
+```
 
 **⚡ Boss-Bonus (+10 XP)**: Nutze `q'[...]'` für den Satz `SMITH's job: CLERK | Package: 800` unter Verwendung von `sal + NVL(comm, 0)`!
 
 ??? tip "Schriftrolle des Tipps"
-    Verkette `ename || ' (' || job || ') earns ' || sal || ' per month'` und setze `AS "Employee Summary"`.
+    Zwischen `' ('` und `') earns '` steht `job`, danach `sal`.
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -851,12 +1175,17 @@ SELECT 24 * 60 AS mins_per_day
       FROM scott.emp
     ;
     ```
-    *(Bonus-Lösung: `SELECT ename || q'['s job: ]' || job || ' | Package: ' || (sal + NVL(comm, 0)) AS summary FROM scott.emp;`)*
+    *(Bonus-Lösung:)*
+    ```sql
+    SELECT ename || q'['s job: ]' || job || ' | Package: ' || (sal + NVL(comm, 0)) AS summary
+      FROM scott.emp
+    ;
+    ```
     **Boss besiegt!** Wiederhole als Nächstes die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und schreite siegreich in Phase 2!
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L020" data-xp="50" data-label-todo="🐉 Boss L020 besiegen (+50 XP)" data-label-done="🏆 Boss besiegt (+50 XP)">🐉 Boss L020 besiegen (+50 XP)</button>
-  <button type="button" class="p1-bonus-btn" data-lesson="L020" data-bonus="10" data-label-todo="⚡ Boss-Bonus (+10 XP)" data-label-done="🌟 Boss-Bonus gesichert (+10 XP)">⚡ Boss-Bonus (+10 XP)</button>
+  <button type="button" class="p1-check-btn" data-lesson="L020b" data-xp="50" data-label-todo="🐉 Boss L020b besiegen (+50 XP)" data-label-done="🏆 Boss besiegt (+50 XP)">🐉 Boss L020b besiegen (+50 XP)</button>
+  <button type="button" class="p1-bonus-btn" data-lesson="L020b" data-bonus="10" data-label-todo="⚡ Boss-Bonus (+10 XP)" data-label-done="🌟 Boss-Bonus gesichert (+10 XP)">⚡ Boss-Bonus (+10 XP)</button>
 </div>
 
 ---

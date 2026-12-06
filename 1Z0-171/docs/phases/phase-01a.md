@@ -1,4 +1,4 @@
-# Phase 1a: ☕ Kaffeetisch & Notizbuch — Grundlagen & `SELECT` (`L001`–`L020`)
+# Phase 1a: ☕ Kaffeetisch & Notizbuch — Grundlagen & `SELECT` (`L001`–`L020b`)
 
 <div class="p1-variant-theme p1-theme-a" aria-hidden="true"></div>
 
@@ -12,29 +12,29 @@
   <a href="../phase-01e/">1e 🔍 Detektei</a>
 </div>
 
-Schön, dass du da bist! Hol dir eine Tasse Kaffee oder Tee, lehn dich kurz zurück und vergiss jede trockene Informatik-Vorlesung, die du je gesehen hast. In den nächsten 20 kleinen Kapiteln begleite ich dich durch deine ==erste Woche als neue:r Junior-Daten-Analyst:in bei *SCOTT & Co.*== — ganz ohne Hektik, mit verständlichen Alltagsbildern und viel Freude am Ausprobieren.
+Schön, dass du da bist! Hol dir eine Tasse Kaffee oder Tee, lehn dich kurz zurück und vergiss jede trockene Informatik-Vorlesung, die du je gesehen hast. In diesen 25 kleinen Häppchen begleite ich dich durch deine ==erste Woche als neue:r Junior-Daten-Analyst:in bei *SCOTT & Co.*== — immer **genau eine einzige Funktion oder einen Befehl pro Lektion**, ganz ohne Überladung.
 
-Nach jedem Lernbeispiel wartet sofort eine leicht abgewandelte Mini-Übung auf dich, damit dein Wissen vom Kopf direkt in die Finger wandert. Und keine Sorge vor Fehlern: Fehler sind in SQL keine Panne, sondern kleine Wegweiser.
+Jedes SQL-Beispiel ist **sofort per Copy-Paste in Oracle ausführbar** (immer genau ein Statement pro Box). Wo du eine Übung selbst anpassen sollst, markiert **`XXX`** unübersehbar die Stelle.
 
 **Exam Domains**: Domain 1 (*Relational Database Concepts*, 5 %) + Domain 2 Teil 1 (*Retrieving Data*, ca. 5 %) · **Schemas**: `SCOTT/TIGER` (`EMP`, `DEPT`) → `HR` (`EMPLOYEES`, `DEPARTMENTS`) · **Interactive Studio**: [Phase 1 Tracker](https://chatelao.github.io/sql-schulung/#curriculum/phase-1) · [FreeSQL Sandbox](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1) · [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) · [Flashcards D2](https://chatelao.github.io/sql-schulung/#flashcards/D2)
 
-<div class="p1-gamify-root" data-variant="1a" data-mode="stamps" data-total="20">
+<div class="p1-gamify-root" data-variant="1a" data-mode="stamps" data-total="25">
   <div class="p1-hud-top">
     <div class="p1-hud-title">☕ Deine Kaffeetisch-Stempelkarte</div>
     <div class="p1-hud-stats">
-      <span data-p1-counter>0 / 20 Stempel</span>
+      <span data-p1-counter>0 / 25 Stempel</span>
       <span class="p1-hud-rank" data-p1-rank>Erster Schluck Kaffee ☕</span>
     </div>
   </div>
-  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
     <div class="p1-progress-fill"></div>
   </div>
   <div class="p1-badges">
     <span class="p1-badge" data-requires="L001,L002">☕ Montag-Start</span>
     <span class="p1-badge" data-requires="L003,L004,L005,L006,L007,L008">🗂️ Architektur-Blick</span>
-    <span class="p1-badge" data-requires="L009,L010,L011,L012">🔌 Verbindung steht</span>
-    <span class="p1-badge" data-requires="L013,L014,L015,L016">🧮 NULL-Versteher:in</span>
-    <span class="p1-badge" data-requires="L017,L018,L019,L020">🏆 Goldener Kaffeebecher</span>
+    <span class="p1-badge" data-requires="L009,L010a,L010b,L011,L012">🔌 Verbindung steht</span>
+    <span class="p1-badge" data-requires="L013,L014,L015,L016a,L016b">🧮 NULL-Versteher:in</span>
+    <span class="p1-badge" data-requires="L017a,L017b,L018a,L018b,L019,L020a,L020b">🏆 Goldener Kaffeebecher</span>
   </div>
   <div class="p1-hud-footer">
     <span class="p1-feedback" data-p1-feedback aria-live="polite">Stemple jede Lektion nach der Übung einfach ab — alles bleibt lokal in deinem Browser gespeichert.</span>
@@ -151,15 +151,15 @@ Denk dir jede **Table** wie einen sauberen Aktenschrank für genau ein Thema: Ei
 
 Damit zwei ähnliche Mappen nie verwechselt werden, bekommt jede Mappe einen **Primary Key (PK)** — eine Art unverwechselbare Personalausweisnummer. Zwei goldene Regeln gelten für jeden Primary Key: Er darf ==niemals doppelt== vorkommen und ==niemals `NULL`== (leer) sein.
 
-!!! example "Lernbeispiel: So sieht der Schrank `SCOTT.DEPT` aus"
-    | `DEPTNO` (PK) | `DNAME` | `LOC` |
-    | :---: | :--- | :--- |
-    | `10` | `ACCOUNTING` | `NEW YORK` |
-    | `20` | `RESEARCH` | `DALLAS` |
-    | `30` | `SALES` | `CHICAGO` |
-    | `40` | `OPERATIONS` | `BOSTON` |
-
-    `DEPTNO` ist der Primary Key von `DEPT`: Jede Zahl (`10`, `20`, `30`, `40`) existiert genau einmal und ist nie leer.
+!!! example "Lernbeispiel: So sieht der Schrank `SCOTT.DEPT` aus (Copy-Paste ausführbar)"
+    ```sql
+    SELECT deptno
+         , dname
+         , loc
+      FROM scott.dept
+    ;
+    ```
+    `DEPTNO` (`10, 20, 30, 40`) ist der Primary Key von `DEPT`: Jede Zahl existiert genau einmal und ist nie leer.
 
 !!! question "Jetzt du — leicht abgewandelt"
     Schau in die Datentabelle von [`SCOTT/TIGER`](../schemas/scott-tiger.md#emp-14-rows): Aktuell sind alle 14 Nachnamen (`ENAME`) in `SCOTT.EMP` verschieden. Warum taugt `ENAME` trotzdem **nicht** als Primary Key, und welche Spalte übernimmt stattdessen diese Rolle?
@@ -184,10 +184,14 @@ Damit zwei ähnliche Mappen nie verwechselt werden, bekommt jede Mappe einen **P
 
 Jetzt verknüpfen wir beide Aktenschränke! In `SCOTT.EMP` steht bei `SMITH` in der Spalte `DEPTNO` die Zahl `20`. Diese Spalte ist ein **Foreign Key (FK)** — also ein Verweis auf den Primary Key `DEPT.DEPTNO`. Oracle wacht dabei wie ein freundlicher Türsteher (**Referential Integrity**): Du kannst niemanden in die Fantasie-Abteilung `99` stecken, solange `99` nicht in `DEPT` existiert.
 
-!!! example "Lernbeispiel: Der Verweis in Aktion"
-    - `SMITH` (`EMPNO = 7369`) trägt `DEPTNO = 20` → verweist auf `DEPT` Zeile `20 (RESEARCH, DALLAS)`.
-    - Versuch, einen neuen Mitarbeiter mit `DEPTNO = 99` anzulegen → **abgelehnt!** (`ORA-02291: parent key not found`).
-    - Anders als ein Primary Key darf ein Foreign Key aber **mehrfach vorkommen** (mehrere Leute arbeiten in `DEPTNO = 20`) und darf oft sogar **`NULL`** sein (noch keine Abteilung zugewiesen).
+!!! example "Lernbeispiel: Der Verweis in `SCOTT.EMP` (Copy-Paste ausführbar)"
+    ```sql
+    SELECT ename
+         , deptno
+      FROM scott.emp
+    ;
+    ```
+    Jede Zahl in `DEPTNO` (`10`, `20`, `30`) verweist auf eine gültige Zeile in `SCOTT.DEPT` — mehrere Mitarbeitende dürfen natürlich dieselbe Abteilung teilen.
 
 !!! question "Jetzt du — leicht abgewandelt"
     Schau noch einmal in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows): Es gibt dort eine zweite Spalte, die ein Foreign Key ist — diesmal verweist sie nicht auf `DEPT`, sondern auf einen Vorgesetzten *in derselben Tabelle `EMP`*. Welche Spalte ist das, und wer ist der Chef von `SMITH`?
@@ -219,7 +223,7 @@ erDiagram
 *Alt-Text: ER-Diagramm der 1:M-Beziehung zwischen DEPT und EMP sowie der Selbstbeziehung innerhalb von EMP.*
 
 !!! example "Lernbeispiel: So liest du `DEPT ||--o{ EMP` laut vor"
-    - Links bei `DEPT` stehen zwei senkrechte Striche (`||`): *„Jeder Mitarbeiter gehört zu **genau einer** Abteilung“* (bzw. genau eins).
+    - Links bei `DEPT` stehen zwei senkrechte Striche (`||`): *„Jeder Mitarbeiter gehört zu **genau einer** Abteilung“*.
     - Rechts bei `EMP` stehen ein kleiner Kreis und ein Dreizack (`o{`): *„In einer Abteilung arbeiten **null, ein oder viele** Mitarbeitende“* — denk an `DEPT 40 (OPERATIONS)`, die aktuell `0` Mitarbeitende hat!
 
 !!! question "Jetzt du — leicht abgewandelt"
@@ -255,7 +259,7 @@ Jetzt übersetzen wir die Zeichnung direkt in SQL — das ist ein echtes Lieblin
 !!! warning "1Z0-171 Exam Trap"
     Verwechsle **Entity** und **Attribute** niemals mit einer einzelnen Zeile! Eine **Row** (z. B. nur `SMITH`) ist eine konkrete *Instanz* einer Entity — keine Spalte und keine eigene Entity.
 
-!!! example "Lernbeispiel: Die `DEPT`-Entity abgefragt"
+!!! example "Lernbeispiel: Die `DEPT`-Entity abgefragt (Copy-Paste ausführbar)"
     ```sql
     SELECT dname  -- (1)!
          , loc
@@ -266,12 +270,12 @@ Jetzt übersetzen wir die Zeichnung direkt in SQL — das ist ein echtes Lieblin
     1. Jedes **Attribute** aus dem ERD-Kästchen wird zu einer Spalte in der `SELECT`-Liste.
     2. Die **Entity** `DEPT` wird zur Tabelle nach `FROM`.
 
-!!! question "Jetzt du — leicht abgewandelt (Lückentext)"
-    Bilde jetzt die benachbarte Entity `SCOTT.EMP` auf eine Abfrage ab, die den Namen (`ename`) und die Abteilungsnummer (`deptno`) aller 14 Angestellten ausgibt:
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Bilde jetzt die benachbarte Entity `SCOTT.EMP` auf eine Abfrage ab, die den Namen (`ename`) und die Abteilungsnummer (`deptno`) aller 14 Angestellten ausgibt (ersetze die drei `XXX`-Stellen):
     ```sql
-    SELECT ___
-         , ___
-      FROM scott.___
+    SELECT XXX
+         , XXX
+      FROM scott.XXX
     ;
     ```
 
@@ -351,24 +355,72 @@ flowchart LR
 
 Dienstagmorgen — jetzt wird der Laptop aufgeklappt! Egal ob du im Firmennetz an unserer Trainings-PDB sitzt (**Variante A**) oder gemütlich im Browser über **Oracle FreeSQL** übst (**Variante B**): Beide Umgebungen sprechen exakt dasselbe Oracle SQL.
 
-!!! example "Lernbeispiel: Dein Weg in die Datenbank"
-    - **Variante A (In-House / Lokal)**: Verbinde SQL Developer, VS Code oder `sqlcl` mit `FREEPDB1` / `PDB_TRAINING` (Details im [Variante-A-Setup](../getting-started/variant-a-inhouse.md)).
-    - **Variante B (Browser ohne Installation)**: Klicke auf **[Phase 1 in FreeSQL öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1)** — deine `SCOTT`- und `HR`-Tabellen warten dort schon fix und fertig!
-
-!!! question "Jetzt du — leicht abgewandelt (Smoke-Test)"
-    Führe als erstes Lebenszeichen deiner Verbindung genau diese Zeile aus und prüfe, welche Zahl erscheint:
+!!! example "Lernbeispiel: Dein erster Verbindungs-Check auf `SCOTT.DEPT` (Copy-Paste ausführbar)"
+    - **Variante A (In-House / Lokal)**: Verbinde SQL Developer, VS Code oder `sqlcl` mit `FREEPDB1` / `PDB_TRAINING` ([Variante-A-Setup](../getting-started/variant-a-inhouse.md)).
+    - **Variante B (Browser ohne Installation)**: Klicke auf **[Phase 1 in FreeSQL öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1)**.
     ```sql
-    SELECT COUNT(*) FROM scott.emp;
+    SELECT COUNT(*)
+      FROM scott.dept
+    ;
+    ```
+    **Erwartete Ausgabe**: `4`.
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Führe jetzt denselben Smoke-Test für **`scott.emp`** aus (ersetze `XXX` durch `emp`). Welche Zahl erscheint?
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.XXX
+    ;
     ```
 
 ??? success "Musterlösung & Erklärung"
-    Erwartete Ausgabe: **`14`** (denn genau 14 Angestellte gehören zu `SCOTT.EMP`). Falls `ORA-00942` erscheint, prüfe das Schema-Präfix `scott.` oder ob dein Setup-Skript bzw. `GRANT SELECT` bereits ausgeführt wurde.
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.emp
+    ;
+    ```
+    Erwartete Ausgabe: **`14`**. Falls `ORA-00942` erscheint, prüfe das Schema-Präfix `scott.` oder ob dein Setup-Skript bzw. `GRANT SELECT` bereits ausgeführt wurde.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L009" data-label-todo="☕ Stempel L009 abholen" data-label-done="✅ L009 abgestempelt">☕ Stempel L009 abholen</button>
 </div>
 
-### `L010` — Neugierig reinschauen mit `DESCRIBE` & `SELECT *`
+### `L010a` — Den Tabellen-Bauplan röntgen mit `DESCRIBE`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L010">Studio-Tracker <code>L010</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du inspizierst Spaltennamen und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+
+Bevor du eine fremde Tabelle abfragst, möchtest du erst einmal wissen: *Welche Spalten gibt es überhaupt, und stehen dort Zahlen, Texte oder Datumsangaben?* Genau dafür gibt es **`DESCRIBE`** — sozusagen das Etikett außen am Aktenschrank.
+
+!!! example "Lernbeispiel: Bauplan von `SCOTT.DEPT` prüfen (Copy-Paste ausführbar)"
+    ```sql
+    DESCRIBE scott.dept;
+    ```
+    **Erwartete Ausgabe**: `DESCRIBE` zeigt dir die 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) samt Datentyp (`NUMBER`, `VARCHAR2`).
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Röntge jetzt den Bauplan von **`SCOTT.EMP`** (ersetze `XXX` durch `emp`). Wie viele Spalten besitzt `SCOTT.EMP`?
+    ```sql
+    DESCRIBE scott.XXX;
+    ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    DESCRIBE scott.emp;
+    ```
+    `SCOTT.EMP` hat **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L010a" data-label-todo="☕ Stempel L010a abholen" data-label-done="✅ L010a abgestempelt">☕ Stempel L010a abholen</button>
+</div>
+
+### `L010b` — Alle Daten auf den Tisch legen mit `SELECT *`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -377,25 +429,36 @@ Dienstagmorgen — jetzt wird der Laptop aufgeklappt! Egal ob du im Firmennetz a
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
+**Lernziel**: Du fragst sämtliche Zeilen und Spalten einer kleinen Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
 
-Bevor du eine fremde Tabelle abfragst, möchtest du erst einmal wissen: *Welche Spalten gibt es überhaupt, und stehen dort Zahlen, Texte oder Daten?* Dafür gibt es `DESCRIBE` (sozusagen das Etikett außen am Aktenschrank) und `SELECT *` (alle Mappen einmal auf den Tisch legen).
+Während `DESCRIBE` nur den leeren Bauplan zeigt, legt **`SELECT *`** alle vorhandenen Mappen einmal komplett vor dich auf den Kaffeetisch. Das Sternchen `*` ist dabei die Abkürzung für „alle Spalten“.
 
-!!! example "Lernbeispiel: `SCOTT.DEPT` inspizieren"
+!!! example "Lernbeispiel: Alle Abteilungen ansehen (Copy-Paste ausführbar)"
     ```sql
-    DESCRIBE scott.dept;
-    SELECT * FROM scott.dept;
+    SELECT *
+      FROM scott.dept
+    ;
     ```
-    **Erwartete Ausgabe**: `DESCRIBE` zeigt dir die 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) samt Datentyp (`NUMBER`, `VARCHAR2`). `SELECT *` liefert danach alle **4 Zeilen** (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
+    **Erwartete Ausgabe**: Alle **4 Zeilen** (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
 
-!!! question "Jetzt du — leicht abgewandelt"
-    Mach genau denselben Doppel-Check jetzt für **`SCOTT.EMP`**: Führe `DESCRIBE scott.emp;` und `SELECT * FROM scott.emp;` aus. Wie viele **Spalten** und wie viele **Zeilen** entdeckst du dort?
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Lege jetzt sämtliche Datensätze von **`SCOTT.EMP`** aus (ersetze `XXX` durch `emp`). Wie viele Zeilen erscheinen?
+    ```sql
+    SELECT *
+      FROM scott.XXX
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
-    `SCOTT.EMP` hat **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`) und **`14` Zeilen**.
+    ```sql
+    SELECT *
+      FROM scott.emp
+    ;
+    ```
+    Es erscheinen genau **`14` Zeilen** mit jeweils 8 Spalten.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L010" data-label-todo="☕ Stempel L010 abholen" data-label-done="✅ L010 abgestempelt">☕ Stempel L010 abholen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L010b" data-label-todo="☕ Stempel L010b abholen" data-label-done="✅ L010b abgestempelt">☕ Stempel L010b abholen</button>
 </div>
 
 ### `L011` — Keine Panik bei `ORA-`: Fehlermeldungen als Wegweiser
@@ -409,20 +472,39 @@ Bevor du eine fremde Tabelle abfragst, möchtest du erst einmal wissen: *Welche 
 
 **Lernziel**: Du erkennst die häufigsten Einsteiger-Fehler `ORA-00942` und `ORA-00904` und behebst sie gezielt. *(Bloom: Analysieren)*
 
-Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung sehen jeden Tag `ORA-`-Meldungen. Ein Fehlercode in Oracle beißt nicht — im Gegenteil, er verrät dir meistens exakt, *wo* der kleine Tippfehler steckt. Heute testen wir zwei Klassiker einmal ganz bewusst!
+Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung sehen jeden Tag `ORA-`-Meldungen. Ein Fehlercode in Oracle beißt nicht — im Gegenteil, er verrät dir meistens exakt, *wo* der kleine Tippfehler steckt. Heute testen wir zwei Klassiker ganz bewusst!
 
-!!! example "Lernbeispiel: Zwei bekannte Gesichter"
-    - **`ORA-00942: table or view does not exist`** → Entweder ist der Tabellenname vertippt (z. B. `FROM scott.empp`), du hast `scott.` vergessen oder dir fehlt die Leseberechtigung.
-    - **`ORA-00904: "..." : invalid identifier`** → Eine Spalte wurde falsch geschrieben (z. B. `enmae` statt `ename`).
+!!! example "Lernbeispiel 1: Tabellenfehler provozieren (`ORA-00942`)"
+    ```sql
+    SELECT *
+      FROM scott.empp
+    ;
+    ```
+    **Erwartete Meldung**: `ORA-00942: table or view does not exist` — Oracle kennt `scott.empp` nicht.
 
-!!! question "Jetzt du — leicht abgewandelt (Fehler absichtlich provozieren!)"
-    Führe diese beiden fehlerhaften Queries nacheinander aus, lies jeweils ruhig die Oracle-Meldung und korrigiere sie anschließend:
-    1. `SELECT * FROM scott.deptt;`
-    2. `SELECT dnmae FROM scott.dept;`
+!!! example "Lernbeispiel 2: Spaltenfehler provozieren (`ORA-00904`)"
+    ```sql
+    SELECT enmae
+      FROM scott.emp
+    ;
+    ```
+    **Erwartete Meldung**: `ORA-00904: "ENMAE": invalid identifier` — Oracle nennt dir sogar exakt das falsch geschriebene Spaltenwort.
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Repariere die beiden Fehler in dieser Abfrage für `scott.dept`, sodass alle Abteilungsnamen ausgegeben werden (ersetze beide `XXX`):
+    ```sql
+    SELECT XXX
+      FROM scott.XXX
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
-    1. `SELECT * FROM scott.deptt;` wirft **`ORA-00942: table or view does not exist`** → Fix: `scott.dept`.
-    2. `SELECT dnmae FROM scott.dept;` wirft **`ORA-00904: "DNMAE": invalid identifier`** → Fix: `dname`.
+    ```sql
+    SELECT dname
+      FROM scott.dept
+    ;
+    ```
+    `ORA-00942` weist immer auf den Tabellennamen (oder fehlendes Schema-Präfix/Recht) hin, `ORA-00904` auf einen ungültigen Spaltennamen.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L011" data-label-todo="☕ Stempel L011 abholen" data-label-done="✅ L011 abgestempelt">☕ Stempel L011 abholen</button>
@@ -440,7 +522,7 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
 
 `SCOTT` mit seinen 14 Personen ist super, weil man alles mit den Augen nachzählen kann. Ab jetzt besuchen wir zwischendurch immer auch unseren großen Zwilling: das **`HR`-Schema** mit 107 Mitarbeitenden und 27 Abteilungen. Damit dir bei großen Tabellen nicht gleich Hunderte Zeilen über den Bildschirm rauschen, setzen wir mit `FETCH FIRST 5 ROWS ONLY` eine gemütliche Lesegrenze.
 
-!!! example "Lernbeispiel: Die ersten 5 Köpfe in `HR.EMPLOYEES`"
+!!! example "Lernbeispiel: Die ersten 5 Köpfe in `HR.EMPLOYEES` (Copy-Paste ausführbar)"
     ```sql
     SELECT employee_id
          , first_name
@@ -451,21 +533,25 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
     ;
     ```
 
-    1. Begrenzt die Ausgabe ab Oracle 12c sauber auf die ersten 5 Zeilen (hier ohne `ORDER BY` einfach die ersten gelesenen Zeilen).
+    1. Begrenzt die Ausgabe ab Oracle 12c sauber auf die ersten 5 Zeilen.
 
     **Erwartete Ausgabe**: `100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`.
 
-!!! question "Jetzt du — leicht abgewandelt"
-    Schau jetzt in **`HR.DEPARTMENTS`**: Wie viele Abteilungen stehen dort insgesamt, und wie gibst du dir zum Kennenlernen nur die **ersten 3 Zeilen** von `hr.departments` aus?
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Schau jetzt in **`HR.DEPARTMENTS`** (ersetze `XXX` durch `departments`) und finde heraus, wie viele Abteilungen dort insgesamt gespeichert sind:
+    ```sql
+    SELECT *
+      FROM hr.XXX
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
-    `SELECT * FROM hr.departments;` liefert insgesamt **27 Zeilen**. Die begrenzte Vorschau schreibst du so:
     ```sql
     SELECT *
       FROM hr.departments
-     FETCH FIRST 3 ROWS ONLY
     ;
     ```
+    Liefert insgesamt **27 Zeilen**.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L012" data-label-todo="☕ Stempel L012 abholen" data-label-done="✅ L012 abgestempelt">☕ Stempel L012 abholen</button>
@@ -473,12 +559,12 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
 
 <div class="p1-pause">
   <strong>🚶 Kurzer Spaziergang nach Kapitel 2!</strong><br>
-  Du hast deine Datenbank verbunden, erste Tabellen inspiziert, <code>ORA-</code>-Fehler entzaubert und sogar schon das große <code>HR</code>-Schema besucht. Morgen wird gerechnet!
+  Du hast deine Datenbank verbunden, Bauplan und Daten getrennt inspiziert, <code>ORA-</code>-Fehler entzaubert und sogar schon das große <code>HR</code>-Schema besucht. Morgen wird gerechnet!
 </div>
 
 ---
 
-## Donnerstag: Spalten wählen, Rechnen & das `NULL`-Geheimnis (`L013`–`L016`)
+## Donnerstag: Spalten wählen, Rechnen & das `NULL`-Geheimnis (`L013`–`L016b`)
 
 ### `L013` — Nur mitnehmen, was du brauchst (Projection)
 
@@ -492,7 +578,7 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
 
 `SELECT *` ist prima zum Stöbern — aber im Arbeitsalltag ist es, als würdest du für ein Brötchen die komplette Bäckerei einpacken. Wenn du gezielt nur die gewünschten Spalten hinter `SELECT` nennst, nennt man das ==Projection==. Deine Ausgaben werden sofort schlanker, übersichtlicher und schneller.
 
-!!! example "Lernbeispiel: Aus 8 Spalten werden 4"
+!!! example "Lernbeispiel: Aus 8 Spalten werden 4 (Copy-Paste ausführbar)"
     ```sql
     SELECT empno
          , ename
@@ -503,8 +589,15 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
     ```
     **Erwartete Ausgabe**: Alle **14 Zeilen**, aber sauber aufgeräumt mit nur noch 4 Spalten (`EMPNO`, `ENAME`, `JOB`, `SAL`).
 
-!!! question "Jetzt du — leicht abgewandelt"
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
     Nimm dir jetzt aus **`HR.JOBS`** (19 Zeilen) nur genau drei Spalten mit auf den Tisch: `job_id`, `job_title` und `max_salary`.
+    ```sql
+    SELECT XXX
+         , XXX
+         , XXX
+      FROM hr.jobs
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -513,8 +606,8 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
          , max_salary
       FROM hr.jobs
     ;
-    -- 19 Zeilen
     ```
+    Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L013" data-label-todo="☕ Stempel L013 abholen" data-label-done="✅ L013 abgestempelt">☕ Stempel L013 abholen</button>
@@ -533,7 +626,7 @@ Hier ist ein kleines Lehrer-Geheimnis: Auch Entwickler mit 20 Jahren Erfahrung s
 
 In `SCOTT.EMP` steht das Monatsgehalt (`SAL`), aber deine Chefin möchte wissen, wie viel jemand im ganzen Jahr verdient — plus einen kleinen Bonus. Keine Sorge: Du kannst direkt in der `SELECT`-Liste rechnen! Die Tabelle `SCOTT.EMP` auf der Festplatte bleibt dabei völlig unberührt — du rechnest nur für deinen Bericht.
 
-!!! example "Lernbeispiel: Jahresgehalt mit Bonus berechnen"
+!!! example "Lernbeispiel: Jahresgehalt mit Bonus berechnen (Copy-Paste ausführbar)"
     ```sql
     SELECT ename
          , sal
@@ -544,11 +637,11 @@ In `SCOTT.EMP` steht das Monatsgehalt (`SAL`), aber deine Chefin möchte wissen,
     ```
     **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
-!!! question "Jetzt du — leicht abgewandelt (Lückentext)"
-    Ergänze die Lücken, um für alle 14 Mitarbeitenden in `scott.emp` das Jahresgehalt plus `500` Urlaubsgeld unter dem Spaltennamen `jahrespaket` auszugeben:
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Ergänze die `XXX`-Stellen (`12` und `500`), um für alle 14 Mitarbeitenden in `scott.emp` das Jahresgehalt plus `500` Urlaubsgeld unter dem Spaltennamen `jahrespaket` auszugeben:
     ```sql
     SELECT ename
-         , sal * ___ + ___ AS jahrespaket
+         , sal * XXX + XXX AS jahrespaket
       FROM scott.emp
     ;
     ```
@@ -582,31 +675,43 @@ Stell dir vor, alle bekommen **200 Dollar pro Monat** Gehaltserhöhung. Wenn du 
 !!! example "Lernbeispiel: Der 8.800-Dollar-Unterschied bei `KING` (`sal = 5000`)"
     ```sql
     SELECT ename
-         , sal + 200 * 12 AS nur_jahresbonus      -- 5000 + 2400 = 7400
-         , (sal + 200) * 12 AS echte_erhoehung    -- 5200 * 12   = 62400
+         , sal + 100 * 12 AS nur_einmalbonus
+         , (sal + 100) * 12 AS echte_erhoehung
       FROM scott.emp
     ;
     ```
-    Ohne Klammern zählt `200 * 12` nur einmalig dazu — mit Klammern wirkt die `+ 200` auf jeden einzelnen der 12 Monate!
+    Ohne Klammern zählt `100 * 12` nur einmalig dazu — mit Klammern wirkt die `+ 100` auf jeden einzelnen der 12 Monate!
 
-!!! question "Jetzt du — leicht abgewandelt (Erst schätzen, dann prüfen!)"
-    Rechne im Kopf für **`SMITH`** (`sal = 800`), bevor du die Query ausführst: Was kommt bei beiden Varianten heraus?
-    1. `sal + 200 * 12`
-    2. `(sal + 200) * 12`
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Rechne zuerst im Kopf für **`SMITH`** (`sal = 800`), was mit einer Erhöhung um **`200`** herauskommt, und ersetze anschließend `XXX` durch `200`, um deine Vorhersage in Oracle zu testen:
+    ```sql
+    SELECT ename
+         , sal + XXX * 12 AS ohne_klammern
+         , (sal + XXX) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
     1. `800 + 2400 = 3200` (Multiplikation bindet stärker!)
     2. `(800 + 200) * 12 = 12000` (Klammern erzwingen die Addition zuerst).
+    ```sql
+    SELECT ename
+         , sal + 200 * 12 AS ohne_klammern
+         , (sal + 200) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L015" data-label-todo="☕ Stempel L015 abholen" data-label-done="✅ L015 abgestempelt">☕ Stempel L015 abholen</button>
 </div>
 
-### `L016` — Die goldene Regel für `NULL` (und `NVL` als Rettungsring)
+### `L016a` — Die goldene Regel für `NULL` in der Arithmetik
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT → HR</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html">Oracle 26ai Ref ↗</a>
 </div>
@@ -618,14 +723,14 @@ Jetzt kommt eine der berühmtesten Aha-Stellen von ganz Oracle SQL! Stell dir zw
 ```mermaid
 flowchart LR
     A["800 + NULL"] --> B["Ergebnis: NULL (unbekannt!)"]
-    C["800 + NVL(NULL, 0)"] --> D["800 + 0 = 800"]
+    C["1500 + 0"] --> D["Ergebnis: 1500 (0 ist eine echte Zahl!)"]
 ```
-*Alt-Text: Flussdiagramm zum Unterschied zwischen direkter Addition mit NULL und der Absicherung mit NVL(comm, 0).*
+*Alt-Text: Flussdiagramm zum Unterschied zwischen NULL (Ergebnis wird NULL) und 0 (normale Addition).*
 
 !!! warning "1Z0-171 Exam Trap"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt sofort `NULL`!
 
-!!! example "Lernbeispiel: Schau auf `SMITH` vs. `ALLEN` vs. `TURNER`!"
+!!! example "Lernbeispiel: Schau auf `SMITH` vs. `ALLEN` vs. `TURNER`! (Copy-Paste ausführbar)"
     ```sql
     SELECT ename
          , sal
@@ -635,17 +740,70 @@ flowchart LR
     ;
     ```
     **Erwartete Ausgabe** (Auszug):
-    - `SMITH`: `sal = 800`, `comm = NULL` → `total_pay = NULL` (Achtung: die 800 sind aus der Spalte verschwunden!)
+    - `SMITH`: `sal = 800`, `comm = NULL` → `total_pay = NULL`
     - `ALLEN`: `sal = 1600`, `comm = 300` → `total_pay = 1900`
-    - `TURNER`: `sal = 1500`, `comm = 0` → `total_pay = 1500` (`0` ist eine echte Zahl, kein `NULL`!)
+    - `TURNER`: `sal = 1500`, `comm = 0` → `total_pay = 1500` (`0` ist eine echte Zahl!)
 
-!!! question "Jetzt du — leicht abgewandelt (Lückentext mit Rettungsring)"
-    Ergänze die Oracle-Funktion, die jedes `NULL` in `comm` freundlich durch `0` ersetzt, damit niemand sein Grundgehalt verliert:
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Teste denselben Effekt im großen `HR`-Schema: Ersetze `XXX` durch `commission_pct` und schau dir an, warum bei allen Nicht-Sales-Mitarbeitenden das Ergebnis `NULL` wird:
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * XXX AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * commission_pct AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+    Bei den ersten 10 Mitarbeitenden (`Steven King`, `Neena Kochhar`, ...) ist `commission_pct = NULL`, daher wird auch `salary + salary * commission_pct` komplett zu `NULL`!
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L016a" data-label-todo="☕ Stempel L016a abholen" data-label-done="✅ L016a abgestempelt">☕ Stempel L016a abholen</button>
+</div>
+
+### `L016b` — `NULL` sicher ersetzen mit `NVL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du verwendest `NVL(spalte, ersatzwert)`, um fehlende Werte gezielt vor einer Berechnung durch einen sicheren Standardwert zu ersetzen. *(Bloom: Anwenden)*
+
+Nachdem wir in `L016a` gesehen haben, wie `NULL` Rechnungen verschluckt, holen wir heute den passenden Rettungsring dazu: **`NVL(ausdruck, ersatzwert)`**. Ist `ausdruck` gleich `NULL`, setzt Oracle freundlich deinen `ersatzwert` (meist `0`) ein — ansonsten bleibt der Originalwert stehen.
+
+!!! example "Lernbeispiel: So arbeitet `NVL(comm, 0)` (Copy-Paste ausführbar)"
+    ```sql
+    SELECT ename
+         , comm
+         , NVL(comm, 0) AS comm_sicher
+      FROM scott.emp
+    ;
+    ```
+    Aus `NULL` bei `SMITH` wird `0`, bei `ALLEN` bleibt `300` unangetastet.
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Ergänze die Oracle-Funktion an der `XXX`-Stelle, die jedes `NULL` in `comm` freundlich durch `0` ersetzt, damit niemand in `scott.emp` sein Grundgehalt verliert:
     ```sql
     SELECT ename
          , sal
          , comm
-         , sal + ___(comm, 0) AS gesamt
+         , sal + XXX(comm, 0) AS gesamt
       FROM scott.emp
     ;
     ```
@@ -659,22 +817,22 @@ flowchart LR
       FROM scott.emp
     ;
     ```
-    Ohne `NVL` liefert `sal + comm` für **10 von 14** Mitarbeitenden in `SCOTT.EMP` einfach `NULL`! Mit `NVL(comm, 0)` bleibt das Gehalt für alle 14 sauber erhalten.
+    Mit `NVL(comm, 0)` bleibt das Gehalt für alle 14 Mitarbeitenden sauber erhalten!
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L016" data-label-todo="☕ Stempel L016 abholen" data-label-done="✅ L016 abgestempelt">☕ Stempel L016 abholen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L016b" data-label-todo="☕ Stempel L016b abholen" data-label-done="✅ L016b abgestempelt">☕ Stempel L016b abholen</button>
 </div>
 
 <div class="p1-pause">
   <strong>🥐 Nachmittags-Cappuccino vor Kapitel 4!</strong><br>
-  Wenn du <code>NULL</code> einmal wirklich verstanden hast, bist du schon weiter als viele erfahrene Tabellen-Profis. Im letzten Kapitel machen wir aus Zahlen schöne, lesbare Berichte!
+  Wenn du <code>NULL</code> und <code>NVL</code> einmal wirklich verstanden hast, bist du schon weiter als viele erfahrene Tabellen-Profis. Im letzten Kapitel machen wir aus Zahlen schöne, lesbare Berichte!
 </div>
 
 ---
 
-## Freitag: Schöne Berichte, die alle gern lesen (`L017`–`L020`)
+## Freitag: Schöne Berichte, die alle gern lesen (`L017a`–`L020b`)
 
-### `L017` — Schöne Spaltentitel mit `AS` & `"Double Quotes"`
+### `L017a` — Schöne Spaltentitel mit `AS`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -682,35 +840,90 @@ flowchart LR
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
 </div>
 
-**Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+**Lernziel**: Du benennst Ausgabespalten mit `AS` lesbar um und kennst die automatische Großschreibung. *(Bloom: Analysieren)*
 
-Eine Überschrift wie `SAL*12+500` möchte niemand in einer Präsentation sehen. Mit einem **Column Alias** gibst du jeder Ausgabespalte einen freundlichen Titel. Das Schlüsselwort `AS` dazwischen ist zwar optional, macht deinen Code aber für Menschen doppelt so gut lesbar.
+Eine Überschrift wie `SAL*12` möchte niemand in einer Präsentation sehen. Mit einem **Column Alias** hinter `AS` gibst du jeder Ausgabespalte einen klaren Namen. Das Schlüsselwort `AS` ist zwar optional, macht deinen SQL-Code für andere Menschen aber sofort lesbar.
 
-!!! warning "1Z0-171 Exam Trap"
-    Aliases ohne Anführungszeichen macht Oracle automatisch `GROSSBUCHSTABEN` (`EMPLOYEE_NAME`). Möchtest du Leerzeichen, Sonderzeichen oder echte Groß-/Kleinschreibung behalten, brauchst du **"Double Quotes"**, niemals `'Single Quotes'` (sonst droht `ORA-00923`)!
-
-!!! example "Lernbeispiel: Zwei Arten von Spaltentiteln"
+!!! example "Lernbeispiel: Standard-Alias ohne Anführungszeichen (Copy-Paste ausführbar)"
     ```sql
     SELECT ename AS employee_name  -- (1)!
-         , sal * 12 "Annual Salary"  -- (2)!
+         , sal * 12 AS annual_sal
       FROM scott.emp
     ;
     ```
 
-    1. Ohne Anführungszeichen erscheint in der Kopfzeile `EMPLOYEE_NAME` in Großbuchstaben.
-    2. Mit `"Double Quotes"` bleibt exakt `Annual Salary` inkl. Leerzeichen und Groß-/Kleinschreibung erhalten.
+    1. Ohne Anführungszeichen erscheint in der Kopfzeile `EMPLOYEE_NAME` automatisch in Großbuchstaben.
 
-!!! question "Jetzt du — leicht abgewandelt"
-    Erkläre kurz für dich selbst (oder prüfe direkt in SQL): Worin unterscheiden sich `AS jahres_gehalt` und `AS "Jahres Gehalt"` im sichtbaren Tabellenkopf?
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Vergib in `scott.emp` für `ename` den Alias `mitarbeiter` und für `sal * 12` den Alias `jahres_gehalt` (ersetze beide `XXX`):
+    ```sql
+    SELECT ename AS XXX
+         , sal * 12 AS XXX
+      FROM scott.emp
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
-    `AS jahres_gehalt` wird von Oracle automatisch zu **`JAHRES_GEHALT`** umgewandelt. Doppelte Anführungszeichen `AS "Jahres Gehalt"` erzwingen dagegen exakte Groß-/Kleinschreibung und erlauben das Leerzeichen dazwischen.
+    ```sql
+    SELECT ename AS mitarbeiter
+         , sal * 12 AS jahres_gehalt
+      FROM scott.emp
+    ;
+    ```
+    Oracle macht daraus im Tabellenkopf automatisch `MITARBEITER` und `JAHRES_GEHALT`.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L017" data-label-todo="☕ Stempel L017 abholen" data-label-done="✅ L017 abgestempelt">☕ Stempel L017 abholen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L017a" data-label-todo="☕ Stempel L017a abholen" data-label-done="✅ L017a abgestempelt">☕ Stempel L017a abholen</button>
 </div>
 
-### `L018` — Sätze bauen mit `||` & `q'[...]'`
+### `L017b` — Leerzeichen & Schreibweise mit `"Double Quotes"`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
+</div>
+
+**Lernziel**: Du nutzt doppelte Anführungszeichen (`"..."`) für Spalten-Aliase mit Leerzeichen oder exakter Groß-/Kleinschreibung. *(Bloom: Analysieren)*
+
+Sobald dein Spaltentitel ein Leerzeichen haben oder exakt in Groß-/Kleinschreibung erscheinen soll, reichen Standard-Namen nicht mehr aus. Dann setzt du den Alias in **`"Double Quotes"`** — wie ein Namensschild mit exaktem Schriftzug.
+
+!!! warning "1Z0-171 Exam Trap"
+    Für Aliase mit Leerzeichen brauchst du zwingend **`"Double Quotes"`**, **niemals** `'Single Quotes'` (`ORA-00923`)!
+
+!!! example "Lernbeispiel: Alias mit Leerzeichen & Groß-/Kleinschreibung (Copy-Paste ausführbar)"
+    ```sql
+    SELECT ename AS "Employee Name"  -- (1)!
+         , sal * 12 AS "Annual Salary"
+      FROM scott.emp
+    ;
+    ```
+
+    1. Mit `"Double Quotes"` bleiben exakt `Employee Name` und `Annual Salary` erhalten.
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Vergib für `sal * 12` exakt den deutschen Titel `"Jahres Gehalt"` (mit Leerzeichen und Großbuchstaben):
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "XXX"
+      FROM scott.emp
+    ;
+    ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "Jahres Gehalt"
+      FROM scott.emp
+    ;
+    ```
+    Doppelte Anführungszeichen schützen sowohl Leerzeichen als auch die exakte Groß-/Kleinschreibung.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L017b" data-label-todo="☕ Stempel L017b abholen" data-label-done="✅ L017b abgestempelt">☕ Stempel L017b abholen</button>
+</div>
+
+### `L018a` — Sätze kleben mit Concatenation (`||`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -719,34 +932,77 @@ Eine Überschrift wie `SAL*12+500` möchte niemand in einer Präsentation sehen.
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+**Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das gnädige Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 
-Manchmal ist ein ganzer Satz charmanter als drei einzelne Spalten. Mit dem Verkettungsoperator **`||`** (zwei senkrechte Striche — wie Klebeband zwischen Textbausteinen!) klebst du Spalten und eigene `'Text-Bausteine'` nahtlos aneinander. Und wenn im Text ein englisches Apostroph wie `Department's` steckt, schützt dich Oracles wunderbarer **`q'[...]'`**-Trick vor nervigem doppeltem Tippen von Hochkommas.
+Manchmal ist ein ganzer Satz charmanter als drei einzelne Spalten. Mit dem Verkettungsoperator **`||`** (zwei senkrechte Striche — wie Klebeband zwischen Textbausteinen!) klebst du Spalten und eigene `'Text-Bausteine'` nahtlos aneinander.
 
-!!! example "Lernbeispiel: Text kleben mit und ohne Apostroph"
+!!! example "Lernbeispiel: Satz aus zwei Spalten bauen (Copy-Paste ausführbar)"
     ```sql
     SELECT ename || ' works as a ' || job AS summary
       FROM scott.emp
     ;
-    SELECT q'[Department's Name: ]' || dname AS label
-      FROM scott.dept
-    ;
     ```
-    **Erwartete Ausgabe**: `SMITH works as a CLERK` bzw. `Department's Name: ACCOUNTING`.
+    **Erwartete Ausgabe** (Zeile 1): `SMITH works as a CLERK`.
 
-!!! question "Jetzt du — leicht abgewandelt (Vergleich mit `L016`!)"
-    Was liefert die folgende Abfrage? Tipp: Vergleiche genau mit der `NULL`-Regel bei `+` aus `L016`!
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Setze `NULL` für `XXX` ein und vergleiche genau mit `L016a`: Löscht `NULL` hier den ganzen Text wie bei `+`, oder bleibt der Satz heil?
     ```sql
-    SELECT 'Hello ' || NULL || 'World' AS greeting
+    SELECT 'Hello ' || XXX || 'World' AS greeting
       FROM dual
     ;
     ```
 
 ??? success "Musterlösung & Erklärung"
-    Ergebnis: **`'Hello World'`**! Anders als beim Rechnen (`+`, `-`, `*`, `/`) behandelt der Text-Kleber `||` ein `NULL` einfach wie eine leere Zeichenkette — dein ganzer Satz bleibt also heil.
+    ```sql
+    SELECT 'Hello ' || NULL || 'World' AS greeting
+      FROM dual
+    ;
+    ```
+    Ergebnis: **`'Hello World'`**! Anders als beim Rechnen (`+`) behandelt der Text-Kleber `||` ein `NULL` einfach wie eine leere Zeichenkette.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L018" data-label-todo="☕ Stempel L018 abholen" data-label-done="✅ L018 abgestempelt">☕ Stempel L018 abholen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L018a" data-label-todo="☕ Stempel L018a abholen" data-label-done="✅ L018a abgestempelt">☕ Stempel L018a abholen</button>
+</div>
+
+### `L018b` — Entspannter Umgang mit Apostrophen (`q'[...]'`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L018">Studio-Tracker <code>L018</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du schreibst mit `q'[...]'` Textliterale, die selbst einfache Anführungszeichen oder Apostrophe enthalten. *(Bloom: Anwenden)*
+
+Sobald in einem Textliteral ein englisches Apostroph wie `Department's` steckt, denkt Oracle beim `'`, dass dein Text schon vorbei ist. Genau für solche Fälle hat Oracle den wunderbaren **Alternative Quote Operator `q'[...]'`** erfunden — zwischen `[` und `]` darf jedes Apostroph ganz normal stehen!
+
+!!! example "Lernbeispiel: Apostroph sicher verpacken (Copy-Paste ausführbar)"
+    ```sql
+    SELECT q'[Department's Name: ]' || dname AS label
+      FROM scott.dept
+    ;
+    ```
+    **Erwartete Ausgabe**: `Department's Name: ACCOUNTING` (usw. für alle 4 Abteilungen).
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Erzeuge für alle 14 Mitarbeitenden in `scott.emp` mit `q'[...]'` die Ausgabe `Employee's Name: SMITH` (ersetze `XXX` durch `ename`):
+    ```sql
+    SELECT q'[Employee's Name: ]' || XXX AS emp_label
+      FROM scott.emp
+    ;
+    ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT q'[Employee's Name: ]' || ename AS emp_label
+      FROM scott.emp
+    ;
+    ```
+    Statt `[...]` akzeptiert `q'...'` auch Klammerpaare wie `(...)`, `{...}` oder `!...!`.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L018b" data-label-todo="☕ Stempel L018b abholen" data-label-done="✅ L018b abgestempelt">☕ Stempel L018b abholen</button>
 </div>
 
 ### `L019` — Aufräumen mit `DISTINCT`
@@ -764,24 +1020,25 @@ Stell dir vor, du möchtest wissen, in welchen Abteilungen überhaupt Mitarbeite
 !!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **gesamte Kombination aller folgenden Spalten** und darf in einer `SELECT`-Liste nur **ein einziges Mal ganz vorne** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
 
-!!! example "Lernbeispiel: Erst 1 Spalte, dann 2 Spalten kombiniert"
+!!! example "Lernbeispiel 1: Eindeutige Abteilungen (3 Zeilen: `10`, `20`, `30`)"
     ```sql
     SELECT DISTINCT deptno
       FROM scott.emp
     ;
-    -- 3 Zeilen (10, 20, 30 — ohne 40!)
+    ```
 
+!!! example "Lernbeispiel 2: Eindeutige Paare aus Abteilung & Job (9 Zeilen)"
+    ```sql
     SELECT DISTINCT deptno
          , job
       FROM scott.emp
     ;
-    -- 9 eindeutige Paare
     ```
 
-!!! question "Jetzt du — leicht abgewandelt (Lückentext)"
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
     Ergänze das fehlende Schlüsselwort, um jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und hübsch sortiert auszugeben:
     ```sql
-    SELECT ___ deptno
+    SELECT XXX deptno
          , job
       FROM scott.emp
      ORDER BY deptno
@@ -804,32 +1061,77 @@ Stell dir vor, du möchtest wissen, in welchen Abteilungen überhaupt Mitarbeite
   <button type="button" class="p1-check-btn" data-lesson="L019" data-label-todo="☕ Stempel L019 abholen" data-label-done="✅ L019 abgestempelt">☕ Stempel L019 abholen</button>
 </div>
 
-### `L020` — Der kleine Rechenblock `DUAL` & dein Wochenabschluss
+### `L020a` — Der kleine Rechenblock `DUAL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen ohne Benutzertabelle. *(Bloom: Anwenden)*
+
+Was machst du am Freitagabend, wenn du nur kurz `24 * 60` ausrechnen möchtest — ohne dafür eine 14-zeilige Mitarbeitertabelle 14-mal durchzugehen? Dafür hat Oracle die winzige Ein-Zeilen-Hilfstabelle **`DUAL`** erfunden: wie ein kleiner Notizblock auf dem Kaffeetisch, der immer genau **1 Zeile** zurückliefert.
+
+*(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt inzwischen auch `SELECT 24 * 60;` ganz ohne `FROM`, für die `1Z0-171`-Prüfung bleibt `FROM dual` aber der feste Standard.
+
+!!! example "Lernbeispiel: Einmal rechnen auf dem `DUAL`-Notizblock (Copy-Paste ausführbar)"
+    ```sql
+    SELECT 24 * 60 AS mins_per_day
+      FROM dual
+    ;
+    ```
+    **Erwartete Ausgabe**: Genau **1 Zeile** mit dem Wert `1440`.
+
+!!! question "Jetzt du — leicht abgewandelt (Ersetze `XXX`)"
+    Berechne mithilfe von `DUAL`, wie viele Stunden eine Woche (`7` Tage × `24` Stunden) hat (ersetze `XXX` durch `7`):
+    ```sql
+    SELECT XXX * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 7 * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+    Ergebnis: `168` in genau **1 Zeile**.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L020a" data-label-todo="☕ Stempel L020a abholen" data-label-done="✅ L020a abgestempelt">☕ Stempel L020a abholen</button>
+</div>
+
+### `L020b` — Aktuelles Datum mit `SYSDATE` & Wochenabschluss
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
   <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
-  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+**Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datenbankdatum ab und verknüpfst alle Phase-1-Bausteine in einer Abschlussabfrage. *(Bloom: Anwenden)*
 
-Was machst du am Freitagabend, wenn du nur kurz `24 * 60` oder das heutige Datum (`SYSDATE`) ausrechnen möchtest — ohne dafür eine 14-zeilige Mitarbeitertabelle zu durchsuchen? Dafür hat Oracle die winzige Ein-Zeilen-Hilfstabelle **`DUAL`** erfunden: wie ein kleiner Notizblock auf dem Kaffeetisch, der immer genau **1 Zeile** zurückliefert.
+Wenn du wissen möchtest, welches Datum der Datenbankserver gerade hat, hilft dir die Funktion **`SYSDATE`** — natürlich wieder ganz entspannt in Kombination mit `FROM dual`.
 
-*(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt inzwischen auch `SELECT 24 * 60;` ganz ohne `FROM`, für die `1Z0-171`-Prüfung bleibt `FROM dual` aber der feste Standard.
-
-!!! example "Lernbeispiel: Einmal rechnen auf dem `DUAL`-Notizblock"
+!!! example "Lernbeispiel: Datenbankdatum abfragen (Copy-Paste ausführbar)"
     ```sql
-    SELECT 24 * 60 AS mins_per_day
-         , SYSDATE
+    SELECT SYSDATE AS heute
       FROM dual
     ;
     ```
-    **Erwartete Ausgabe**: Genau **1 Zeile** (`1440` und das aktuelle Datenbankdatum).
+    **Erwartete Ausgabe**: Genau **1 Zeile** mit dem aktuellen Serverdatum.
 
-!!! question "Phase-1-Abschlussaufgabe (Alle Werkzeuge zusammen!)"
-    Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeiter den Satz `SMITH (CLERK) earns 800 per month` in einer einzigen Spalte mit exakt dem Titel `"Employee Summary"` ausgibt.
+!!! question "Phase-1-Abschlussaufgabe (Ersetze `XXX`)"
+    Kombiniere Projektion, `||` und `"Double Quotes"` auf `SCOTT.EMP`, sodass für alle 14 Mitarbeiter der Satz `SMITH (CLERK) earns 800 per month` in einer einzigen Spalte `"Employee Summary"` erscheint (ersetze beide `XXX` durch `job` und `sal`):
+    ```sql
+    SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+      FROM scott.emp
+    ;
+    ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -840,7 +1142,7 @@ Was machst du am Freitagabend, wenn du nur kurz `24 * 60` oder das heutige Datum
     Herzlichen Glückwunsch zur ersten Woche! Wiederhole jetzt locker die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und freu dich auf Phase 2.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L020" data-label-todo="🏆 Goldenen Kaffeebecher L020 holen" data-label-done="✅ Phase 1 komplett abgestempelt!">🏆 Goldenen Kaffeebecher L020 holen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L020b" data-label-todo="🏆 Goldenen Kaffeebecher L020b holen" data-label-done="✅ Phase 1 komplett abgestempelt!">🏆 Goldenen Kaffeebecher L020b holen</button>
 </div>
 
 ---

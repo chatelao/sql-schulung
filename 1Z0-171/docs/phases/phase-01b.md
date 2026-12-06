@@ -1,4 +1,4 @@
-# Phase 1b: 🛠️ SQL-Werkstatt — Karten & Tabs (`L001`–`L020`)
+# Phase 1b: 🛠️ SQL-Werkstatt — Karten & Tabs (`L001`–`L020b`)
 
 <div class="p1-variant-theme p1-theme-b" aria-hidden="true"></div>
 
@@ -12,28 +12,28 @@
   <a href="../phase-01e/">1e 🔍 Detektei</a>
 </div>
 
-Willkommen an deiner **SQL-Werkbank**! Vergiss endlose Textwände: Jede der 20 Lektionen ist hier wie eine aufgeräumte Werkbank aufgebaut. Oben siehst du auf **zwei kompakten Karten** sofort das *Warum* und die *Stolperfalle*, darunter klickst du dich locker durch **drei Tabs**: erst das Lernbeispiel ansehen, dann eine leicht abgewandelte Aufgabe selbst schrauben, und zum Schluss per Klick vergleichen.
+Willkommen an deiner **SQL-Werkbank**! Vergiss endlose Textwände: Jede dieser **25 Lektionen** behandelt genau **eine einzige SQL-Funktion oder einen Befehl** auf einer aufgeräumten Werkbank. Oben siehst du auf **zwei kompakten Karten** sofort das *Warum* und die *Stolperfalle*, darunter klickst du dich durch **drei Tabs**: erst das per Copy-Paste ausführbare Lernbeispiel ansehen, dann deine abgewandelte Übung (mit **`XXX`** zum Anpassen) selbst schrauben und zum Schluss vergleichen.
 
 **Exam Domains**: Domain 1 (*Relational Database Concepts*, 5 %) + Domain 2 Teil 1 (*Retrieving Data*, ca. 5 %) · **Schemas**: `SCOTT/TIGER` (`EMP`, `DEPT`) → `HR` (`EMPLOYEES`, `DEPARTMENTS`) · **Interactive Studio**: [Phase 1 Tracker](https://chatelao.github.io/sql-schulung/#curriculum/phase-1) · [FreeSQL Sandbox](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1) · [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) · [Flashcards D2](https://chatelao.github.io/sql-schulung/#flashcards/D2)
 
-<div class="p1-gamify-root" data-variant="1b" data-mode="tools" data-total="20">
+<div class="p1-gamify-root" data-variant="1b" data-mode="tools" data-total="25">
   <div class="p1-hud-top">
     <div class="p1-hud-title">🧰 Dein SQL-Werkzeugkasten</div>
     <div class="p1-hud-stats">
-      <span data-p1-counter>0 / 20 Werkzeuge geprüft</span>
+      <span data-p1-counter>0 / 25 Werkzeuge geprüft</span>
       <span class="p1-hud-rank" data-p1-rank>Werkbank bereit ✨</span>
     </div>
   </div>
-  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
     <div class="p1-progress-fill"></div>
   </div>
   <div class="p1-badges">
     <span class="p1-badge" data-requires="L001,L002">📏 Start-Maßband</span>
     <span class="p1-badge" data-requires="L003,L004,L005,L006,L007,L008">📐 Schema-Bauplan</span>
-    <span class="p1-badge" data-requires="L009,L010,L011,L012">🔌 DB-Stecker</span>
+    <span class="p1-badge" data-requires="L009,L010a,L010b,L011,L012">🔌 DB-Stecker</span>
     <span class="p1-badge" data-requires="L013,L014,L015">🧮 Rechen-Schieber</span>
-    <span class="p1-badge" data-requires="L016">🛡️ NULL-Schutzbrille</span>
-    <span class="p1-badge" data-requires="L017,L018,L019,L020">✨ Polier-Werkzeug</span>
+    <span class="p1-badge" data-requires="L016a,L016b">🛡️ NULL-Schutzbrille</span>
+    <span class="p1-badge" data-requires="L017a,L017b,L018a,L018b,L019,L020a,L020b">✨ Polier-Werkzeug</span>
   </div>
   <div class="p1-hud-footer">
     <span class="p1-feedback" data-p1-feedback aria-live="polite">Hake jedes Werkzeug nach Tab 2 & 3 ab — dein Werkzeugkasten füllt sich Schritt für Schritt.</span>
@@ -237,7 +237,6 @@ Willkommen an deiner **SQL-Werkbank**! Vergiss endlose Textwände: Jede der 20 L
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    -- Jede Row in SCOTT.DEPT ist über DEPTNO eindeutig identifizierbar:
     SELECT deptno  -- (1)!
          , dname
          , loc
@@ -295,7 +294,6 @@ Willkommen an deiner **SQL-Werkbank**! Vergiss endlose Textwände: Jede der 20 L
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    -- Foreign Key EMP.DEPTNO zeigt auf Primary Key DEPT.DEPTNO:
     SELECT ename
          , deptno  -- (1)!
       FROM scott.emp
@@ -408,7 +406,6 @@ erDiagram
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    -- Entity DEPT -> Table, Attribute DNAME/LOC -> Columns
     SELECT dname  -- (1)!
          , loc
       FROM scott.dept  -- (2)!
@@ -418,13 +415,13 @@ erDiagram
     1. Attribute des Rechtecks `DEPT` werden zu Spalten hinter `SELECT`.
     2. Die Entity `DEPT` wird zum Tabellennamen hinter `FROM`.
 
-=== "2️⃣ Deine Übung (abgewandelt — Lückentext)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
     Übersetze jetzt die Entity `EMP` aus dem ERD in eine `SELECT`-Query, die alle Mitarbeiternamen (`ename`) und ihre Abteilungsnummern (`deptno`) liefert:
     ```sql
-    SELECT ___
-         , ___
-      FROM scott.___
+    SELECT XXX
+         , XXX
+      FROM scott.XXX
     ;
     ```
 
@@ -488,11 +485,11 @@ flowchart LR
 
 === "1️⃣ Lernbeispiel"
 
-    | Szenario | Befehlsfamilie | Kannst du es mit `ROLLBACK` retten? |
-    | :--- | :---: | :---: |
-    | `DELETE FROM kopie_emp;` | **DML** | ✅ Ja (solange kein `COMMIT` folgte) |
-    | `DROP TABLE kopie_emp;` | **DDL** | ❌ Nein (löst implizites `COMMIT` aus) |
-    | `GRANT SELECT ON kopie_emp TO user2;` | **DCL** | ❌ Nein (löst implizites `COMMIT` aus) |
+    | Befehls-Familie | Typisches Beispiel | Kannst du es mit `ROLLBACK` retten? |
+    | :--- | :--- | :---: |
+    | **DML** | Zeilen ändern (`UPDATE` / `DELETE`) | ✅ Ja (solange kein `COMMIT` folgte) |
+    | **DDL** | Tabellen-Struktur ändern (`CREATE` / `DROP` / `TRUNCATE`) | ❌ Nein (löst implizites `COMMIT` aus) |
+    | **DCL** | Rechte vergeben (`GRANT` / `REVOKE`) | ❌ Nein (löst implizites `COMMIT` aus) |
 
 === "2️⃣ Deine Übung (abgewandelt)"
 
@@ -546,16 +543,20 @@ flowchart LR
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    -- Erster Check: Ist das DEPT-Schema sichtbar?
     SELECT COUNT(*)
       FROM scott.dept
     ;
-    -- Erwartete Ausgabe: 4
     ```
+    **Erwartete Ausgabe**: `4`.
 
-=== "2️⃣ Deine Übung (abgewandelt)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Führe in deiner gewählten Umgebung den Smoke-Test auf **`scott.emp`** aus (`SELECT COUNT(*) FROM scott.emp;`) und drücke ++ctrl+enter++. Welche Zahl muss erscheinen?
+    Führe in deiner gewählten Umgebung den Smoke-Test auf **`scott.emp`** aus (ersetze `XXX` durch `emp`) und drücke ++ctrl+enter++. Welche Zahl muss erscheinen?
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.XXX
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
@@ -563,13 +564,75 @@ flowchart LR
         Falls `ORA-00942` erscheint, prüfe kurz, ob du `scott.` vor `emp` geschrieben hast oder im richtigen Schema angemeldet bist.
 
     ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT COUNT(*)
+          FROM scott.emp
+        ;
+        ```
         Erwartete Ausgabe: **`14`**. Sobald `14` erscheint, ist deine komplette Phase-1-Werkstatt einsatzbereit!
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L009" data-label-todo="🧰 Werkzeug L009 prüfen" data-label-done="✅ L009 im Kasten">🧰 Werkzeug L009 prüfen</button>
 </div>
 
-### `L010` — Dein erstes `SELECT *` & `DESCRIBE`
+### `L010a` — Den Tabellen-Bauplan röntgen (`DESCRIBE`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L010">Studio-Tracker <code>L010</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du inspizierst Spaltennamen, Nullability und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+
+<div class="grid cards" markdown>
+
+-   💡 **Kernidee & Alltagsbild**
+
+    ---
+
+    `DESCRIBE` (kurz `DESC`) röntgt ausschließlich das **Gerüst** einer Tabelle (*Spaltennamen + Datentypen*) — völlig unabhängig davon, ob 0 oder 1 Million Zeilen darin stehen.
+
+-   🔍 **Auf einen Blick & Stolperfalle**
+
+    ---
+
+    - `DESCRIBE` ist ein **Client-Befehl** (funktioniert in SQL*Plus, SQLcl, SQL Developer und FreeSQL).
+    - Zeigt Spaltenname, `NOT NULL` und Datentyp (`NUMBER`, `VARCHAR2`, `DATE`).
+
+</div>
+
+=== "1️⃣ Lernbeispiel"
+
+    ```sql
+    DESCRIBE scott.dept;
+    ```
+    **Erwartete Ausgabe**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`).
+
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
+
+    Röntge jetzt den Bauplan von **`SCOTT.EMP`** (ersetze `XXX` durch `emp`). Wie viele Spalten besitzt `SCOTT.EMP`?
+    ```sql
+    DESCRIBE scott.XXX;
+    ```
+
+=== "3️⃣ Tipp & Lösung"
+
+    ??? tip "Werkstatt-Tipp"
+        Zähle die Zeilen im `DESCRIBE`-Output — jede Zeile steht für genau eine Spalte.
+
+    ??? success "Musterlösung & Erklärung"
+        ```sql
+        DESCRIBE scott.emp;
+        ```
+        `SCOTT.EMP` besitzt **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L010a" data-label-todo="🧰 Werkzeug L010a prüfen" data-label-done="✅ L010a im Kasten">🧰 Werkzeug L010a prüfen</button>
+</div>
+
+### `L010b` — Alle Zeilen und Spalten abrufen (`SELECT *`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -578,7 +641,7 @@ flowchart LR
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
+**Lernziel**: Du fragst alle Zeilen und alle Spalten einer Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
 
 <div class="grid cards" markdown>
 
@@ -586,39 +649,50 @@ flowchart LR
 
     ---
 
-    `DESCRIBE` (kurz `DESC`) röntgt den Bauplan einer Tabelle (*Spaltennamen + Datentypen*), während `SELECT *` alle vorhandenen Datenzeilen einmal komplett auf die Werkbank legt.
+    `SELECT *` legt alle vorhandenen Datenzeilen mit sämtlichen Spalten auf einmal auf deine Werkbank — perfekt für einen schnellen Überblick auf kleinen Tabellen wie `SCOTT`.
 
 -   🔍 **Auf einen Blick & Stolperfalle**
 
     ---
 
-    - `DESCRIBE` ist ein **Client-Befehl** (funktioniert in SQL*Plus, SQLcl, SQL Developer und FreeSQL).
-    - `SELECT *` bei Millionen-Tabellen besser mit Vorsicht genießen!
+    - Der Stern `*` bedeutet **„alle Spalten in definierter Reihenfolge“**.
+    - Bei riesigen Produktionstabellen lieber mit `FETCH FIRST` kombinieren!
 
 </div>
 
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    DESCRIBE scott.dept;
-    SELECT * FROM scott.dept;
+    SELECT *
+      FROM scott.dept
+    ;
     ```
-    **Erwartete Ausgabe**: `DESCRIBE` zeigt 3 Spalten (`DEPTNO`, `DNAME`, `LOC`); `SELECT *` liefert **4 Zeilen** (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
+    **Erwartete Ausgabe**: **4 Zeilen** (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
 
-=== "2️⃣ Deine Übung (abgewandelt)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Röntge jetzt **`SCOTT.EMP`** mit `DESCRIBE scott.emp;` und lege alle Zeilen mit `SELECT * FROM scott.emp;` aus. Wie viele Zeilen und wie viele Spalten hat `SCOTT.EMP`?
+    Lege jetzt alle Zeilen von **`SCOTT.EMP`** auf die Werkbank (ersetze `XXX` durch `emp`). Wie viele Zeilen erscheinen?
+    ```sql
+    SELECT *
+      FROM scott.XXX
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Zähle die Zeilen im `DESCRIBE`-Output für die Spaltenanzahl und die Zeilen im Grid/Ergebnis für die Datensätze.
+        Schau unten in der Statuszeile deines Result-Grids auf die Zeilenzahl!
 
     ??? success "Musterlösung & Erklärung"
-        `SCOTT.EMP` besitzt **`14` Zeilen** und **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+        ```sql
+        SELECT *
+          FROM scott.emp
+        ;
+        ```
+        Liefert **`14` Zeilen** mit je 8 Spalten.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L010" data-label-todo="🧰 Werkzeug L010 prüfen" data-label-done="✅ L010 im Kasten">🧰 Werkzeug L010 prüfen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L010b" data-label-todo="🧰 Werkzeug L010b prüfen" data-label-done="✅ L010b im Kasten">🧰 Werkzeug L010b prüfen</button>
 </div>
 
 ### `L011` — `ORA-`-Fehlermeldungen gelassen lesen
@@ -651,30 +725,40 @@ flowchart LR
 
 === "1️⃣ Lernbeispiel"
 
+    Probiere zuerst den Tabellenfehler (`ORA-00942`):
     ```sql
-    -- Tippfehler im Schema/Tabellennamen:
-    SELECT * FROM scott.salgradee;
-    -- -> ORA-00942: table or view does not exist
-
-    -- Tippfehler im Spaltennamen:
-    SELECT losall FROM scott.salgrade;
-    -- -> ORA-00904: "LOSALL": invalid identifier
+    SELECT *
+      FROM scott.salgradee
+    ;
+    ```
+    Und im zweiten Schritt den Spaltenfehler (`ORA-00904`):
+    ```sql
+    SELECT losall
+      FROM scott.salgrade
+    ;
     ```
 
-=== "2️⃣ Deine Übung (abgewandelt — Fehler absichtlich testen)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Provoziere jetzt selbst beide Klassiker und lies den exakten Oracle-Fehlertext:
-    1. `SELECT * FROM scott.empp;`
-    2. `SELECT enmae FROM scott.emp;`
+    Repariere die beiden Fehler in der folgenden Abfrage auf `scott.dept`, sodass alle Abteilungsnamen (`dname`) sauber erscheinen:
+    ```sql
+    SELECT XXX
+      FROM scott.XXX
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Schau in der zweiten Fehlermeldung genau auf das Wort in Anführungszeichen — Oracle verrät dir Buchstabe für Buchstabe, welches Wort es nicht kennt.
+        Tabellenname ist `dept`, die Spalte für den Abteilungsnamen heißt `dname`.
 
     ??? success "Musterlösung & Erklärung"
-        1. `ORA-00942: table or view does not exist` → Tabellenname (`scott.emp`) oder Schema-Präfix korrigieren.
-        2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname (`ename`) korrigieren.
+        ```sql
+        SELECT dname
+          FROM scott.dept
+        ;
+        ```
+        `ORA-00942` = Tabellenname/Schema falsch; `ORA-00904` = Spaltenname falsch.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L011" data-label-todo="🧰 Werkzeug L011 prüfen" data-label-done="✅ L011 im Kasten">🧰 Werkzeug L011 prüfen</button>
@@ -723,23 +807,27 @@ flowchart LR
 
     **Erwartete Ausgabe**: `100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`.
 
-=== "2️⃣ Deine Übung (abgewandelt)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Finde heraus, wie viele Abteilungen in **`HR.DEPARTMENTS`** gespeichert sind, und schreibe außerdem eine Variante, die dir nur die **ersten 4 Abteilungen** anzeigt.
+    Finde heraus, wie viele Abteilungen in **`HR.DEPARTMENTS`** gespeichert sind (ersetze `XXX` durch `departments`):
+    ```sql
+    SELECT *
+      FROM hr.XXX
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Für die Gesamtanzahl nutze `SELECT * FROM hr.departments;` (oder `SELECT COUNT(*) FROM hr.departments;`), für die Stichprobe `FETCH FIRST 4 ROWS ONLY`.
+        Mit `SELECT * FROM hr.departments;` siehst du alle Zeilen im Grid (oder nutze `FETCH FIRST 4 ROWS ONLY` für eine kurze Vorschau).
 
     ??? success "Musterlösung & Erklärung"
-        `SELECT * FROM hr.departments;` liefert genau **27 Zeilen**. Die begrenzte Abfrage lautet:
         ```sql
         SELECT *
           FROM hr.departments
-         FETCH FIRST 4 ROWS ONLY
         ;
         ```
+        Liefert genau **27 Zeilen**.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L012" data-label-todo="🧰 Werkzeug L012 prüfen" data-label-done="✅ L012 im Kasten">🧰 Werkzeug L012 prüfen</button>
@@ -747,7 +835,7 @@ flowchart LR
 
 ---
 
-## Werkbank 4: Spalten, Rechnen & `NULL` (`L013`–`L016`)
+## Werkbank 4: Spalten, Rechnen & `NULL` (`L013`–`L016b`)
 
 ### `L013` — Bestimmte Spalten auswählen (Projection)
 
@@ -788,14 +876,21 @@ flowchart LR
     ```
     **Erwartete Ausgabe**: 14 Zeilen, aber nur noch **4 statt 8 Spalten**.
 
-=== "2️⃣ Deine Übung (abgewandelt)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Wähle aus **`HR.JOBS`** gezielt nur `job_id`, `job_title` und `max_salary` aus (19 Zeilen).
+    Wähle aus **`HR.JOBS`** gezielt nur `job_id`, `job_title` und `max_salary` aus (19 Zeilen):
+    ```sql
+    SELECT XXX
+         , XXX
+         , XXX
+      FROM hr.jobs
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Achte auf die exakte Schreibweise mit Unterstrich (`job_id`, `job_title`, `max_salary`) und vergiss nicht das Komma vor der letzten Spalte wegzulassen.
+        Achte auf die exakte Schreibweise mit Unterstrich (`job_id`, `job_title`, `max_salary`).
 
     ??? success "Musterlösung & Erklärung"
         ```sql
@@ -804,8 +899,8 @@ flowchart LR
              , max_salary
           FROM hr.jobs
         ;
-        -- 19 Zeilen
         ```
+        Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L013" data-label-todo="🧰 Werkzeug L013 prüfen" data-label-done="✅ L013 im Kasten">🧰 Werkzeug L013 prüfen</button>
@@ -851,12 +946,12 @@ flowchart LR
     ```
     **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
-=== "2️⃣ Deine Übung (abgewandelt — Lückentext)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
     Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus einen einmaligen Bonus von `500` unter dem Alias `jahrespaket`:
     ```sql
     SELECT ename
-         , sal * ___ + ___ AS jahrespaket
+         , sal * XXX + XXX AS jahrespaket
       FROM scott.emp
     ;
     ```
@@ -864,7 +959,7 @@ flowchart LR
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Multiplikation steht links vom `+`, der Einmalbonus rechts.
+        Multiplikation steht links vom `+` (`12`), der Einmalbonus rechts (`500`).
 
     ??? success "Musterlösung & Erklärung"
         ```sql
@@ -911,37 +1006,47 @@ flowchart LR
 
     ```sql
     SELECT ename
-         , sal
          , sal + 100 * 12 AS mit_einmalbonus   -- 100 * 12 = 1200 zuerst!
          , (sal + 100) * 12 AS mit_monatsplus  -- Klammer zuerst!
       FROM scott.emp
     ;
     ```
 
-=== "2️⃣ Deine Übung (abgewandelt — Kopfrechnen vor Ausführen)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Sage für **`SMITH`** (`sal = 800`) das exakte Ergebnis beider Ausdrücke voraus, bevor du es in SQL ausführst:
-    1. `sal + 200 * 12`
-    2. `(sal + 200) * 12`
+    Sage für **`SMITH`** (`sal = 800`) die Ergebnisse für `+ 200` voraus und setze dann `200` für beide `XXX` ein:
+    ```sql
+    SELECT ename
+         , sal + XXX * 12 AS ohne_klammern
+         , (sal + XXX) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Rechne bei Aufgabe 1 zuerst `200 * 12`, und bei Aufgabe 2 zuerst `800 + 200`.
+        Rechne bei `ohne_klammern` zuerst `200 * 12`, und bei `mit_klammern` zuerst `800 + 200`.
 
     ??? success "Musterlösung & Erklärung"
-        1. `800 + 2400 = 3200` (Multiplikation bindet stärker als Addition!)
-        2. `(800 + 200) * 12 = 12000` (Klammern erzwingen die Addition zuerst).
+        ```sql
+        SELECT ename
+             , sal + 200 * 12 AS ohne_klammern
+             , (sal + 200) * 12 AS mit_klammern
+          FROM scott.emp
+        ;
+        ```
+        Bei `SMITH`: `3200` (ohne Klammern) vs. `12000` (mit Klammern).
 
 <div class="p1-action-row">
   <button type="button" class="p1-check-btn" data-lesson="L015" data-label-todo="🧰 Werkzeug L015 prüfen" data-label-done="✅ L015 im Kasten">🧰 Werkzeug L015 prüfen</button>
 </div>
 
-### `L016` — Die goldene Regel für `NULL`
+### `L016a` — Die goldene Regel für `NULL`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT → HR</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html">Oracle 26ai Ref ↗</a>
 </div>
@@ -961,7 +1066,7 @@ flowchart LR
     ---
 
     - **1Z0-171 Exam Trap**: `+`, `-`, `*`, `/` mit `NULL` → immer `NULL`!
-    - **Schutzschild**: `NVL(comm, 0)` verwandelt `NULL` vor dem Rechnen in `0`.
+    - **Kontrast `TURNER`**: Hat `comm = 0` → `1500 + 0 = 1500`!
 
 </div>
 
@@ -976,7 +1081,6 @@ flowchart LR
 === "1️⃣ Lernbeispiel"
 
     ```sql
-    -- Achte genau auf SMITH vs. ALLEN vs. TURNER!
     SELECT ename
          , sal
          , comm
@@ -986,14 +1090,88 @@ flowchart LR
     ```
     **Erwartete Ausgabe**: `SMITH (800 + NULL -> NULL)`, `ALLEN (1600 + 300 -> 1900)`, `TURNER (1500 + 0 -> 1500)`.
 
-=== "2️⃣ Deine Übung (abgewandelt — Lückentext)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
+
+    Teste dasselbe Phänomen in `hr.employees`: Ersetze `XXX` durch `commission_pct` und prüfe, weshalb die Spalte `gesamt_test` bei Nicht-Vertriebsmitarbeitenden leer (`NULL`) bleibt:
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * XXX AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+
+=== "3️⃣ Tipp & Lösung"
+
+    ??? tip "Werkstatt-Tipp"
+        Sobald `commission_pct` gleich `NULL` ist, zieht `salary * NULL` den gesamten Plus-Ausdruck auf `NULL`!
+
+    ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT first_name
+             , last_name
+             , salary
+             , commission_pct
+             , salary + salary * commission_pct AS gesamt_test
+          FROM hr.employees
+         FETCH FIRST 10 ROWS ONLY
+        ;
+        ```
+        Alle 10 gezeigten Zeilen haben `commission_pct = NULL` und liefern daher `gesamt_test = NULL`.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L016a" data-label-todo="🧰 Werkzeug L016a prüfen" data-label-done="✅ L016a im Kasten">🧰 Werkzeug L016a prüfen</button>
+</div>
+
+### `L016b` — `NULL` sicher ersetzen mit `NVL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du verwendest `NVL(spalte, ersatzwert)`, um `NULL` vor arithmetischen Rechnungen durch `0` zu ersetzen. *(Bloom: Anwenden)*
+
+<div class="grid cards" markdown>
+
+-   💡 **Kernidee & Alltagsbild**
+
+    ---
+
+    `NVL(comm, 0)` wirkt wie ein Schutzschild um einzelne unsichere Spalten: Ist `comm` leer (`NULL`), springt automatisch `0` ein — alle anderen Werte bleiben unverändert.
+
+-   🔍 **Auf einen Blick & Stolperfalle**
+
+    ---
+
+    - **Goldene Regel**: Immer nur die einzelne Spalte schützen (`sal + NVL(comm, 0)`), niemals `NVL(sal + comm, 0)`!
+    - Letzteres würde `800 + NULL` erst zu `NULL` machen und dann in `0` umwandeln!
+
+</div>
+
+=== "1️⃣ Lernbeispiel"
+
+    ```sql
+    SELECT ename
+         , comm
+         , NVL(comm, 0) AS comm_sicher
+      FROM scott.emp
+    ;
+    ```
+
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
     Repariere die Gehaltsberechnung in `scott.emp` mit `NVL`, sodass jedes `NULL` in `comm` als `0` gezählt wird:
     ```sql
     SELECT ename
          , sal
          , comm
-         , sal + ___(comm, 0) AS gesamt
+         , sal + XXX(comm, 0) AS gesamt
       FROM scott.emp
     ;
     ```
@@ -1001,7 +1179,7 @@ flowchart LR
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Schütze *nur* die unsichere Spalte `comm` inside `sal + ...(comm, 0)` — nicht den ganzen Ausdruck `sal + comm`!
+        Setze `NVL` für `XXX` direkt vor `(comm, 0)` ein!
 
     ??? success "Musterlösung & Erklärung"
         ```sql
@@ -1015,14 +1193,14 @@ flowchart LR
         Ohne `NVL` liefert `sal + comm` für **10 von 14** Mitarbeitenden `NULL`!
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L016" data-label-todo="🧰 Werkzeug L016 prüfen" data-label-done="✅ L016 im Kasten">🧰 Werkzeug L016 prüfen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L016b" data-label-todo="🧰 Werkzeug L016b prüfen" data-label-done="✅ L016b im Kasten">🧰 Werkzeug L016b prüfen</button>
 </div>
 
 ---
 
-## Werkbank 5: Aliase, Texte, `DISTINCT` & `DUAL` (`L017`–`L020`)
+## Werkbank 5: Aliase, Texte, `DISTINCT` & `DUAL` (`L017a`–`L020b`)
 
-### `L017` — Column Aliases (`AS` vs. `"Double Quotes"`)
+### `L017a` — Column Aliases mit `AS`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -1030,7 +1208,7 @@ flowchart LR
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
 </div>
 
-**Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+**Lernziel**: Du benennst Ausgabespalten mit `AS` lesbar um und kennst die automatische Großschreibung. *(Bloom: Analysieren)*
 
 <div class="grid cards" markdown>
 
@@ -1038,15 +1216,14 @@ flowchart LR
 
     ---
 
-    Mit einem **Alias** klebst du ein sauberes Namensschild auf jede Ergebnisspalte: `AS annual_sal` oder mit Leerzeichen `AS "Annual Salary"`.
+    Mit `AS spaltenname` klebst du ein lesbares Etikett auf berechnete oder kryptische Spalten — so steht im Bericht `ANNUAL_SAL` statt `SAL*12`.
 
 -   🔍 **Auf einen Blick & Stolperfalle**
 
     ---
 
-    - **Ohne Quotes**: automatisch `GROSSBUCHSTABEN`, keine Leerzeichen.
-    - **Mit `"Double Quotes"`**: Exakte Schreibweise + Leerzeichen erlaubt.
-    - **Exam Trap**: `'Single Quotes'` als Alias werfen `ORA-00923`!
+    - **Ohne Anführungszeichen**: Oracle macht automatisch `GROSSBUCHSTABEN`.
+    - **Keine Leerzeichen erlaubt** ohne doppelte Anführungszeichen!
 
 </div>
 
@@ -1054,31 +1231,108 @@ flowchart LR
 
     ```sql
     SELECT ename AS employee_name  -- (1)!
-         , sal * 12 "Annual Salary"  -- (2)!
+         , sal * 12 AS annual_sal
       FROM scott.emp
     ;
     ```
 
-    1. Wird im Ergebnis als `EMPLOYEE_NAME` ausgegeben (`AS` empfohlen, aber optional).
-    2. Behält Leerzeichen und Groß-/Kleinschreibung exakt als `Annual Salary`.
+    1. Wird im Ergebnis automatisch als `EMPLOYEE_NAME` in Großbuchstaben ausgegeben.
 
-=== "2️⃣ Deine Übung (abgewandelt)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Welcher konkrete Unterschied erscheint in der Kopfzeile zwischen `AS jahres_gehalt` und `AS "Jahres Gehalt"` — und warum wäre `AS 'Jahres Gehalt'` komplett ungültig?
+    Vergib in `scott.emp` für `ename` den Alias `mitarbeiter` und für `sal * 12` den Alias `jahres_gehalt`:
+    ```sql
+    SELECT ename AS XXX
+         , sal * 12 AS XXX
+      FROM scott.emp
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Merksatz: **Single** Quotes = **Strings** (Textinhalt), **Double** Quotes = **Bezeichner** (Spalten-/Tabellennamen)!
+        Ohne Leerzeichen genügen einfache Bezeichner mit Unterstrich hinter `AS`.
 
     ??? success "Musterlösung & Erklärung"
-        `AS jahres_gehalt` wird im Ergebnis zu `JAHRES_GEHALT` (Großbuchstaben). Doppelte Anführungszeichen `"Jahres Gehalt"` erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen. Einfache Anführungszeichen `'...'` sind Textliterale und führen an dieser Stelle zu `ORA-00923`.
+        ```sql
+        SELECT ename AS mitarbeiter
+             , sal * 12 AS jahres_gehalt
+          FROM scott.emp
+        ;
+        ```
+        Erscheint in der Kopfzeile als `MITARBEITER` und `JAHRES_GEHALT`.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L017" data-label-todo="🧰 Werkzeug L017 prüfen" data-label-done="✅ L017 im Kasten">🧰 Werkzeug L017 prüfen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L017a" data-label-todo="🧰 Werkzeug L017a prüfen" data-label-done="✅ L017a im Kasten">🧰 Werkzeug L017a prüfen</button>
 </div>
 
-### `L018` — Concatenation (`||`), Literals & Alternative Quotes (`q'[...]'`)
+### `L017b` — Leerzeichen & Schreibweise mit `"Double Quotes"`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
+</div>
+
+**Lernziel**: Du verwendest doppelte Anführungszeichen (`"..."`) für Aliase mit Leerzeichen oder exakter Groß-/Kleinschreibung. *(Bloom: Analysieren)*
+
+<div class="grid cards" markdown>
+
+-   💡 **Kernidee & Alltagsbild**
+
+    ---
+
+    Möchtest du schöne Kopfzeilen wie `"Annual Salary"` mit Leerzeichen und Kleinbuchstaben, packst du den Alias in **`"Double Quotes"`**.
+
+-   🔍 **Auf einen Blick & Stolperfalle**
+
+    ---
+
+    - **Exam Trap**: `'Single Quotes'` als Alias werfen sofort `ORA-00923`!
+    - **Merksatz**: Single Quotes = Textwerte (`'SMITH'`), Double Quotes = Namen (`"Annual Salary"`).
+
+</div>
+
+=== "1️⃣ Lernbeispiel"
+
+    ```sql
+    SELECT ename AS "Employee Name"  -- (1)!
+         , sal * 12 AS "Annual Salary"
+      FROM scott.emp
+    ;
+    ```
+
+    1. Behält Leerzeichen und Groß-/Kleinschreibung exakt als `Employee Name` und `Annual Salary`.
+
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
+
+    Vergib für `sal * 12` exakt den deutschen Spaltentitel `"Jahres Gehalt"`:
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "XXX"
+      FROM scott.emp
+    ;
+    ```
+
+=== "3️⃣ Tipp & Lösung"
+
+    ??? tip "Werkstatt-Tipp"
+        Doppelte Anführungszeichen bleiben rund um `Jahres Gehalt` stehen!
+
+    ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT ename AS "Mitarbeiter"
+             , sal * 12 AS "Jahres Gehalt"
+          FROM scott.emp
+        ;
+        ```
+        Sowohl die Groß-/Kleinschreibung als auch das Leerzeichen bleiben exakt erhalten.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L017b" data-label-todo="🧰 Werkzeug L017b prüfen" data-label-done="✅ L017b im Kasten">🧰 Werkzeug L017b prüfen</button>
+</div>
+
+### `L018a` — Concatenation (`||`) & Textliterale
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -1087,7 +1341,7 @@ flowchart LR
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+**Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 
 <div class="grid cards" markdown>
 
@@ -1095,14 +1349,14 @@ flowchart LR
 
     ---
 
-    `||` schweißt Spalten und Textstücke (`'...'`) zu einem Satz zusammen. Steckt ein Apostroph im Text (`Department's`), schützt `q'[...]'` die inneren Hochkommas elegant.
+    `||` schweißt Spalten und eigene Textstücke (`'...'`) nahtlos zu einem ganzen Satz zusammen.
 
 -   🔍 **Auf einen Blick & Stolperfalle**
 
     ---
 
     - **Besonderheit bei `NULL`**: Anders als `+` ignoriert `||` ein `NULL` einfach wie `''`!
-    - **Freie Begrenzer**: Statt `[...]` gehen auch `(...)`, `{...}` oder `!...!`.
+    - **Textliterale**: Immer in `'Single Quotes'` einschließen.
 
 </div>
 
@@ -1112,14 +1366,16 @@ flowchart LR
     SELECT ename || ' works as a ' || job AS summary
       FROM scott.emp
     ;
-    SELECT q'[Department's Name: ]' || dname AS label
-      FROM scott.dept
-    ;
     ```
 
-=== "2️⃣ Deine Übung (abgewandelt — Test gegen `L016`)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Was liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? Vergleiche das Verhalten bewusst mit `sal + comm` aus `L016`!
+    Setze `NULL` für `XXX` ein und vergleiche das Ergebnis bewusst mit `sal + comm` aus `L016a`:
+    ```sql
+    SELECT 'Hello ' || XXX || 'World' AS greeting
+      FROM dual
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
@@ -1127,10 +1383,77 @@ flowchart LR
         Bei `||` schluckt ein `NULL` den Rest des Strings in Oracle *nicht* — anders als bei `+` in der Arithmetik!
 
     ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT 'Hello ' || NULL || 'World' AS greeting
+          FROM dual
+        ;
+        ```
         Ergebnis: **`'Hello World'`**. Oracle behandelt `NULL` beim Concatenation-Operator `||` wie einen leeren String (`''`).
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L018" data-label-todo="🧰 Werkzeug L018 prüfen" data-label-done="✅ L018 im Kasten">🧰 Werkzeug L018 prüfen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L018a" data-label-todo="🧰 Werkzeug L018a prüfen" data-label-done="✅ L018a im Kasten">🧰 Werkzeug L018a prüfen</button>
+</div>
+
+### `L018b` — Alternative Quote Operator (`q'[...]'`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L018">Studio-Tracker <code>L018</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du verwendest `q'[...]'`, um Apostrophe sicher in Textliteralen zu schreiben. *(Bloom: Anwenden)*
+
+<div class="grid cards" markdown>
+
+-   💡 **Kernidee & Alltagsbild**
+
+    ---
+
+    Steckt ein Apostroph im Text (`Department's`), schützt `q'[...]'` die inneren Hochkommas elegant, ohne dass du jedes Apostroph verdoppeln musst.
+
+-   🔍 **Auf einen Blick & Stolperfalle**
+
+    ---
+
+    - **Freie Begrenzer**: Statt `[...]` gehen auch `(...)`, `{...}` oder `!...!`.
+    - **Falle**: Öffnende und schließende Klammer müssen zusammenpassen (`q'[...]'`).
+
+</div>
+
+=== "1️⃣ Lernbeispiel"
+
+    ```sql
+    SELECT q'[Department's Name: ]' || dname AS label
+      FROM scott.dept
+    ;
+    ```
+
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
+
+    Erzeuge mit `q'[...]'` für alle 14 Mitarbeitenden in `scott.emp` den Text `Employee's Name: SMITH` (ersetze `XXX` durch `ename`):
+    ```sql
+    SELECT q'[Employee's Name: ]' || XXX AS emp_label
+      FROM scott.emp
+    ;
+    ```
+
+=== "3️⃣ Tipp & Lösung"
+
+    ??? tip "Werkstatt-Tipp"
+        Welche Spalte in `scott.emp` hält den Namen des Mitarbeitenden?
+
+    ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT q'[Employee's Name: ]' || ename AS emp_label
+          FROM scott.emp
+        ;
+        ```
+        Liefert 14 sauber formatierte Zeilen inklusive Apostroph!
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L018b" data-label-todo="🧰 Werkzeug L018b prüfen" data-label-done="✅ L018b im Kasten">🧰 Werkzeug L018b prüfen</button>
 </div>
 
 ### `L019` — Duplikate entfernen mit `DISTINCT`
@@ -1162,24 +1485,25 @@ flowchart LR
 
 === "1️⃣ Lernbeispiel"
 
+    Beispiel 1 (1 Spalte → 3 Zeilen `10, 20, 30`):
     ```sql
     SELECT DISTINCT deptno
       FROM scott.emp
     ;
-    -- 3 Zeilen (10, 20, 30)
-
+    ```
+    Beispiel 2 (2 Spalten → 9 eindeutige Paare):
+    ```sql
     SELECT DISTINCT deptno
          , job
       FROM scott.emp
     ;
-    -- 9 eindeutige Paare
     ```
 
-=== "2️⃣ Deine Übung (abgewandelt — Lückentext)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
     Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und aufsteigend sortiert aus:
     ```sql
-    SELECT ___ deptno
+    SELECT XXX deptno
          , job
       FROM scott.emp
      ORDER BY deptno
@@ -1207,16 +1531,16 @@ flowchart LR
   <button type="button" class="p1-check-btn" data-lesson="L019" data-label-todo="🧰 Werkzeug L019 prüfen" data-label-done="✅ L019 im Kasten">🧰 Werkzeug L019 prüfen</button>
 </div>
 
-### `L020` — Die `DUAL`-Tabelle & Phase-1-Review
+### `L020a` — Einmalige Berechnungen mit `DUAL`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen unabhängig von Benutzertabellen. *(Bloom: Anwenden)*
 
 <div class="grid cards" markdown>
 
@@ -1224,7 +1548,7 @@ flowchart LR
 
     ---
 
-    `DUAL` ist die kleinste Standard-Tabelle in Oracle (genau 1 Zeile, 1 Spalte `DUMMY = 'X'`) — perfekt, um Formeln oder `SYSDATE` einmalig zu testen.
+    `DUAL` ist die kleinste Standard-Tabelle in Oracle (genau 1 Zeile, 1 Spalte `DUMMY = 'X'`) — perfekt, um einmalig einen Rechenausdruck auszuführen.
 
 -   🔍 **Auf einen Blick & Stolperfalle**
 
@@ -1238,20 +1562,86 @@ flowchart LR
 
     ```sql
     SELECT 24 * 60 AS mins_per_day
-         , SYSDATE
       FROM dual
     ;
-    -- Erwartete Ausgabe: genau 1 Zeile (1440 + aktuelles Datum)
     ```
+    **Erwartete Ausgabe**: Genau **1 Zeile** (`1440`).
 
-=== "2️⃣ Deine Übung (Phase-1-Abschluss)"
+=== "2️⃣ Deine Übung (abgewandelt — Ersetze `XXX`)"
 
-    Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den Satz `SMITH (CLERK) earns 800 per month` in genau einer Spalte namens `"Employee Summary"` ausgibt.
+    Berechne mithilfe von `DUAL`, wie viele Stunden eine Woche (`7 * 24`) hat (ersetze `XXX` durch `7`):
+    ```sql
+    SELECT XXX * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
 
 === "3️⃣ Tipp & Lösung"
 
     ??? tip "Werkstatt-Tipp"
-        Verbinde `ename`, `' ('`, `job`, `') earns '`, `sal`, `' per month'` mit `||` und setze am Ende `AS "Employee Summary"` (Doppel-Quotes wegen Leerzeichen!).
+        Eine Woche hat `7` Tage à `24` Stunden.
+
+    ??? success "Musterlösung & Erklärung"
+        ```sql
+        SELECT 7 * 24 AS stunden_pro_woche
+          FROM dual
+        ;
+        ```
+        Erwartete Ausgabe: `168` in genau **1 Zeile**.
+
+<div class="p1-action-row">
+  <button type="button" class="p1-check-btn" data-lesson="L020a" data-label-todo="🧰 Werkzeug L020a prüfen" data-label-done="✅ L020a im Kasten">🧰 Werkzeug L020a prüfen</button>
+</div>
+
+### `L020b` — Aktuelles Datum mit `SYSDATE` & Phase-1-Review
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datenbankdatum ab und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+
+<div class="grid cards" markdown>
+
+-   💡 **Kernidee & Alltagsbild**
+
+    ---
+
+    `SYSDATE` liefert dir ohne Klammern direkt das aktuelle Datum (samt Uhrzeit) vom Datenbankserver — ideal kombiniert mit `FROM dual`.
+
+-   🔍 **Auf einen Blick & Stolperfalle**
+
+    ---
+
+    - **Syntax**: `SYSDATE` hat **keine** leeren Klammern `()`!
+    - **Abschluss**: Kombiniere in der Übung `||` und `"Double Quotes"` auf `SCOTT.EMP`.
+
+</div>
+
+=== "1️⃣ Lernbeispiel"
+
+    ```sql
+    SELECT SYSDATE AS heute
+      FROM dual
+    ;
+    ```
+
+=== "2️⃣ Deine Übung (Phase-1-Abschluss — Ersetze `XXX`)"
+
+    Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt (ersetze beide `XXX` durch `job` und `sal`):
+    ```sql
+    SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+      FROM scott.emp
+    ;
+    ```
+
+=== "3️⃣ Tipp & Lösung"
+
+    ??? tip "Werkstatt-Tipp"
+        Zwischen `' ('` und `') earns '` steht die Berufsbezeichnung (`job`), danach folgt das Monatsgehalt (`sal`).
 
     ??? success "Musterlösung & Erklärung"
         ```sql
@@ -1259,10 +1649,10 @@ flowchart LR
           FROM scott.emp
         ;
         ```
-        Stark gemacht! Wiederhole als nächstes die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und starte in Phase 2.
+        Stark gemacht! Wiederhole als Nächstes die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und starte in Phase 2.
 
 <div class="p1-action-row">
-  <button type="button" class="p1-check-btn" data-lesson="L020" data-label-todo="🧰 Werkzeug L020 prüfen" data-label-done="✅ Werkzeugkasten komplett!">🧰 Werkzeug L020 prüfen</button>
+  <button type="button" class="p1-check-btn" data-lesson="L020b" data-label-todo="🧰 Werkzeug L020b prüfen" data-label-done="✅ Werkzeugkasten komplett!">🧰 Werkzeug L020b prüfen</button>
 </div>
 
 ---

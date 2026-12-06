@@ -20,37 +20,40 @@
     }
   }
 
-  function getRank(mode, count, xp) {
+  function getRank(mode, count, xp, total) {
+    var denom = Math.max(1, total || 20);
+    var ratio = count / denom;
     if (mode === "rpg") {
-      if (xp >= 1000) return "Phase-1-Champion 🏆";
-      if (xp >= 750) return "NULL-Bändiger:in 🛡️";
-      if (xp >= 500) return "Query-Knappe ⚔️";
-      if (xp >= 250) return "Tabellen-Späher:in 🧭";
+      var xpRatio = xp / Math.max(1, denom * 50);
+      if (xpRatio >= 1) return "Phase-1-Champion 🏆";
+      if (xpRatio >= 0.75) return "NULL-Bändiger:in 🛡️";
+      if (xpRatio >= 0.5) return "Query-Knappe ⚔️";
+      if (xpRatio >= 0.25) return "Tabellen-Späher:in 🧭";
       return "Daten-Lehrling 🌱";
     }
     if (mode === "cases") {
-      if (count >= 20) return "Meister-Detektiv:in 🕵️";
-      if (count >= 15) return "Chef-Inspektor:in 🏅";
-      if (count >= 10) return "Fall-Ermittler:in 🔎";
-      if (count >= 4) return "Juniordetektiv:in 📋";
+      if (ratio >= 1) return "Meister-Detektiv:in 🕵️";
+      if (ratio >= 0.75) return "Chef-Inspektor:in 🏅";
+      if (ratio >= 0.5) return "Fall-Ermittler:in 🔎";
+      if (ratio >= 0.2) return "Juniordetektiv:in 📋";
       return "Praktikant:in ☕";
     }
     if (mode === "tools") {
-      if (count >= 20) return "Werkstatt-Meister:in 🛠️";
-      if (count >= 12) return "SQL-Handwerker:in ⚙️";
-      if (count >= 5) return "Lehrling mit Werkzeug 🧰";
+      if (ratio >= 1) return "Werkstatt-Meister:in 🛠️";
+      if (ratio >= 0.6) return "SQL-Handwerker:in ⚙️";
+      if (ratio >= 0.25) return "Lehrling mit Werkzeug 🧰";
       return "Werkbank bereit ✨";
     }
     if (mode === "aha") {
-      if (count >= 20) return "Aha-Meister:in 🌟";
-      if (count >= 12) return "Neugier-Profi 🧠";
-      if (count >= 5) return "Mutige:r Tipper:in 🎯";
+      if (ratio >= 1) return "Aha-Meister:in 🌟";
+      if (ratio >= 0.6) return "Neugier-Profi 🧠";
+      if (ratio >= 0.25) return "Mutige:r Tipper:in 🎯";
       return "Bereit fürs Kopfkino 💭";
     }
     // stamps (1a)
-    if (count >= 20) return "Goldener Kaffeebecher ☕🏆";
-    if (count >= 12) return "Stammgast am Kaffeetisch 🥐";
-    if (count >= 5) return "Wach & neugierig 📝";
+    if (ratio >= 1) return "Goldener Kaffeebecher ☕🏆";
+    if (ratio >= 0.6) return "Stammgast am Kaffeetisch 🥐";
+    if (ratio >= 0.25) return "Wach & neugierig 📝";
     return "Erster Schluck Kaffee ☕";
   }
 
@@ -190,7 +193,7 @@
       }
 
       if (rankEl) {
-        rankEl.textContent = getRank(mode, doneCount, xpTotal);
+        rankEl.textContent = getRank(mode, doneCount, xpTotal, total);
       }
 
       var badgeSource = mode === "aha" ? state.predict : state.done;

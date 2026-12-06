@@ -1,4 +1,4 @@
-# Phase 1d: 🧠 Predict–Run–Aha! — Coach-Dialog & Vorhersage-Labor (`L001`–`L020`)
+# Phase 1d: 🧠 Predict–Run–Aha! — Coach-Dialog & Vorhersage-Labor (`L001`–`L020b`)
 
 <div class="p1-variant-theme p1-theme-d" aria-hidden="true"></div>
 
@@ -12,29 +12,29 @@
   <a href="../phase-01e/">1e 🔍 Detektei</a>
 </div>
 
-Hallo, ich bin **Coach Alex** — dein sokratischer Lernpartner für Phase 1! Warum merken wir uns manche Dinge jahrelang und vergessen andere nach fünf Minuten? Weil unser Gehirn am allerbesten lernt, wenn es **vorher eine Vermutung wagt** und dann staunt!
+Hallo, ich bin **Coach Alex** — dein sokratischer Lernpartner für Phase 1! In jeder dieser **25 Mini-Lektionen** schauen wir auf genau **eine einzige Funktion oder einen Befehl**, damit dein Kopf nie überläuft.
 
-In jeder dieser 20 Lektionen plaudern wir erst kurz über eine typische Anfängerfrage, schauen ein **Lernbeispiel unter der Lupe** an, und dann wagst du bei einer **leicht abgewandelten Frage** erst einen kurzen Kopftipp, bevor du nachsiehst. Egal ob *🎯 Volltreffer* oder *💡 Überrascht*: Beide zählen gleich viel — denn genau eine Überraschung sorgt für das stärkste „Aha!“.
+Alle SQL-Beispiele sind **sofort 1:1 per Copy-Paste in Oracle ausführbar** (immer genau ein Statement pro Block). Bei deiner eigenen Vorhersage-Übung zeigt dir **`XXX`** sofort, was du kurz vor dem Ausführen selbst einsetzen sollst. Egal ob *🎯 Volltreffer* oder *💡 Überrascht*: Beide zählen gleich viel!
 
 **Exam Domains**: Domain 1 (*Relational Database Concepts*, 5 %) + Domain 2 Teil 1 (*Retrieving Data*, ca. 5 %) · **Schemas**: `SCOTT/TIGER` → `HR` · **Interactive Studio**: [Phase 1 Tracker](https://chatelao.github.io/sql-schulung/#curriculum/phase-1) · [FreeSQL Sandbox](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1) · [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) · [Flashcards D2](https://chatelao.github.io/sql-schulung/#flashcards/D2)
 
-<div class="p1-gamify-root" data-variant="1d" data-mode="aha" data-total="20">
+<div class="p1-gamify-root" data-variant="1d" data-mode="aha" data-total="25">
   <div class="p1-hud-top">
     <div class="p1-hud-title">🧠 Dein Predict–Run–Aha-Labor</div>
     <div class="p1-hud-stats">
-      <span data-p1-counter>0 / 20 Aha-Karten (🎯 0 · 💡 0)</span>
+      <span data-p1-counter>0 / 25 Aha-Karten (🎯 0 · 💡 0)</span>
       <span class="p1-hud-rank" data-p1-rank>Bereit fürs Kopfkino 💭</span>
     </div>
   </div>
-  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0">
+  <div class="p1-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0">
     <div class="p1-progress-fill"></div>
   </div>
   <div class="p1-badges">
     <span class="p1-badge" data-requires="L001,L002">🎯 Mutiger Start</span>
     <span class="p1-badge" data-requires="L003,L004,L005,L006,L007,L008">🏗️ Architektur-Aha</span>
-    <span class="p1-badge" data-requires="L009,L010,L011,L012">🔬 Labor-Profi</span>
-    <span class="p1-badge" data-requires="L016">⚡ NULL-Erleuchtung</span>
-    <span class="p1-badge" data-requires="count:20">🌟 20/20 Aha-Meister:in</span>
+    <span class="p1-badge" data-requires="L009,L010a,L010b,L011,L012">🔬 Labor-Profi</span>
+    <span class="p1-badge" data-requires="L016a,L016b">⚡ NULL-Erleuchtung</span>
+    <span class="p1-badge" data-requires="count:25">🌟 25/25 Aha-Meister:in</span>
   </div>
   <div class="p1-hud-footer">
     <span class="p1-feedback" data-p1-feedback aria-live="polite">Erst tippen, dann aufklappen — und ehrlich markieren, ob du richtig lagst oder überrascht warst!</span>
@@ -145,7 +145,7 @@ In jeder dieser 20 Lektionen plaudern wir erst kurz über eine typische Anfänge
 | Zwei Kopien einer Datei laufen auseinander | **Single Source of Truth** für alle Benutzer |
 | Formeln & Daten sind vermischt | Daten liegen sauber getrennt von Abfragen (`SELECT`) |
 
-**🧪 Dein Experiment**: Stell dir vor, du löschst in der einzigen Excel-Tabelle auch noch den letzten Mitarbeiter von Abteilung `OPERATIONS`. Welche **2 Probleme** entstehen sofort, vor denen `SCOTT.DEPT` dich schützt? *(Erst kurz nachdenken!)*
+**🧪 Dein Experiment**: Stell dir vor, du löschst in der einzigen Excel-Tabelle auch noch den letzten Mitarbeiter von Abteilung `OPERATIONS`. Welche **2 Probleme** entstehen sofort, vor denen `SCOTT.DEPT` dich schützt?
 
 ??? success "Musterlösung & Erklärung"
     1. **Lösch-Anomalie**: Mit dem letzten Mitarbeiter gehen auch die Abteilungsnummer `40`, der Name `OPERATIONS` und der Standort `BOSTON` verloren. In `SCOTT.DEPT` bleibt `DEPT 40` dagegen erhalten!
@@ -177,11 +177,14 @@ In jeder dieser 20 Lektionen plaudern wir erst kurz über eine typische Anfänge
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Toller Gedanke — aber genau darum hat ein PK <strong>zwei</strong> feste Regeln: <mark>niemals doppelt UND niemals <code>NULL</code></mark>! Sonst könnte niemand sicher auf diese Zeile verweisen.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
-- **Table** = `SCOTT.DEPT` (Abteilungen)
-- **Column** = Eigenschaft (`DEPTNO`, `DNAME`, `LOC`)
-- **Row** = ein konkreter Datensatz (`10 | ACCOUNTING | NEW YORK`)
-- **Primary Key**: `DEPT.DEPTNO` (`10, 20, 30, 40`) bzw. `EMP.EMPNO` (`7369`..`7934`).
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+SELECT deptno
+     , dname
+     , loc
+  FROM scott.dept
+;
+```
 
 **🧪 Dein Experiment**: Schau in [`SCOTT/TIGER`](../schemas/scott-tiger.md#emp-14-rows): Alle 14 Namen (`ENAME`) sind dort aktuell einzigartig! Warum darf `ENAME` trotzdem **kein** Primary Key werden?
 
@@ -214,9 +217,13 @@ In jeder dieser 20 Lektionen plaudern wir erst kurz über eine typische Anfänge
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Ganz genau! Ein Manager ist ja selbst auch ein Mitarbeiter — warum also für Chefs eine eigene Tabelle bauen?“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
-- `EMP.DEPTNO` (Foreign Key) → verweist auf `DEPT.DEPTNO` (Primary Key). **Referential Integrity** verbietet `deptno = 99`, solange `99` nicht in `DEPT` existiert.
-- Anders als ein PK darf `EMP.DEPTNO` sich natürlich oft wiederholen (`20` kommt 5× vor).
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , deptno
+  FROM scott.emp
+;
+```
 
 **🧪 Dein Experiment**: Schau in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows): Welche zweite Spalte verweist ebenfalls als Foreign Key auf einen Mitarbeiter (`EMPNO`) — und wer hat dort den Wert `NULL`?
 
@@ -292,11 +299,7 @@ erDiagram
 !!! warning "1Z0-171 Exam Trap"
     Verwechsle **Entity** und **Attribute** nicht mit einzelnen Zeilen: Eine **Row** ist eine *Instanz* einer Entity, keine Tabellenspalte.
 
-**🔬 Lernbeispiel unter der Lupe**:
-- **Entity** (`DEPT`) → `FROM scott.dept`
-- **Attribute** (`dname`, `loc`) → `SELECT dname, loc`
-- **Relationship** → `ON e.deptno = d.deptno` (ab Phase 5)
-
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT dname
      , loc
@@ -304,11 +307,11 @@ SELECT dname
 ;
 ```
 
-**🧪 Dein Experiment (Lückentext)**: Bilde jetzt `SCOTT.EMP` auf eine Query ab, die Name (`ename`) und Abteilungsnummer (`deptno`) ausgibt:
+**🧪 Dein Experiment (Ersetze `XXX`)**: Bilde jetzt `SCOTT.EMP` auf eine Query ab, die Name (`ename`) und Abteilungsnummer (`deptno`) ausgibt:
 ```sql
-SELECT ___
-     , ___
-  FROM scott.___
+SELECT XXX
+     , XXX
+  FROM scott.XXX
 ;
 ```
 
@@ -401,13 +404,28 @@ flowchart LR
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Ja — solange du nicht selbst als User <code>SCOTT</code> angemeldet bist! Mit <code>scott.emp</code> findet Oracle die Tabelle aus jedem User heraus.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 - **Variante A**: Verbinde VS Code / SQL Developer / `sqlcl` mit `FREEPDB1` / `PDB_TRAINING` ([Variante A Setup](../getting-started/variant-a-inhouse.md)).
 - **Variante B**: Öffne **[Phase 1 in FreeSQL ↗](https://chatelao.github.io/sql-schulung/#labs/freesql/phase-1)** im Browser.
+```sql
+SELECT COUNT(*)
+  FROM scott.dept
+;
+```
 
-**🧪 Dein Experiment**: Tippe zuerst die Ausgabe von `SELECT COUNT(*) FROM scott.emp;` und führe den Smoke-Test dann in deiner Umgebung aus!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Tippe zuerst die Ausgabe für `scott.emp`, ersetze `XXX` durch `emp` und führe den Smoke-Test aus:
+```sql
+SELECT COUNT(*)
+  FROM scott.XXX
+;
+```
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT COUNT(*)
+      FROM scott.emp
+    ;
+    ```
     Erwartete Ausgabe: **`14`**. Erscheint `ORA-00942`, fehlt meist das `scott.`-Präfix oder der `GRANT SELECT`.
 
 <div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Schema-Präfix <code>schema.tabelle</code> sorgt überall für eindeutige Wege!</div>
@@ -418,7 +436,50 @@ flowchart LR
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
 </div>
 
-### `L010` — Dein erstes `SELECT *` & `DESCRIBE`
+### `L010a` — Den Tabellen-Bauplan inspizieren (`DESCRIBE`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L010">Studio-Tracker <code>L010</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqpug/DESCRIBE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du inspizierst Spaltennamen und Datentypen einer Tabelle mit `DESCRIBE`. *(Bloom: Analysieren)*
+
+**🤔 Kopfkino vorab**: Was liefert `DESCRIBE`, wenn eine Tabelle **0 Zeilen** enthält — bleibt `DESCRIBE` dann auch leer?
+
+<div class="p1-dialog">
+  <div class="p1-bubble-student"><strong>Du:</strong> „Wenn noch niemand eingetragen ist, zeigt <code>DESCRIBE</code> dann auch nichts?“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Spannende Frage! <code>DESCRIBE</code> schaut nur auf den <em>Bauplan</em> (Spalten &amp; Datentypen), nicht auf den Inhalt — es funktioniert selbst bei 0 Zeilen!“</div>
+</div>
+
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+DESCRIBE scott.dept;
+```
+**Erwartete Ausgabe**: 3 Spalten im Bauplan (`DEPTNO`, `DNAME`, `LOC`).
+
+**🧪 Dein Experiment (Ersetze `XXX`)**: Schätze zuerst, wie viele Spalten `SCOTT.EMP` hat, und ersetze `XXX` durch `emp`:
+```sql
+DESCRIBE scott.XXX;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    DESCRIBE scott.emp;
+    ```
+    **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>DESCRIBE</code> zeigt ausschließlich das Baugerüst (Metadaten), nie die Datenzeilen!</div>
+
+<div class="p1-predict-group" data-lesson="L010a">
+  <span class="p1-predict-label">Dein Vorhersage-Check:</span>
+  <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
+  <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
+</div>
+
+### `L010b` — Alle Zeilen und Spalten abrufen (`SELECT *`)
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -427,30 +488,41 @@ flowchart LR
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du inspizierst Tabellenstrukturen mit `DESCRIBE` und fragst alle Zeilen mit `SELECT *` ab. *(Bloom: Analysieren)*
+**Lernziel**: Du fragst sämtliche Zeilen und Spalten einer kleinen Tabelle mit `SELECT *` ab. *(Bloom: Analysieren)*
 
-**🤔 Kopfkino vorab**: Was liefert `DESCRIBE`, wenn eine Tabelle **0 Zeilen** enthält — bleibt `DESCRIBE` dann auch leer?
+**🤔 Kopfkino vorab**: Was passiert bei `SELECT *`, wenn in einer Tabelle `NULL`-Werte vorkommen — werden diese Zeilen übersprungen?
 
 <div class="p1-dialog">
-  <div class="p1-bubble-student"><strong>Du:</strong> „Wenn noch niemand eingetragen ist, zeigt <code>DESCRIBE</code> dann auch nichts?“</div>
-  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Spannende Frage! <code>DESCRIBE</code> schaut nur auf den <em>Bauplan</em> (Spalten & Datentypen), nicht auf den Inhalt — es funktioniert selbst bei 0 Zeilen!“</div>
+  <div class="p1-bubble-student"><strong>Du:</strong> „Zeigt <code>SELECT *</code> bei <code>SCOTT.EMP</code> auch Leute, bei denen <code>COMM</code> leer ist?“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Ja, alle! Das Sternchen <code>*</code> holt jede Zeile und jede Spalte — fehlende Werte erscheinen einfach als <code>(null)</code>.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
-DESCRIBE scott.dept;
-SELECT * FROM scott.dept;
+SELECT *
+  FROM scott.dept
+;
 ```
-**Erwartete Ausgabe**: 3 Spalten im Bauplan und **4 Zeilen** (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
+**Erwartete Ausgabe**: **4 Zeilen** (`10 ACCOUNTING` bis `40 OPERATIONS`).
 
-**🧪 Dein Experiment**: Schätze zuerst, wie viele Spalten `SCOTT.EMP` hat, und führe dann `DESCRIBE scott.emp;` und `SELECT * FROM scott.emp;` aus!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Frage jetzt alle Zeilen von `scott.emp` ab (ersetze `XXX` durch `emp`) — wie viele Zeilen kommen zurück?
+```sql
+SELECT *
+  FROM scott.XXX
+;
+```
 
 ??? success "Musterlösung & Erklärung"
-    **`14` Zeilen** und **`8` Spalten** (`EMPNO`, `ENAME`, `JOB`, `MGR`, `HIREDATE`, `SAL`, `COMM`, `DEPTNO`).
+    ```sql
+    SELECT *
+      FROM scott.emp
+    ;
+    ```
+    Liefert genau **`14` Zeilen**.
 
-<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>DESCRIBE</code> zeigt das Baugerüst (Metadaten), <code>SELECT *</code> die konkreten Daten!</div>
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>SELECT *</code> lädt alle Spalten und alle Zeilen — ideal für kleine Tabellen wie <code>SCOTT</code>!</div>
 
-<div class="p1-predict-group" data-lesson="L010">
+<div class="p1-predict-group" data-lesson="L010b">
   <span class="p1-predict-label">Dein Vorhersage-Check:</span>
   <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
@@ -460,7 +532,7 @@ SELECT * FROM scott.dept;
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Debugging</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Fehlerkunde</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L011">Studio-Tracker <code>L011</code></a>
   <a href="../../cheatsheets/ora-errors/">ORA-Lexikon</a>
 </div>
@@ -474,15 +546,33 @@ SELECT * FROM scott.dept;
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Schau mal genau hin: <code>942</code> heißt <em>Tabelle nicht gefunden</em>, <code>904</code> heißt <em>Spalte nicht gefunden</em> — und <code>904</code> druckt sogar das falsche Wort in Großbuchstaben mit!“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
-- `SELECT * FROM scott.salgradee;` → `ORA-00942: table or view does not exist`
-- `SELECT hisall FROM scott.salgrade;` → `ORA-00904: "HISALL": invalid identifier`
+**🔬 Lernbeispiel 1 (`ORA-00942` testen)**:
+```sql
+SELECT *
+  FROM scott.empp
+;
+```
 
-**🧪 Dein Experiment (Fehler absichtlich provozieren!)**: Sage vor dem Ausführen vorher, welcher Code (`942` vs. `904`) jeweils kommt:
-1. `SELECT * FROM scott.empp;`
-2. `SELECT enmae FROM scott.emp;`
+**🔬 Lernbeispiel 2 (`ORA-00904` testen)**:
+```sql
+SELECT enmae
+  FROM scott.emp
+;
+```
+
+**🧪 Dein Experiment (Ersetze `XXX`)**: Repariere beide Fehler für `scott.dept`, sodass alle Abteilungsnamen ausgegeben werden:
+```sql
+SELECT XXX
+  FROM scott.XXX
+;
+```
 
 ??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT dname
+      FROM scott.dept
+    ;
+    ```
     1. `ORA-00942: table or view does not exist` → Tabellenname oder Schema-Prefix falsch.
     2. `ORA-00904: "ENMAE": invalid identifier` → Spaltenname falsch geschrieben.
 
@@ -511,7 +601,7 @@ SELECT * FROM scott.dept;
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Genau dafür gibt es <code>FETCH FIRST 5 ROWS ONLY</code> — so holst du dir eine kleine, feine Stichprobe.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT employee_id
      , first_name
@@ -521,12 +611,22 @@ SELECT employee_id
  FETCH FIRST 5 ROWS ONLY
 ;
 ```
-**Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
+**Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000` bis `104 Bruce Ernst 6000`).
 
-**🧪 Dein Experiment**: Schätze erst die Zahl der Abteilungen in `HR.DEPARTMENTS` und prüfe danach per `SELECT`!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Schätze erst die Zahl der Abteilungen in `HR.DEPARTMENTS` und prüfe danach mit `departments` für `XXX`:
+```sql
+SELECT *
+  FROM hr.XXX
+;
+```
 
 ??? success "Musterlösung & Erklärung"
-    `SELECT * FROM hr.departments;` liefert genau **27 Zeilen** (`HR.EMPLOYEES` hat 107).
+    ```sql
+    SELECT *
+      FROM hr.departments
+    ;
+    ```
+    Liefert genau **27 Zeilen** (`HR.EMPLOYEES` hat 107).
 
 <div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Erst <code>SCOTT</code> (14 Zeilen) verstehen, dann mit <code>FETCH FIRST</code> entspannt in <code>HR</code> (107 Zeilen) skalieren!</div>
 
@@ -538,7 +638,7 @@ SELECT employee_id
 
 ---
 
-## Teil 4: Rechnen, `NULL`-Fallen & schöne Ausgaben (`L013`–`L020`)
+## Teil 4: Rechnen, `NULL`-Fallen & schöne Ausgaben (`L013`–`L020b`)
 
 ### `L013` — Bestimmte Spalten auswählen (Projection)
 
@@ -557,7 +657,7 @@ SELECT employee_id
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Nein! <code>SELECT</code> wählt nur die <em>Spalten</em> (Projection). Alle 14 Zeilen bleiben da — Zeilen filterst du erst in Phase 2 mit <code>WHERE</code>!“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT empno
      , ename
@@ -565,10 +665,16 @@ SELECT empno
      , sal
   FROM scott.emp
 ;
--- 14 Zeilen, aber nur noch 4 statt 8 Spalten!
 ```
 
-**🧪 Dein Experiment**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus! Wie viele Zeilen erwartest du?
+**🧪 Dein Experiment (Ersetze `XXX`)**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus! Wie viele Zeilen erwartest du?
+```sql
+SELECT XXX
+     , XXX
+     , XXX
+  FROM hr.jobs
+;
+```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -577,8 +683,8 @@ SELECT empno
          , max_salary
       FROM hr.jobs
     ;
-    -- 19 Zeilen
     ```
+    Liefert **19 Zeilen** mit exakt 3 Spalten.
 
 <div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Projection schneidet senkrecht (Spalten), niemals waagerecht (Zeilen)!</div>
 
@@ -606,7 +712,7 @@ SELECT empno
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Entspann dich: <code>SELECT</code> ist 100 % schreibgeschützt! Du rechnest nur für die Anzeige auf deinem Bildschirm.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -617,10 +723,10 @@ SELECT ename
 ```
 **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
-**🧪 Dein Experiment (Lückentext)**: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus:
+**🧪 Dein Experiment (Ersetze `XXX`)**: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus `500` Bonus:
 ```sql
 SELECT ename
-     , sal * ___ + ___ AS jahrespaket
+     , sal * XXX + XXX AS jahrespaket
   FROM scott.emp
 ;
 ```
@@ -660,7 +766,7 @@ SELECT ename
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Zum Glück nein — Oracle beherrscht die Schulmathematik: <code>*</code> und <code>/</code> binden immer vor <code>+</code> und <code>-</code>, außer du setzt runde Klammern <code>( )</code>!“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal + 100 * 12 AS mit_einmalbonus
@@ -669,13 +775,24 @@ SELECT ename
 ;
 ```
 
-**🧪 Dein Experiment (Erst vorhersagen!)**: Sage für `SMITH` (`sal = 800`) das exakte Ergebnis beider Ausdrücke voraus, bevor du prüfst:
-1. `sal + 200 * 12`
-2. `(sal + 200) * 12`
+**🧪 Dein Experiment (Ersetze `XXX`)**: Sage für `SMITH` (`sal = 800`) die Ergebnisse für `+ 200` voraus und setze dann `200` für beide `XXX` ein:
+```sql
+SELECT ename
+     , sal + XXX * 12 AS ohne_klammern
+     , (sal + XXX) * 12 AS mit_klammern
+  FROM scott.emp
+;
+```
 
 ??? success "Musterlösung & Erklärung"
-    1. `800 + 2400 = 3200` (Multiplikation bindet stärker!)
-    2. `1000 * 12 = 12000` (Klammern erzwingen Addition zuerst — fast `9.000` Unterschied!).
+    ```sql
+    SELECT ename
+         , sal + 200 * 12 AS ohne_klammern
+         , (sal + 200) * 12 AS mit_klammern
+      FROM scott.emp
+    ;
+    ```
+    Bei `SMITH`: `3200` vs. `12000` (fast `9.000` Unterschied!).
 
 <div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Klammern <code>( ... )</code> kosten nichts und verhindern Rechenfehler im vierstelligen Bereich!</div>
 
@@ -685,11 +802,11 @@ SELECT ename
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
 </div>
 
-### `L016` — Die goldene Regel für `NULL`
+### `L016a` — Die goldene Regel für `NULL`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT → HR</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html">Oracle 26ai Ref ↗</a>
 </div>
@@ -714,7 +831,7 @@ flowchart LR
 !!! warning "1Z0-171 Exam Trap"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt `NULL`!
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT ename
      , sal
@@ -725,12 +842,72 @@ SELECT ename
 ```
 **Erwartete Ausgabe**: `SMITH` (`800 + NULL` → **`NULL`**), `ALLEN` (`1600 + 300` → `1900`), `TURNER` (`1500 + 0` → `1500`).
 
-**🧪 Dein Experiment (Lückentext)**: Repariere `sal + comm` in `scott.emp` so, dass `NULL` bei `comm` als `0` gezählt wird:
+**🧪 Dein Experiment (Ersetze `XXX`)**: Prüfe in `hr.employees`, was bei `salary + salary * commission_pct` passiert (ersetze `XXX` durch `commission_pct`):
+```sql
+SELECT first_name
+     , last_name
+     , salary
+     , commission_pct
+     , salary + salary * XXX AS gesamt_test
+  FROM hr.employees
+ FETCH FIRST 10 ROWS ONLY
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT first_name
+         , last_name
+         , salary
+         , commission_pct
+         , salary + salary * commission_pct AS gesamt_test
+      FROM hr.employees
+     FETCH FIRST 10 ROWS ONLY
+    ;
+    ```
+    Da `commission_pct` bei Nicht-Vertriebsmitarbeitenden `NULL` ist, bleibt `gesamt_test` in allen 10 Zeilen `NULL`!
+
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Jede Zahl plus/mal/minus <code>NULL</code> wird sofort selbst zu <code>NULL</code>!</div>
+
+<div class="p1-predict-group" data-lesson="L016a">
+  <span class="p1-predict-label">Dein Vorhersage-Check:</span>
+  <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
+  <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
+</div>
+
+### `L016b` — `NULL` sicher ersetzen mit `NVL`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L016">Studio-Tracker <code>L016</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du schützt Rechnungen mit `NVL(spalte, ersatzwert)` vor unerwarteten `NULL`-Werten. *(Bloom: Anwenden)*
+
+**🤔 Kopfkino vorab**: Was passiert, wenn du `NVL(sal + comm, 0)` schreibst statt `sal + NVL(comm, 0)`?
+
+<div class="p1-dialog">
+  <div class="p1-bubble-student"><strong>Du:</strong> „Beides fängt doch <code>NULL</code> ab — also kommt bei beiden <code>800</code> raus, oder?“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Vorsicht! <code>NVL(800 + NULL, 0)</code> rechnet erst <code>800 + NULL = NULL</code> und macht daraus <code>0</code> — damit verliert <code>SMITH</code> sein komplettes Gehalt! Immer nur die unsichere Spalte einpacken.“</div>
+</div>
+
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+SELECT ename
+     , comm
+     , NVL(comm, 0) AS comm_sicher
+  FROM scott.emp
+;
+```
+
+**🧪 Dein Experiment (Ersetze `XXX`)**: Repariere `sal + comm` in `scott.emp` mit `NVL`, sodass `NULL` bei `comm` als `0` gezählt wird:
 ```sql
 SELECT ename
      , sal
      , comm
-     , sal + ___(comm, 0) AS gesamt
+     , sal + XXX(comm, 0) AS gesamt
   FROM scott.emp
 ;
 ```
@@ -746,15 +923,15 @@ SELECT ename
     ```
     Ohne `NVL` liefert `sal + comm` für 10 von 14 Mitarbeitenden `NULL`!
 
-<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Jede Zahl plus/mal/minus <code>NULL</code> wird sofort selbst zu <code>NULL</code> — rette sie vorab mit <code>NVL(spalte, 0)</code>!</div>
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>NVL(comm, 0)</code> direkt um die unsichere Spalte legt <code>NULL</code> sicher still!</div>
 
-<div class="p1-predict-group" data-lesson="L016">
+<div class="p1-predict-group" data-lesson="L016b">
   <span class="p1-predict-label">Dein Vorhersage-Check:</span>
   <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
 </div>
 
-### `L017` — Column Aliases (`AS` vs. `"Double Quotes"`)
+### `L017a` — Column Aliases mit `AS`
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Analysieren</span>
@@ -762,40 +939,102 @@ SELECT ename
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
 </div>
 
-**Lernziel**: Du benennst Ausgabespalten lesbar um und vermeidest Quoting-Fehler. *(Bloom: Analysieren)*
+**Lernziel**: Du benennst Ausgabespalten mit `AS` lesbar um und kennst die automatische Großschreibung. *(Bloom: Analysieren)*
 
-**🤔 Kopfkino vorab**: Darf man einen Spaltennamen mit Leerzeichen wie `'Annual Salary'` einfach in **einfache** Anführungszeichen setzen?
+**🤔 Kopfkino vorab**: Wenn ich `AS jahres_gehalt` klein schreibe, übernimmt Oracle dann die Kleinschreibung im Tabellenkopf?
 
 <div class="p1-dialog">
-  <div class="p1-bubble-student"><strong>Du:</strong> „Text kommt doch immer in <code>'Single Quotes'</code>, oder gilt das auch für Spaltentitel?“</div>
-  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Genau aufpassen: <code>'Single Quotes'</code> sind für <em>Werte</em> (Daten). Für Spalten-Aliases mit Leerzeichen brauchst du zwingend <strong><code>"Double Quotes"</code></strong>!“</div>
+  <div class="p1-bubble-student"><strong>Du:</strong> „Klar, es zeigt bestimmt exakt <code>jahres_gehalt</code>!“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Alles ohne Anführungszeichen macht Oracle automatisch <code>UPPERCASE</code> — also erscheint <code>JAHRES_GEHALT</code>!“</div>
 </div>
 
-!!! warning "1Z0-171 Exam Trap"
-    Aliases ohne Anführungszeichen werden automatisch `UPPERCASE` (`EMPLOYEE_NAME`). Leerzeichen, Sonderzeichen oder erhaltene Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
-
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT ename AS employee_name
-     , sal * 12 "Annual Salary"
+     , sal * 12 AS annual_sal
   FROM scott.emp
 ;
 ```
 
-**🧪 Dein Experiment**: Sage vorher, wie die Kopfzeile für `AS jahres_gehalt` im Vergleich zu `AS "Jahres Gehalt"` aussieht!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Vergib für `ename` den Alias `mitarbeiter` und für `sal * 12` den Alias `jahres_gehalt`:
+```sql
+SELECT ename AS XXX
+     , sal * 12 AS XXX
+  FROM scott.emp
+;
+```
 
 ??? success "Musterlösung & Erklärung"
-    `AS jahres_gehalt` wird im Ergebnis zu **`JAHRES_GEHALT`** (Großbuchstaben). Doppelte Anführungszeichen `"Jahres Gehalt"` erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen.
+    ```sql
+    SELECT ename AS mitarbeiter
+         , sal * 12 AS jahres_gehalt
+      FROM scott.emp
+    ;
+    ```
+    Oracle macht daraus im Ergebnis `MITARBEITER` und `JAHRES_GEHALT`.
 
-<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>'Single'</code> = String-Inhalt, <code>"Double"</code> = Name/Alias!</div>
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Unquotierte Aliase verwandelt Oracle immer automatisch in Großbuchstaben!</div>
 
-<div class="p1-predict-group" data-lesson="L017">
+<div class="p1-predict-group" data-lesson="L017a">
   <span class="p1-predict-label">Dein Vorhersage-Check:</span>
   <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
 </div>
 
-### `L018` — Concatenation (`||`), Literals & Alternative Quotes (`q'[...]'`)
+### `L017b` — Leerzeichen & Schreibweise mit `"Double Quotes"`
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Analysieren</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L017">Studio-Tracker <code>L017</code></a>
+</div>
+
+**Lernziel**: Du verwendest doppelte Anführungszeichen (`"..."`) für Spalten-Aliase mit Leerzeichen oder exakter Groß-/Kleinschreibung. *(Bloom: Analysieren)*
+
+**🤔 Kopfkino vorab**: Darf man einen Spaltennamen mit Leerzeichen wie `'Annual Salary'` einfach in **einfache** Anführungszeichen setzen?
+
+<div class="p1-dialog">
+  <div class="p1-bubble-student"><strong>Du:</strong> „Text kommt doch immer in <code>'Single Quotes'</code>, oder gilt das auch für Spaltentitel?“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Genau aufpassen: <code>'Single Quotes'</code> sind für <em>Werte</em> (Daten). Für Spalten-Aliases mit Leerzeichen brauchst du zwingend <strong><code>&quot;Double Quotes&quot;</code></strong>!“</div>
+</div>
+
+!!! warning "1Z0-171 Exam Trap"
+    Leerzeichen, Sonderzeichen oder erhaltene Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
+
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+SELECT ename AS "Employee Name"
+     , sal * 12 AS "Annual Salary"
+  FROM scott.emp
+;
+```
+
+**🧪 Dein Experiment (Ersetze `XXX`)**: Setze für `sal * 12` den exakten Spaltentitel `"Jahres Gehalt"` (mit Leerzeichen) ein:
+```sql
+SELECT ename AS "Mitarbeiter"
+     , sal * 12 AS "XXX"
+  FROM scott.emp
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT ename AS "Mitarbeiter"
+         , sal * 12 AS "Jahres Gehalt"
+      FROM scott.emp
+    ;
+    ```
+    Doppelte Anführungszeichen erzwingen exakte Groß-/Kleinschreibung und erlauben Leerzeichen.
+
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>'Single'</code> = String-Inhalt, <code>"Double"</code> = Name/Alias!</div>
+
+<div class="p1-predict-group" data-lesson="L017b">
+  <span class="p1-predict-label">Dein Vorhersage-Check:</span>
+  <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
+  <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
+</div>
+
+### `L018a` — Concatenation (`||`) & Textliterale
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
@@ -804,33 +1043,88 @@ SELECT ename AS employee_name
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du verkettest Spalten mit Textliteralen und gehst sicher mit Apostrophen im Text um. *(Bloom: Anwenden)*
+**Lernziel**: Du verkettest Spalten mit Textliteralen über `||` und kennst das Verhalten von `||` bei `NULL`. *(Bloom: Anwenden)*
 
-**🤔 Kopfkino vorab**: Wenn in `L016` schon `800 + NULL = NULL` war — liefert `'Hello ' || NULL || 'World'` dann folgerichtig auch `NULL`?
+**🤔 Kopfkino vorab**: Wenn in `L016a` schon `800 + NULL = NULL` war — liefert `'Hello ' || NULL || 'World'` dann folgerichtig auch `NULL`?
 
 <div class="p1-dialog">
   <div class="p1-bubble-student"><strong>Du:</strong> „Wenn <code>NULL</code> alles kaputtmacht, müsste der Satz dann komplett verschwinden!“</div>
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Überraschung! Bei Textverkettung (<code>||</code>) ist Oracle gnädig: Ein <code>NULL</code> verhält sich dort wie ein leerer String <code>''</code>!“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT ename || ' works as a ' || job AS summary
   FROM scott.emp
 ;
+```
+
+**🧪 Dein Experiment (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und prüfe deine Vorhersage:
+```sql
+SELECT 'Hello ' || XXX || 'World' AS greeting
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 'Hello ' || NULL || 'World' AS greeting
+      FROM dual
+    ;
+    ```
+    **`'Hello World'`**! Anders als Arithmetik (`+`) ignoriert `||` ein `NULL` und behandelt es wie einen leeren String.
+
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Bei <code>+</code> zerstört <code>NULL</code> die Rechnung, bei <code>||</code> bleibt der Text erhalten!</div>
+
+<div class="p1-predict-group" data-lesson="L018a">
+  <span class="p1-predict-label">Dein Vorhersage-Check:</span>
+  <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
+  <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
+</div>
+
+### `L018b` — Alternative Quote Operator (`q'[...]'`)
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L018">Studio-Tracker <code>L018</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du verwendest `q'[...]'`, um Apostrophe sicher in Textliteralen unterzubringen. *(Bloom: Anwenden)*
+
+**🤔 Kopfkino vorab**: Was passiert, wenn du `'Department's Name: '` ohne besondere Vorkehrung schreibst?
+
+<div class="p1-dialog">
+  <div class="p1-bubble-student"><strong>Du:</strong> „Dann hält Oracle das Apostroph nach <code>Department</code> für das String-Ende und meldet einen Syntaxfehler!“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Volltreffer! Und statt vierfach Hochkommas zu zählen, nimmst du einfach <code>q'[Department's Name: ]'</code>!“</div>
+</div>
+
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
 SELECT q'[Department's Name: ]' || dname AS label
   FROM scott.dept
 ;
 ```
 
-**🧪 Dein Experiment**: Was genau liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? Erst raten, dann prüfen!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Erzeuge für alle 14 Mitarbeitenden in `scott.emp` mit `q'[...]'` den Text `Employee's Name: SMITH` (ersetze `XXX` durch `ename`):
+```sql
+SELECT q'[Employee's Name: ]' || XXX AS emp_label
+  FROM scott.emp
+;
+```
 
 ??? success "Musterlösung & Erklärung"
-    **`'Hello World'`**! Anders als Arithmetik (`+`) ignoriert `||` ein `NULL` und behandelt es wie einen leeren String.
+    ```sql
+    SELECT q'[Employee's Name: ]' || ename AS emp_label
+      FROM scott.emp
+    ;
+    ```
+    Sauberes Apostroph ohne Syntaxfehler auf allen 14 Zeilen!
 
-<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Bei <code>+</code> zerstört <code>NULL</code> die Rechnung, bei <code>||</code> bleibt der Text erhalten!</div>
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Mit <code>q'[...]'</code> verlieren Apostrophe in Strings jeden Schrecken!</div>
 
-<div class="p1-predict-group" data-lesson="L018">
+<div class="p1-predict-group" data-lesson="L018b">
   <span class="p1-predict-label">Dein Vorhersage-Check:</span>
   <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
@@ -856,23 +1150,24 @@ SELECT q'[Department's Name: ]' || dname AS label
 !!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **Kombination aller Spalten** und darf nur **einmal direkt nach `SELECT`** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel 1 (1 Spalte → 3 Zeilen `10, 20, 30`)**:
 ```sql
 SELECT DISTINCT deptno
   FROM scott.emp
 ;
--- 3 Zeilen (10, 20, 30)
+```
 
+**🔬 Lernbeispiel 2 (2 Spalten → 9 eindeutige Paare)**:
+```sql
 SELECT DISTINCT deptno
      , job
   FROM scott.emp
 ;
--- 9 eindeutige Paare
 ```
 
-**🧪 Dein Experiment (Lückentext)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und sortiert aus:
+**🧪 Dein Experiment (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal und sortiert aus:
 ```sql
-SELECT ___ deptno
+SELECT XXX deptno
      , job
   FROM scott.emp
  ORDER BY deptno
@@ -899,16 +1194,16 @@ SELECT ___ deptno
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
 </div>
 
-### `L020` — Die `DUAL`-Tabelle & Phase-1-Review
+### `L020a` — Die `DUAL`-Tabelle für einmalige Berechnungen
 
 <div class="p1-meta">
   <span class="p1-meta-pill">Bloom: Anwenden</span>
-  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL</span>
   <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
   <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html">Oracle 26ai Ref ↗</a>
 </div>
 
-**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+**Lernziel**: Du nutzt `DUAL` für einmalige Berechnungen unabhängig von Benutzertabellen. *(Bloom: Anwenden)*
 
 **🤔 Kopfkino vorab**: Was passiert, wenn du `SELECT 24 * 60 FROM scott.emp;` statt `FROM dual;` ausführst?
 
@@ -917,16 +1212,68 @@ SELECT ___ deptno
   <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Schönes Experiment! <code>FROM scott.emp</code> hat 14 Zeilen — also druckt Oracle dir <code>1440</code> gleich <strong>14-mal</strong>! Genau deshalb gibt es die 1-Zeilen-Tabelle <code>DUAL</code>.“</div>
 </div>
 
-**🔬 Lernbeispiel unter der Lupe**:
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
 ```sql
 SELECT 24 * 60 AS mins_per_day
-     , SYSDATE
   FROM dual
 ;
 ```
 *(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;`, für `1Z0-171` bleibt `FROM dual` der Prüfungsstandard.
 
-**🧪 Dein Experiment (Phase-1-Abschluss)**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt!
+**🧪 Dein Experiment (Ersetze `XXX`)**: Berechne mit `DUAL`, wie viele Stunden eine Woche hat (`7 * 24`):
+```sql
+SELECT XXX * 24 AS stunden_pro_woche
+  FROM dual
+;
+```
+
+??? success "Musterlösung & Erklärung"
+    ```sql
+    SELECT 7 * 24 AS stunden_pro_woche
+      FROM dual
+    ;
+    ```
+    Liefert `168` in genau **1 Zeile**.
+
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Die Anzahl Ergebniszeilen hängt immer von der Tabelle hinter <code>FROM</code> ab — bei <code>DUAL</code> ist es exakt 1!</div>
+
+<div class="p1-predict-group" data-lesson="L020a">
+  <span class="p1-predict-label">Dein Vorhersage-Check:</span>
+  <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
+  <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
+</div>
+
+### `L020b` — Aktuelles Datum mit `SYSDATE` & Phase-1-Review
+
+<div class="p1-meta">
+  <span class="p1-meta-pill">Bloom: Anwenden</span>
+  <span class="p1-meta-pill--muted p1-meta-pill">Schema: DUAL & SCOTT</span>
+  <a href="https://chatelao.github.io/sql-schulung/#curriculum/L020">Studio-Tracker <code>L020</code></a>
+  <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html">Oracle 26ai Ref ↗</a>
+</div>
+
+**Lernziel**: Du rufst mit `SYSDATE` das aktuelle Datum ab und prüfst deinen Phase-1-Wissensstand. *(Bloom: Anwenden)*
+
+**🤔 Kopfkino vorab**: Braucht die Oracle-Funktion `SYSDATE` eigentlich leere Klammern `SYSDATE()`, oder meckert Oracle dann?
+
+<div class="p1-dialog">
+  <div class="p1-bubble-student"><strong>Du:</strong> „Aus anderen Programmiersprachen kenne ich <code>today()</code> mit Klammern!“</div>
+  <div class="p1-bubble-coach"><strong>Coach Alex:</strong> „Guter Instinkt, aber in Oracle SQL heißt es einfach <code>SYSDATE</code> <strong>ohne</strong> Klammern — sonst gibt’s einen Syntaxfehler!“</div>
+</div>
+
+**🔬 Lernbeispiel unter der Lupe (Copy-Paste ausführbar)**:
+```sql
+SELECT SYSDATE AS heute
+  FROM dual
+;
+```
+
+**🧪 Dein Experiment (Phase-1-Abschluss — Ersetze `XXX`)**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeitenden den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt (ersetze beide `XXX` durch `job` und `sal`):
+```sql
+SELECT ename || ' (' || XXX || ') earns ' || XXX || ' per month' AS "Employee Summary"
+  FROM scott.emp
+;
+```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -936,9 +1283,9 @@ SELECT 24 * 60 AS mins_per_day
     ```
     Danach: Wiederhole die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und starte voller Selbstvertrauen in Phase 2!
 
-<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> Die Anzahl Ergebniszeilen hängt immer von der Tabelle hinter <code>FROM</code> ab — bei <code>DUAL</code> ist es exakt 1!</div>
+<div class="p1-aha-card">💡 <strong>Aha-Karte:</strong> <code>SYSDATE</code> steht immer ohne Klammern — und mit <code>||</code> + <code>"Double Quotes"</code> baust du im Nu lesbare Berichte!</div>
 
-<div class="p1-predict-group" data-lesson="L020">
+<div class="p1-predict-group" data-lesson="L020b">
   <span class="p1-predict-label">Dein Vorhersage-Check:</span>
   <button type="button" class="p1-predict-btn" data-outcome="hit">🎯 Genau richtig getippt</button>
   <button type="button" class="p1-predict-btn" data-outcome="aha">💡 Überrascht — wieder was gelernt!</button>
