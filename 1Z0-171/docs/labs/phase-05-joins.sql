@@ -7,26 +7,69 @@
 -- ----------------------------------------------------------------------------
 
 -- L084: CROSS JOIN (14 x 4 = 56 Zeilen)
-SELECT e.ename, d.dname FROM scott.emp e CROSS JOIN scott.dept d;
+SELECT e.ename
+     , d.dname
+  FROM scott.emp e
+ CROSS JOIN scott.dept d
+;
 
 -- L086-L087: INNER JOIN ... ON und 4-Table Join in HR
-SELECT e.empno, e.ename, e.deptno, d.dname, d.loc
-FROM scott.emp e INNER JOIN scott.dept d ON e.deptno = d.deptno ORDER BY e.deptno, e.ename;
+SELECT e.empno
+     , e.ename
+     , e.deptno
+     , d.dname
+     , d.loc
+  FROM scott.emp e
+ INNER JOIN scott.dept d ON e.deptno = d.deptno
+ ORDER BY e.deptno
+     , e.ename
+;
 
-SELECT e.last_name, d.department_name, l.city, c.country_name
-FROM hr.employees e
-JOIN hr.departments d ON e.department_id = d.department_id
-JOIN hr.locations l   ON d.location_id = l.location_id
-JOIN hr.countries c   ON l.country_id = c.country_id
-FETCH FIRST 15 ROWS ONLY;
+SELECT e.last_name
+     , d.department_name
+     , l.city
+     , c.country_name
+  FROM hr.employees e
+  JOIN hr.departments d ON e.department_id = d.department_id
+  JOIN hr.locations l   ON d.location_id = l.location_id
+  JOIN hr.countries c   ON l.country_id = c.country_id
+ FETCH FIRST 15 ROWS ONLY
+;
 
 -- L090-L091: USING (Eine USING-Spalte niemals qualifizieren!)
-SELECT empno, ename, deptno, dname FROM scott.emp JOIN scott.dept USING (deptno);
+SELECT empno
+     , ename
+     , deptno
+     , dname
+  FROM scott.emp
+  JOIN scott.dept USING (deptno)
+;
 
 -- L093-L098: Outer Joins, Self-Join und Non-Equijoin
-SELECT e.ename, d.deptno, d.dname FROM scott.emp e RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno ORDER BY d.deptno;
-SELECT e.empno, e.ename AS employee, m.ename AS manager FROM scott.emp e LEFT JOIN scott.emp m ON e.mgr = m.empno ORDER BY e.empno;
-SELECT e.ename, e.sal, s.grade, s.losal, s.hisal FROM scott.emp e JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal ORDER BY s.grade, e.sal;
+SELECT e.ename
+     , d.deptno
+     , d.dname
+  FROM scott.emp e
+ RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno
+ ORDER BY d.deptno
+;
+SELECT e.empno
+     , e.ename AS employee
+     , m.ename AS manager
+  FROM scott.emp e
+  LEFT JOIN scott.emp m ON e.mgr = m.empno
+ ORDER BY e.empno
+;
+SELECT e.ename
+     , e.sal
+     , s.grade
+     , s.losal
+     , s.hisal
+  FROM scott.emp e
+  JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+ ORDER BY s.grade
+     , e.sal
+;
 
 -- ----------------------------------------------------------------------------
 -- TEIL 2: SELBSTSTÄNDIGE ÜBUNGSAUFGABEN (Lösungen in solutions/phase-05-joins-solutions.sql)

@@ -7,28 +7,42 @@
 -- ----------------------------------------------------------------------------
 
 -- L069-L071: Aggregate Functions und Nachweis AVG(comm) vs. AVG(NVL(comm, 0))
-SELECT COUNT(*) AS total_employees,
-       COUNT(comm) AS comm_recipients,
-       COUNT(DISTINCT job) AS unique_jobs,
-       ROUND(AVG(comm), 2) AS avg_recipients_only,
-       ROUND(AVG(NVL(comm, 0)), 2) AS avg_all_staff
-FROM scott.emp;
+SELECT COUNT(*) AS total_employees
+     , COUNT(comm) AS comm_recipients
+     , COUNT(DISTINCT job) AS unique_jobs
+     , ROUND(AVG(comm), 2) AS avg_recipients_only
+     , ROUND(AVG(NVL(comm, 0)), 2) AS avg_all_staff
+  FROM scott.emp
+;
 
 -- L074-L075: GROUP BY mit einer und mehreren Spalten
-SELECT deptno, job, COUNT(*) AS headcount, SUM(sal) AS payroll, MIN(sal) AS min_sal, MAX(sal) AS max_sal
-FROM scott.emp
-GROUP BY deptno, job
-ORDER BY deptno, job;
+SELECT deptno
+     , job
+     , COUNT(*) AS headcount
+     , SUM(sal) AS payroll
+     , MIN(sal) AS min_sal
+     , MAX(sal) AS max_sal
+  FROM scott.emp
+ GROUP BY deptno
+     , job
+ ORDER BY deptno
+     , job
+;
 
 -- L076-L077: WHERE vs. HAVING und Verschachtelte Group Functions
-SELECT deptno, ROUND(AVG(sal), 2) AS avg_sal
-FROM scott.emp
-WHERE job <> 'PRESIDENT'
-GROUP BY deptno
+SELECT deptno
+     , ROUND(AVG(sal), 2) AS avg_sal
+  FROM scott.emp
+ WHERE job <> 'PRESIDENT'
+ GROUP BY deptno
 HAVING AVG(sal) > 2000
-ORDER BY deptno;
+ ORDER BY deptno
+;
 
-SELECT MAX(AVG(sal)) AS highest_dept_avg FROM scott.emp GROUP BY deptno;
+SELECT MAX(AVG(sal)) AS highest_dept_avg
+  FROM scott.emp
+ GROUP BY deptno
+;
 
 -- ----------------------------------------------------------------------------
 -- TEIL 2: SELBSTSTÄNDIGE ÜBUNGSAUFGABEN (Lösungen in solutions/phase-04-aggregation-solutions.sql)

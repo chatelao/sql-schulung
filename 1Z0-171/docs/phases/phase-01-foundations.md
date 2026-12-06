@@ -108,7 +108,10 @@ SELECT ___, ___ FROM scott.___;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, deptno FROM scott.emp;
+    SELECT ename
+         , deptno
+      FROM scott.emp
+    ;
     ```
     `EMP` enthält den Foreign Key `DEPTNO`, der auf `DEPT.DEPTNO` zeigt (14 Zeilen).
 
@@ -174,9 +177,13 @@ SELECT ___, ___ FROM scott.___;
 - **Studio-Link**: [Tracker `L012`](https://chatelao.github.io/sql-schulung/#curriculum/L012)
 - **Beispiel**:
   ```sql
-  SELECT employee_id, first_name, last_name, salary
-  FROM hr.employees
-  FETCH FIRST 5 ROWS ONLY;
+  SELECT employee_id
+       , first_name
+       , last_name
+       , salary
+    FROM hr.employees
+   FETCH FIRST 5 ROWS ONLY
+  ;
   ```
   **Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
 - **Selbstlern-Aufgabe**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Schreibe die passende `SELECT`-Abfrage.
@@ -193,14 +200,24 @@ SELECT ___, ___ FROM scott.___;
 - **Studio-Link**: [Tracker `L013`](https://chatelao.github.io/sql-schulung/#curriculum/L013)
 - **Beispiel**:
   ```sql
-  SELECT empno, ename, job, sal FROM scott.emp;
+  SELECT empno
+       , ename
+       , job
+       , sal
+    FROM scott.emp
+  ;
   ```
   **Erwartete Ausgabe**: 14 Zeilen, aber nur noch 4 statt 8 Spalten.
 - **Selbstlern-Aufgabe**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus.
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT job_id, job_title, max_salary FROM hr.jobs; -- 19 Zeilen
+    SELECT job_id
+         , job_title
+         , max_salary
+      FROM hr.jobs
+    ;
+    -- 19 Zeilen
     ```
 
 ### `L014` — Arithmetische Ausdrücke (`+`, `-`, `*`, `/`)
@@ -208,8 +225,12 @@ SELECT ___, ___ FROM scott.___;
 - **Studio-Link**: [Tracker `L014`](https://chatelao.github.io/sql-schulung/#curriculum/L014) · [SQL Ref: Arithmetic Operators](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Arithmetic-Operators.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, sal, sal * 12 AS annual_sal, sal * 12 + 500 AS with_bonus
-  FROM scott.emp;
+  SELECT ename
+       , sal
+       , sal * 12 AS annual_sal
+       , sal * 12 + 500 AS with_bonus
+    FROM scott.emp
+  ;
   ```
   **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
 
@@ -220,7 +241,10 @@ SELECT ename, sal * ___ + ___ AS jahrespaket FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal * 12 + 500 AS jahrespaket FROM scott.emp;
+    SELECT ename
+         , sal * 12 + 500 AS jahrespaket
+      FROM scott.emp
+    ;
     ```
     Multiplikation hat Vorrang vor Addition (`14 Zeilen`).
 
@@ -241,8 +265,12 @@ SELECT ename, sal * ___ + ___ AS jahrespaket FROM scott.emp;
 - **Beispiel**:
   ```sql
   -- Achte genau auf SMITH vs. ALLEN vs. TURNER!
-  SELECT ename, sal, comm, sal + comm AS total_pay
-  FROM scott.emp;
+  SELECT ename
+       , sal
+       , comm
+       , sal + comm AS total_pay
+    FROM scott.emp
+  ;
   ```
   **Erwartete Ausgabe** (Auszug):
   - `SMITH`: `sal = 800`, `comm = NULL` → `total_pay = NULL`
@@ -262,7 +290,12 @@ SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal, comm, sal + NVL(comm, 0) AS gesamt FROM scott.emp;
+    SELECT ename
+         , sal
+         , comm
+         , sal + NVL(comm, 0) AS gesamt
+      FROM scott.emp
+    ;
     ```
     Ohne `NVL` liefert `sal + comm` für 10 von 14 Mitarbeitenden `NULL`!
 
@@ -271,8 +304,10 @@ SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
 - **Studio-Link**: [Tracker `L017`](https://chatelao.github.io/sql-schulung/#curriculum/L017)
 - **Beispiel**:
   ```sql
-  SELECT ename AS employee_name, sal * 12 "Annual Salary"
-  FROM scott.emp;
+  SELECT ename AS employee_name
+       , sal * 12 "Annual Salary"
+    FROM scott.emp
+  ;
   ```
 - !!! warning "1Z0-171 Exam Trap"
     Aliases ohne Anführungszeichen werden automatisch `UPPERCASE` (`EMPLOYEE_NAME`). Leerzeichen, Sonderzeichen oder erhaltene Groß-/Kleinschreibung erfordern `"Double Quotes"`, **niemals** `'Single Quotes'` (`ORA-00923`).
@@ -287,8 +322,12 @@ SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
 - **Studio-Link**: [Tracker `L018`](https://chatelao.github.io/sql-schulung/#curriculum/L018) · [SQL Ref: Concatenation Operator](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Concatenation-Operator.html)
 - **Beispiel**:
   ```sql
-  SELECT ename || ' works as a ' || job AS summary FROM scott.emp;
-  SELECT q'[Department's Name: ]' || dname AS label FROM scott.dept;
+  SELECT ename || ' works as a ' || job AS summary
+    FROM scott.emp
+  ;
+  SELECT q'[Department's Name: ]' || dname AS label
+    FROM scott.dept
+  ;
   ```
 - **Selbstlern-Aufgabe**: Was liefert `SELECT 'Hello ' || NULL || 'World' FROM dual;`? (Tipp: Vergleiche mit `L016`!)
 
@@ -300,8 +339,15 @@ SELECT ename, sal, comm, sal + ___(comm, 0) AS gesamt FROM scott.emp;
 - **Studio-Link**: [Tracker `L019`](https://chatelao.github.io/sql-schulung/#curriculum/L019)
 - **Beispiel**:
   ```sql
-  SELECT DISTINCT deptno FROM scott.emp;       -- 3 Zeilen (10, 20, 30)
-  SELECT DISTINCT deptno, job FROM scott.emp;  -- 9 eindeutige Paare
+  SELECT DISTINCT deptno
+    FROM scott.emp
+  ;
+  -- 3 Zeilen (10, 20, 30)
+  SELECT DISTINCT deptno
+       , job
+    FROM scott.emp
+  ;
+  -- 9 eindeutige Paare
   ```
 - !!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **Kombination aller Spalten** und darf nur **einmal direkt nach `SELECT`** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
@@ -313,7 +359,12 @@ SELECT ___ deptno, job FROM scott.emp ORDER BY deptno, job;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT DISTINCT deptno, job FROM scott.emp ORDER BY deptno, job;
+    SELECT DISTINCT deptno
+         , job
+      FROM scott.emp
+     ORDER BY deptno
+         , job
+    ;
     ```
     `DISTINCT` gilt immer für die gesamte Spaltenkombination (`9 Zeilen`).
 
@@ -322,7 +373,10 @@ SELECT ___ deptno, job FROM scott.emp ORDER BY deptno, job;
 - **Studio-Link**: [Tracker `L020`](https://chatelao.github.io/sql-schulung/#curriculum/L020) · [SQL Ref: Selecting from DUAL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Selecting-from-the-DUAL-Table.html)
 - **Beispiel**:
   ```sql
-  SELECT 24 * 60 AS mins_per_day, SYSDATE FROM dual;
+  SELECT 24 * 60 AS mins_per_day
+       , SYSDATE
+    FROM dual
+  ;
   ```
   *(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;`, für `1Z0-171` bleibt `FROM dual` der Prüfungsstandard.
 - **Phase-1-Abschlussaufgabe**: Schreibe eine Query auf `SCOTT.EMP`, die für alle 14 Mitarbeiter den Satz `SMITH (CLERK) earns 800 per month` in einer Spalte `"Employee Summary"` ausgibt.
@@ -330,7 +384,8 @@ SELECT ___ deptno, job FROM scott.emp ORDER BY deptno, job;
 ??? success "Musterlösung & Erklärung"
     ```sql
     SELECT ename || ' (' || job || ') earns ' || sal || ' per month' AS "Employee Summary"
-    FROM scott.emp;
+      FROM scott.emp
+    ;
     ```
     Danach: Wiederhole die [Flashcards D1](https://chatelao.github.io/sql-schulung/#flashcards/D1) und starte Phase 2!
 

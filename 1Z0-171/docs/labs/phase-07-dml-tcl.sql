@@ -27,38 +27,68 @@ CREATE TABLE tier_top     (empno NUMBER(4), ename VARCHAR2(10), sal NUMBER(7,2))
 CREATE TABLE tier_rest    (empno NUMBER(4), ename VARCHAR2(10), sal NUMBER(7,2));
 
 -- L124-L125: INSERT und UPDATE
-INSERT INTO my_dept (deptno, dname, loc) VALUES (50, 'ENGINEERING', 'BERLIN');
-INSERT INTO my_dept (deptno, dname) VALUES (60, 'DESIGN');
-UPDATE my_emp SET sal = sal * 1.10 WHERE deptno = 20;
+INSERT INTO my_dept (deptno, dname, loc)
+VALUES (50, 'ENGINEERING', 'BERLIN')
+;
+INSERT INTO my_dept (deptno, dname)
+VALUES (60, 'DESIGN')
+;
+UPDATE my_emp
+   SET sal = sal * 1.10
+ WHERE deptno = 20
+;
 
 -- L128: Correlated DELETE
-DELETE FROM my_dept d
-WHERE NOT EXISTS (SELECT 1 FROM my_emp e WHERE e.deptno = d.deptno);
+DELETE
+  FROM my_dept d
+ WHERE NOT EXISTS (
+       SELECT 1
+         FROM my_emp e
+        WHERE e.deptno = d.deptno
+       )
+;
 
 -- L129-L130: Unconditional INSERT ALL und Conditional INSERT FIRST
 INSERT ALL
   INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
   INTO emp_audit    (empno, audit_date)  VALUES (empno, SYSDATE)
-SELECT empno, ename, sal FROM scott.emp WHERE sal >= 2500;
+SELECT empno
+     , ename
+     , sal
+  FROM scott.emp
+ WHERE sal >= 2500
+;
 
 INSERT FIRST
   WHEN sal >= 3000 THEN INTO tier_top  VALUES (empno, ename, sal)
   ELSE                  INTO tier_rest VALUES (empno, ename, sal)
-SELECT empno, ename, sal FROM scott.emp;
+SELECT empno
+     , ename
+     , sal
+  FROM scott.emp
+;
 
 -- L131: MERGE (Upsert + bedingtes DELETE auf aktualisierten Zeilen)
-MERGE INTO my_emp tgt
-USING scott.emp src ON (tgt.empno = src.empno)
-WHEN MATCHED THEN
-  UPDATE SET tgt.sal = src.sal, tgt.comm = src.comm
-  DELETE WHERE tgt.empno = 7900
-WHEN NOT MATCHED THEN
-  INSERT (empno, ename, job, sal, deptno)
-  VALUES (src.empno, src.ename, src.job, src.sal, src.deptno);
+ MERGE INTO my_emp tgt
+ USING scott.emp src
+    ON (tgt.empno = src.empno)
+  WHEN MATCHED THEN
+       UPDATE
+          SET tgt.sal = src.sal
+            , tgt.comm = src.comm
+       DELETE
+        WHERE tgt.empno = 7900
+  WHEN NOT MATCHED THEN
+       INSERT (empno, ename, job, sal, deptno)
+       VALUES (src.empno, src.ename, src.job, src.sal, src.deptno)
+;
 
 -- L133: SAVEPOINT und ROLLBACK TO SAVEPOINT
 SAVEPOINT sp_before_cleanup;
-DELETE FROM my_emp WHERE deptno = 30;
+DELETE
+  FROM my_emp
+ WHERE deptno = 30
+;
 SELECT COUNT(*) AS count_during_delete FROM my_emp;
 ROLLBACK TO SAVEPOINT sp_before_cleanup;
 SELECT COUNT(*) AS count_after_rollback FROM my_emp;

@@ -3,24 +3,43 @@
 -- ============================================================================
 
 -- Aufgabe 1
-SELECT e.employee_id, e.last_name, e.department_id, e.salary
-FROM hr.employees e
-WHERE e.department_id IN (
-  SELECT department_id FROM hr.employees GROUP BY department_id HAVING COUNT(*) >= 10
-)
-AND e.salary > (
-  SELECT AVG(i.salary) FROM hr.employees i WHERE i.department_id = e.department_id
-)
-ORDER BY e.department_id, e.salary DESC;
+SELECT e.employee_id
+     , e.last_name
+     , e.department_id
+     , e.salary
+  FROM hr.employees e
+ WHERE e.department_id IN (
+       SELECT department_id
+         FROM hr.employees
+        GROUP BY department_id
+       HAVING COUNT(*) >= 10
+       )
+   AND e.salary > (
+       SELECT AVG(i.salary)
+         FROM hr.employees i
+        WHERE i.department_id = e.department_id
+       )
+ ORDER BY e.department_id
+     , e.salary DESC
+;
 
 -- Aufgabe 2
-SELECT d.department_id, d.department_name
-FROM hr.departments d
-WHERE NOT EXISTS (SELECT 1 FROM hr.employees e WHERE e.department_id = d.department_id);
+SELECT d.department_id
+     , d.department_name
+  FROM hr.departments d
+ WHERE NOT EXISTS (
+       SELECT 1
+         FROM hr.employees e
+        WHERE e.department_id = d.department_id
+       )
+;
 
-SELECT department_id FROM hr.departments
-MINUS
-SELECT department_id FROM hr.employees;
+SELECT department_id
+  FROM hr.departments
+ MINUS
+SELECT department_id
+  FROM hr.employees
+;
 
 -- Aufgabe 3
 CREATE TABLE exam_certificates (

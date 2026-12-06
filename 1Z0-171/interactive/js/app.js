@@ -68,6 +68,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatRichText(val) {
+    const str = String(val ?? "");
+    const parts = str.split(/(```sql\n[\s\S]*?\n```|`[^`\n]+`)/g);
+    return parts.map((part) => {
+      if (part.startsWith("```sql\n") && part.endsWith("\n```")) {
+        const code = part.slice(7, -4);
+        return `<pre class="q-sql"><code>${escapeHtml(code)}</code></pre>`;
+      }
+      if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+        return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
+      }
+      return escapeHtml(part);
+    }).join("");
+  }
+
   function fmtCell(v) {
     return v === null || v === undefined ? '<span class="null-pill">NULL</span>' : escapeHtml(v);
   }
@@ -564,7 +579,7 @@
             <span>Frage ${idx + 1} von 22 ${q.multi ? "(Zwei auswählen)" : ""}</span>
             <span class="q-domain-badge">D${dom.id}: ${escapeHtml(dom.name)}</span>
           </div>
-          <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          <div class="q-prompt">${formatRichText(q.prompt)}</div>
           <div class="q-options">
             ${q.options.map((opt, oi) => {
               const checked = picked.includes(oi);
@@ -576,12 +591,12 @@
               return `
                 <label class="q-option ${cls}">
                   <input type="${inputType}" name="cp_${q.id}" value="${oi}" ${checked ? "checked" : ""} ${cpData.submitted ? "disabled" : ""} />
-                  <span>${escapeHtml(opt)}</span>
+                  <span>${formatRichText(opt)}</span>
                 </label>
               `;
             }).join("")}
           </div>
-          ${showKey ? `<p class="muted-sm" style="margin-top:0.5rem;"><strong>Erklärung:</strong> ${escapeHtml(q.explanation)}</p>` : ""}
+          ${showKey ? `<p class="muted-sm" style="margin-top:0.5rem;"><strong>Erklärung:</strong> ${formatRichText(q.explanation)}</p>` : ""}
         </div>
       `;
     }).join("");
@@ -593,7 +608,7 @@
       return `
         <div class="question-block">
           <h3>${escapeHtml(t.title)}</h3>
-          <p style="font-size:0.9rem;margin:0.3rem 0 0.6rem;">${escapeHtml(t.prompt)}</p>
+          <p style="font-size:0.9rem;margin:0.3rem 0 0.6rem;">${formatRichText(t.prompt)}</p>
           <textarea rows="4" class="cp-task-sql" data-task="${t.id}" placeholder="-- Schreibe hier zuerst dein SQL ohne Spicken..." style="width:100%;font-family:'JetBrains Mono',monospace;font-size:0.84rem;margin-bottom:0.5rem;">${escapeHtml(userSql)}</textarea>
           <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-bottom:0.5rem;">
             <button type="button" class="btn btn-sm btn-teal cp-task-freesql" data-task="${t.id}">Meine Lösung in FreeSQL testen &nearr;</button>
@@ -942,21 +957,21 @@
       resCols = ["empno", "ename", "deptno", "dname", "loc"];
 
       if (mode === "INNER") {
-        sql = `SELECT e.empno, e.ename, e.deptno, d.dname, d.loc\nFROM scott.emp e\nINNER JOIN scott.dept d ON e.deptno = d.deptno;`;
+        sql = `SELECT e.empno\n     , e.ename\n     , e.deptno\n     , d.dname\n     , d.loc\n  FROM scott.emp e\n INNER JOIN scott.dept d ON e.deptno = d.deptno\n;`;
         exp = "Nur übereinstimmende deptno-Werte erscheinen. Beachte: DEPT 40 (OPERATIONS) fehlt, weil 0 Employees zu deptno 40 gehören.";
         resRows = SCOTT_EMP.map((e) => {
           const d = SCOTT_DEPT.find((x) => x.deptno === e.deptno);
           return d ? { empno: e.empno, ename: e.ename, deptno: e.deptno, dname: d.dname, loc: d.loc } : null;
         }).filter(Boolean);
       } else if (mode === "LEFT") {
-        sql = `SELECT e.empno, e.ename, e.deptno, d.dname, d.loc\nFROM scott.emp e\nLEFT OUTER JOIN scott.dept d ON e.deptno = d.deptno;`;
+        sql = `SELECT e.empno\n     , e.ename\n     , e.deptno\n     , d.dname\n     , d.loc\n  FROM scott.emp e\n  LEFT OUTER JOIN scott.dept d ON e.deptno = d.deptno\n;`;
         exp = "Behält alle 14 Zeilen aus EMP (links). Da jeder Employee in SCOTT eine gültige deptno (10, 20, 30) hat, erscheint DEPT 40 weiterhin nicht.";
         resRows = SCOTT_EMP.map((e) => {
           const d = SCOTT_DEPT.find((x) => x.deptno === e.deptno) || {};
           return { empno: e.empno, ename: e.ename, deptno: e.deptno, dname: d.dname ?? null, loc: d.loc ?? null };
         });
       } else if (mode === "RIGHT") {
-        sql = `SELECT e.empno, e.ename, d.deptno, d.dname, d.loc\nFROM scott.emp e\nRIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno;`;
+        sql = `SELECT e.empno\n     , e.ename\n     , d.deptno\n     , d.dname\n     , d.loc\n  FROM scott.emp e\n RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno\n;`;
         exp = "Behält alle 4 Zeilen aus DEPT (rechts)! DEPT 40 (OPERATIONS, BOSTON) erscheint nun mit NULL für empno und ename.";
         SCOTT_DEPT.forEach((d) => {
           const emps = SCOTT_EMP.filter((e) => e.deptno === d.deptno);
@@ -964,7 +979,7 @@
           else emps.forEach((e) => resRows.push({ empno: e.empno, ename: e.ename, deptno: d.deptno, dname: d.dname, loc: d.loc }));
         });
       } else if (mode === "FULL") {
-        sql = `SELECT e.empno, e.ename, COALESCE(e.deptno, d.deptno) AS deptno, d.dname, d.loc\nFROM scott.emp e\nFULL OUTER JOIN scott.dept d ON e.deptno = d.deptno;`;
+        sql = `SELECT e.empno\n     , e.ename\n     , COALESCE(e.deptno, d.deptno) AS deptno\n     , d.dname\n     , d.loc\n  FROM scott.emp e\n  FULL OUTER JOIN scott.dept d ON e.deptno = d.deptno\n;`;
         exp = "Behält nicht-passende Zeilen von BEIDEN Seiten (in SCOTT ist DEPT 40 OPERATIONS ohne Treffer; in HR bleibt links zudem Kimberely Grant ohne Department).";
         SCOTT_DEPT.forEach((d) => {
           const emps = SCOTT_EMP.filter((e) => e.deptno === d.deptno);
@@ -972,7 +987,7 @@
           else emps.forEach((e) => resRows.push({ empno: e.empno, ename: e.ename, deptno: d.deptno, dname: d.dname, loc: d.loc }));
         });
       } else {
-        sql = `SELECT e.empno, e.ename, d.deptno, d.dname, d.loc\nFROM scott.emp e\nCROSS JOIN scott.dept d;`;
+        sql = `SELECT e.empno\n     , e.ename\n     , d.deptno\n     , d.dname\n     , d.loc\n  FROM scott.emp e\n CROSS JOIN scott.dept d\n;`;
         exp = "Das Cartesian Product kombiniert jeden der 14 Employees mit allen 4 Departments: 14 x 4 = 56 Zeilen.";
         SCOTT_EMP.forEach((e) => {
           SCOTT_DEPT.forEach((d) => {
@@ -981,7 +996,7 @@
         });
       }
     } else if (mode === "SELF") {
-      sql = `SELECT e.empno, e.ename AS employee, e.mgr, m.ename AS manager\nFROM scott.emp e\nLEFT JOIN scott.emp m ON e.mgr = m.empno;`;
+      sql = `SELECT e.empno\n     , e.ename AS employee\n     , e.mgr\n     , m.ename AS manager\n  FROM scott.emp e\n  LEFT JOIN scott.emp m ON e.mgr = m.empno\n;`;
       exp = "Der Self-Join verknüpft den MGR jedes Employees mit der EMPNO seines Managers. LEFT JOIN behält KING (dessen MGR NULL ist).";
       leftHtml = renderHtmlTable(["empno", "ename", "mgr"], SCOTT_EMP, (r) => (r.mgr === null ? "row-unmatched" : "row-matched"));
       rightHtml = renderHtmlTable(["empno", "ename", "job"], SCOTT_EMP);
@@ -991,7 +1006,7 @@
         return { empno: e.empno, employee: e.ename, mgr: e.mgr, manager: m ? m.ename : null };
       });
     } else if (mode === "NONEQUI") {
-      sql = `SELECT e.ename, e.sal, s.grade, s.losal, s.hisal\nFROM scott.emp e\nJOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal\nORDER BY s.grade, e.sal;`;
+      sql = `SELECT e.ename\n     , e.sal\n     , s.grade\n     , s.losal\n     , s.hisal\n  FROM scott.emp e\n  JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal\n ORDER BY s.grade\n     , e.sal\n;`;
       exp = "Ein Non-Equijoin vergleicht e.sal über Salary-Band-Bereiche (losal..hisal) in SCOTT.SALGRADE statt mit =.";
       leftHtml = renderHtmlTable(["empno", "ename", "sal"], SCOTT_EMP, () => "row-matched");
       rightHtml = renderHtmlTable(["grade", "losal", "hisal"], SCOTT_SALGRADE, () => "row-matched");
@@ -1009,19 +1024,19 @@
       resCols = ["deptno"];
 
       if (mode === "UNION") {
-        sql = `SELECT deptno FROM scott.emp\nUNION\nSELECT deptno FROM scott.dept;`;
+        sql = `SELECT deptno\n  FROM scott.emp\n UNION\nSELECT deptno\n  FROM scott.dept\n;`;
         exp = "UNION kombiniert beide Ergebnismengen und entfernt alle Duplikate -> {10, 20, 30, 40}.";
         resRows = [10, 20, 30, 40].map((v) => ({ deptno: v }));
       } else if (mode === "UNION_ALL") {
-        sql = `SELECT deptno FROM scott.emp\nUNION ALL\nSELECT deptno FROM scott.dept;`;
+        sql = `SELECT deptno\n  FROM scott.emp\n UNION ALL\nSELECT deptno\n  FROM scott.dept\n;`;
         exp = "UNION ALL hängt alle 14 Zeilen aus EMP + 4 Zeilen aus DEPT direkt aneinander = 18 Zeilen, ohne Deduplizierung oder Sortierung.";
         resRows = [...leftSet, ...rightSet];
       } else if (mode === "INTERSECT") {
-        sql = `SELECT deptno FROM scott.emp\nINTERSECT\nSELECT deptno FROM scott.dept;`;
+        sql = `SELECT deptno\n  FROM scott.emp\nINTERSECT\nSELECT deptno\n  FROM scott.dept\n;`;
         exp = "INTERSECT behält nur Werte, die in BEIDEN Queries vorkommen -> {10, 20, 30}.";
         resRows = [10, 20, 30].map((v) => ({ deptno: v }));
       } else {
-        sql = `SELECT deptno FROM scott.dept\nMINUS\nSELECT deptno FROM scott.emp;`;
+        sql = `SELECT deptno\n  FROM scott.dept\n MINUS\nSELECT deptno\n  FROM scott.emp\n;`;
         exp = "DEPT MINUS EMP liefert Zeilen der ersten Query, die in der zweiten fehlen -> {40} (OPERATIONS)!";
         resRows = [{ deptno: 40 }];
       }
@@ -1307,9 +1322,9 @@
 
   // Lab C: SQL*Plus Substitution Simulator
   const SQLPLUS_PRESETS = {
-    single: `SELECT empno, ename, sal\nFROM scott.emp\nWHERE deptno = &dept_num\n  AND job = '&job_title';`,
-    double: `SELECT empno, ename, &&sort_col\nFROM scott.emp\nORDER BY &sort_col DESC;`,
-    define: `DEFINE target_dept = 20\nSELECT ename, job, sal\nFROM scott.emp\nWHERE deptno = &target_dept;`
+    single: `SELECT empno\n     , ename\n     , sal\n  FROM scott.emp\n WHERE deptno = &dept_num\n   AND job = '&job_title'\n;`,
+    double: `SELECT empno\n     , ename\n     , &&sort_col\n  FROM scott.emp\n ORDER BY &sort_col DESC\n;`,
+    define: `DEFINE target_dept = 20\nSELECT ename\n     , job\n     , sal\n  FROM scott.emp\n WHERE deptno = &target_dept\n;`
   };
   let sqlPlusSessionVars = {};
 
@@ -1451,7 +1466,7 @@
               return `<button class="btn btn-sm hc-choice" data-hc="${d.id}" data-verdict="${c.k}" style="${style}">${c.label}</button>`;
             }).join("")}
           </div>
-          ${picked ? `<p class="muted-sm" style="margin-top:0.65rem;"><strong>${picked === d.verdict ? "Richtig!" : "Prüfen:"}</strong> ${escapeHtml(d.explanation)}</p>` : ""}
+          ${picked ? `<p class="muted-sm" style="margin-top:0.65rem;"><strong>${picked === d.verdict ? "Richtig!" : "Prüfen:"}</strong> ${formatRichText(d.explanation)}</p>` : ""}
         </div>
       `;
     }).join("");
@@ -1851,12 +1866,12 @@
           <span>${q.multi ? "Wähle ALLE zutreffenden Antworten (keine Teilpunkte)" : "Wähle EINE beste Antwort"}</span>
           <span class="q-domain-badge">D${dom.id}: ${escapeHtml(dom.name)}</span>
         </div>
-        <div class="q-prompt" style="font-size:1.02rem;">${escapeHtml(q.prompt)}</div>
+        <div class="q-prompt" style="font-size:1.02rem;">${formatRichText(q.prompt)}</div>
         <div class="q-options">
           ${q.options.map((opt, oi) => `
             <label class="q-option">
               <input type="${inputType}" name="mock_opt" value="${oi}" ${picked.includes(oi) ? "checked" : ""} />
-              <span>${escapeHtml(opt)}</span>
+              <span>${formatRichText(opt)}</span>
             </label>
           `).join("")}
         </div>
@@ -1960,14 +1975,14 @@
               <span>Frage ${i + 1} (${q.id})</span>
               <strong style="color:${isRight ? "#166534" : "#c74634"}">${isRight ? "RICHTIG" : "FALSCH"}</strong>
             </div>
-            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="q-prompt">${formatRichText(q.prompt)}</div>
             <div class="q-options">
               ${q.options.map((opt, oi) => {
                 const cls = q.answer.includes(oi) ? "opt-correct" : picked.includes(oi) ? "opt-wrong" : "";
-                return `<div class="q-option ${cls}">${escapeHtml(opt)}</div>`;
+                return `<div class="q-option ${cls}">${formatRichText(opt)}</div>`;
               }).join("")}
             </div>
-            <p class="muted-sm" style="margin-top:0.45rem;"><strong>Erklärung:</strong> ${escapeHtml(q.explanation)}</p>
+            <p class="muted-sm" style="margin-top:0.45rem;"><strong>Erklärung:</strong> ${formatRichText(q.explanation)}</p>
           </div>
         `).join("")}
       </div>

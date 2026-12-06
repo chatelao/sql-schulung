@@ -34,7 +34,8 @@ CREATE TABLE my_emp ___ SELECT * FROM scott.emp;
 - **Beispiel**:
   ```sql
   INSERT INTO my_dept (deptno, dname, loc) VALUES (50, 'ENGINEERING', 'BERLIN');
-  INSERT INTO my_dept (deptno, dname) VALUES (60, 'DESIGN'); -- loc wird implizit NULL
+  INSERT INTO my_dept (deptno, dname) VALUES (60, 'DESIGN');
+  -- loc wird implizit NULL
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Füge einen neuen Mitarbeiter (`empno = 9001`, `ename = 'MUSTER'`, `sal = 2500`, `deptno = 10`) in `my_emp` ein und bestätige mit `SELECT`:
@@ -105,7 +106,6 @@ INSERT INTO high_earners (empno, ename, sal) ___ empno, ename, sal FROM scott.em
   UPDATE my_emp e
   SET sal = (SELECT MAX(sal) FROM my_emp m WHERE m.deptno = e.deptno)
   WHERE job = 'CLERK';
-
   DELETE FROM my_dept d
   WHERE NOT EXISTS (SELECT 1 FROM my_emp e WHERE e.deptno = d.deptno);
   ```
@@ -133,7 +133,6 @@ UPDATE my_emp SET sal = (SELECT ___ FROM scott.emp WHERE deptno = 10) WHERE enam
   -- Zieltabellen einmalig anlegen:
   CREATE TABLE high_earners (empno NUMBER(4), ename VARCHAR2(10), sal NUMBER(7,2));
   CREATE TABLE emp_audit    (empno NUMBER(4), audit_date DATE);
-
   INSERT ALL
     INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
     INTO emp_audit    (empno, audit_date)  VALUES (empno, SYSDATE)
@@ -204,7 +203,6 @@ WHEN ___ THEN INSERT (empno, ename, sal) VALUES (s.empno, s.ename, s.sal);
     ```sql
     CREATE TABLE tier_top  (empno NUMBER(4), ename VARCHAR2(10), sal NUMBER(7,2));
     CREATE TABLE tier_rest (empno NUMBER(4), ename VARCHAR2(10), sal NUMBER(7,2));
-
     INSERT FIRST
       WHEN sal >= 3000 THEN INTO tier_top  VALUES (empno, ename, sal)
       ELSE                  INTO tier_rest VALUES (empno, ename, sal)
@@ -223,7 +221,8 @@ WHEN ___ THEN INSERT (empno, ename, sal) VALUES (s.empno, s.ename, s.sal);
   UPDATE my_emp SET sal = 9999 WHERE empno = 7369;
   SAVEPOINT sp_raise;
   DELETE FROM my_emp WHERE deptno = 30;
-  ROLLBACK TO SAVEPOINT sp_raise; -- Macht nur DELETE rückgängig, UPDATE bleibt!
+  ROLLBACK TO SAVEPOINT sp_raise;
+  -- Macht nur DELETE rückgängig, UPDATE bleibt!
   COMMIT;
   ```
 

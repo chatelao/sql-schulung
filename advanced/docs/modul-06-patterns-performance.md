@@ -12,15 +12,11 @@
 ## 2. `CROSS APPLY` / `OUTER APPLY` (`A055`)
 Korrelierte Tabellenfunktionen direkt in der `FROM`-Klausel — z. B. „Top 2 Mitarbeiter pro Department“ ohne umständliche Subquery-Verschachtelung:
 ```sql
-SELECT d.dname, t.ename, t.sal
-FROM scott.dept d
-OUTER APPLY (
-  SELECT e.ename, e.sal
-  FROM scott.emp e
-  WHERE e.deptno = d.deptno
-  ORDER BY e.sal DESC
-  FETCH FIRST 2 ROWS ONLY
-) t;
+SELECT d.dname
+     , t.ename
+     , t.sal
+  FROM scott.dept d OUTER APPLY ( SELECT e.ename, e.sal FROM scott.emp e WHERE e.deptno = d.deptno ORDER BY e.sal DESC FETCH FIRST 2 ROWS ONLY ) t
+;
 ```
 
 ## 3. Row Pattern Matching: `MATCH_RECOGNIZE` (`A056`–`A057`)
@@ -30,8 +26,9 @@ Erkennt Muster über sortierte Zeilen hinweg (z. B. Gehaltsanstiege, Islands & G
 ```sql
 EXPLAIN PLAN FOR
 SELECT e.ename, d.dname FROM scott.emp e JOIN scott.dept d ON e.deptno = d.deptno;
-
-SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
+SELECT *
+  FROM TABLE(DBMS_XPLAN.DISPLAY)
+;
 ```
 Achte besonders auf: **Operation** (`TABLE ACCESS FULL` vs. `INDEX RANGE SCAN`), **Rows (Cardinality)**, **Cost** sowie **Access vs. Filter Predicates** im unteren Abschnitt.
 
@@ -98,7 +95,7 @@ flowchart TD
 - **Selbstlern-Aufgabe (Lückentext/Check):** `Welche zwei Befehle zeigen den geschätzten vs. den tatsächlich gelaufenen Execution Plan?`
 
 ??? success "Musterlösung & Erklärung"
-    Geschätzt: EXPLAIN PLAN FOR ... + DBMS_XPLAN.DISPLAY; Tatsächlich: SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(NULL, NULL, 'ALLSTATS LAST')).
+    Geschätzt: `EXPLAIN PLAN FOR ...` + `DBMS_XPLAN.DISPLAY`; Tatsächlich: `SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(NULL, NULL, 'ALLSTATS LAST'))`.
 
 ### `A060` — Capstone-Projekt: End-to-End-Analyse-Query
 - **Lernziel:** Kombinierte Auswertung über hierarchische Daten, JSON/XML-Nutzlast, Regex-Bereinigung und Window Functions *(Bloom: Anwenden)*
@@ -118,21 +115,18 @@ flowchart TD
 ??? success "Musterlösungen zu Modul 6"
     ```sql
     -- 1:
-    SELECT CASE WHEN GROUPING(deptno) = 1 THEN 'GESAMT' ELSE TO_CHAR(deptno) END AS dept,
-           CASE WHEN GROUPING(job) = 1    THEN 'SUBTOTAL' ELSE job END AS job_grp,
-           SUM(sal) AS total_sal
-    FROM scott.emp
-    GROUP BY ROLLUP(deptno, job);
-
+    SELECT CASE WHEN GROUPING(deptno) = 1 THEN 'GESAMT' ELSE TO_CHAR(deptno) END AS dept
+         , CASE WHEN GROUPING(job) = 1 THEN 'SUBTOTAL' ELSE job END AS job_grp
+         , SUM(sal) AS total_sal
+      FROM scott.emp
+     GROUP BY ROLLUP(deptno, job)
+    ;
     -- 2:
-    SELECT d.dname, top_emp.ename, top_emp.sal
-    FROM scott.dept d
-    OUTER APPLY (
-      SELECT e.ename, e.sal FROM scott.emp e
-      WHERE e.deptno = d.deptno
-      ORDER BY e.sal DESC FETCH FIRST 1 ROW ONLY
-    ) top_emp;
-
+    SELECT d.dname
+         , top_emp.ename
+         , top_emp.sal
+      FROM scott.dept d OUTER APPLY ( SELECT e.ename, e.sal FROM scott.emp e WHERE e.deptno = d.deptno ORDER BY e.sal DESC FETCH FIRST 1 ROW ONLY ) top_emp
+    ;
     -- 3:
     WITH nums AS (
       SELECT 1 n FROM dual UNION ALL SELECT 2 FROM dual UNION ALL SELECT 3 FROM dual

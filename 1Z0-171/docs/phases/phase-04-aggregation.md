@@ -13,7 +13,12 @@
 - **Studio-Link**: [Tracker `L069`](https://chatelao.github.io/sql-schulung/#curriculum/L069) · [SQL Ref: Aggregate Functions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Aggregate-Functions.html)
 - **Beispiel**:
   ```sql
-  SELECT MIN(sal), MAX(sal), ROUND(AVG(sal), 2), SUM(sal) FROM scott.emp;
+  SELECT MIN(sal)
+       , MAX(sal)
+       , ROUND(AVG(sal), 2)
+       , SUM(sal)
+    FROM scott.emp
+  ;
   -- Ergebnis: 800 | 5000 | 2073.21 | 29025
   ```
 - **Regel**: `MIN` und `MAX` funktionieren auf Zahlen, Strings und Datumsangaben; `SUM` und `AVG` nur auf Zahlen.
@@ -25,7 +30,11 @@ SELECT ___(sal), ___(sal), ___(sal) FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT MIN(sal), MAX(sal), SUM(sal) FROM scott.emp;
+    SELECT MIN(sal)
+         , MAX(sal)
+         , SUM(sal)
+      FROM scott.emp
+    ;
     ```
     Ergebnis: `800`, `5000`, `29025` (1 Zeile).
 
@@ -34,10 +43,11 @@ SELECT ___(sal), ___(sal), ___(sal) FROM scott.emp;
 - **Studio-Link**: [Tracker `L070`](https://chatelao.github.io/sql-schulung/#curriculum/L070) · [SQL Ref: COUNT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/COUNT.html)
 - **Beispiel**:
   ```sql
-  SELECT COUNT(*) AS total_rows,
-         COUNT(comm) AS non_null_comms,
-         COUNT(DISTINCT job) AS unique_jobs
-  FROM scott.emp;
+  SELECT COUNT(*) AS total_rows
+       , COUNT(comm) AS non_null_comms
+       , COUNT(DISTINCT job) AS unique_jobs
+    FROM scott.emp
+  ;
   -- Ergebnis: 14 | 4 | 5
   ```
 
@@ -58,7 +68,10 @@ SELECT ___(sal), ___(sal), ___(sal) FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT AVG(comm) AS nur_nicht_null, AVG(NVL(comm, 0)) AS alle_14 FROM scott.emp;
+    SELECT AVG(comm) AS nur_nicht_null
+         , AVG(NVL(comm, 0)) AS alle_14
+      FROM scott.emp
+    ;
     ```
     `AVG(comm)` teilt `2200 / 4 = 550` (nur 4 Zeilen mit `comm IS NOT NULL`), während `AVG(NVL(comm,0))` `2200 / 14 = 157.14` berechnet!
 
@@ -79,11 +92,12 @@ SELECT ___(sal), ___(sal), ___(sal) FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT COUNT(*) AS total_staff,
-           COUNT(commission_pct) AS sales_staff,
-           ROUND(AVG(commission_pct), 4) AS avg_sales_comm,
-           ROUND(AVG(NVL(commission_pct, 0)), 4) AS avg_company_comm
-    FROM hr.employees;
+    SELECT COUNT(*) AS total_staff
+         , COUNT(commission_pct) AS sales_staff
+         , ROUND(AVG(commission_pct), 4) AS avg_sales_comm
+         , ROUND(AVG(NVL(commission_pct, 0)), 4) AS avg_company_comm
+      FROM hr.employees
+    ;
     -- Ergebnis: 107 | 35 | 0.2229 | 0.0729
     ```
 
@@ -96,10 +110,13 @@ SELECT ___(sal), ___(sal), ___(sal) FROM scott.emp;
 - **Studio-Link**: [Tracker `L074`](https://chatelao.github.io/sql-schulung/#curriculum/L074)
 - **Beispiel**:
   ```sql
-  SELECT deptno, COUNT(*) AS headcount, SUM(sal) AS payroll
-  FROM scott.emp
-  GROUP BY deptno
-  ORDER BY deptno;
+  SELECT deptno
+       , COUNT(*) AS headcount
+       , SUM(sal) AS payroll
+    FROM scott.emp
+   GROUP BY deptno
+   ORDER BY deptno
+  ;
   -- Erwartet: 3 Zeilen (10: 3 | 8750, 20: 5 | 10875, 30: 6 | 9400)
   ```
 
@@ -110,7 +127,12 @@ SELECT job, COUNT(*) AS cnt FROM scott.emp ___ BY job ORDER BY ___ DESC;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT job, COUNT(*) AS cnt FROM scott.emp GROUP BY job ORDER BY cnt DESC;
+    SELECT job
+         , COUNT(*) AS cnt
+      FROM scott.emp
+     GROUP BY job
+     ORDER BY cnt DESC
+    ;
     ```
     `ORDER BY` darf im Gegensatz zu `WHERE`/`HAVING` den Alias `cnt` verwenden (5 Zeilen).
 
@@ -123,7 +145,13 @@ SELECT job, COUNT(*) AS cnt FROM scott.emp ___ BY job ORDER BY ___ DESC;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT deptno, job, SUM(sal) FROM scott.emp GROUP BY deptno, job;
+    SELECT deptno
+         , job
+         , SUM(sal)
+      FROM scott.emp
+     GROUP BY deptno
+         , job
+    ;
     ```
     Beide nicht-aggregierten Spalten (`deptno` und `job`) müssen im `GROUP BY` stehen.
 
@@ -136,7 +164,8 @@ SELECT job, COUNT(*) AS cnt FROM scott.emp ___ BY job ORDER BY ___ DESC;
   FROM scott.emp
   WHERE job <> 'PRESIDENT'          -- Filtert einzelne Zeilen VOR dem Gruppieren
   GROUP BY deptno
-  HAVING AVG(sal) > 2000;           -- Filtert fertige Gruppen NACH dem Gruppieren
+  HAVING AVG(sal) > 2000;
+  -- Filtert fertige Gruppen NACH dem Gruppieren
   -- Erwartet: Dept 20 (2175)
   ```
 - !!! warning "1Z0-171 Exam Trap"
@@ -149,7 +178,13 @@ SELECT deptno, AVG(sal) FROM scott.emp ___ sal >= 1000 GROUP BY deptno ___ AVG(s
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT deptno, AVG(sal) FROM scott.emp WHERE sal >= 1000 GROUP BY deptno HAVING AVG(sal) > 2000;
+    SELECT deptno
+         , AVG(sal)
+      FROM scott.emp
+     WHERE sal >= 1000
+     GROUP BY deptno
+    HAVING AVG(sal) > 2000
+    ;
     ```
     `WHERE` filtert vor der Gruppierung, `HAVING` filtert Gruppen danach.
 
@@ -172,11 +207,17 @@ SELECT deptno, AVG(sal) FROM scott.emp ___ sal >= 1000 GROUP BY deptno ___ AVG(s
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT department_id, job_id, COUNT(*) AS cnt, MIN(salary) AS min_sal, MAX(salary) AS max_sal
-    FROM hr.employees
-    GROUP BY department_id, job_id
+    SELECT department_id
+         , job_id
+         , COUNT(*) AS cnt
+         , MIN(salary) AS min_sal
+         , MAX(salary) AS max_sal
+      FROM hr.employees
+     GROUP BY department_id
+         , job_id
     HAVING COUNT(*) >= 5
-    ORDER BY cnt DESC;
+     ORDER BY cnt DESC
+    ;
     ```
 
 ---
@@ -190,12 +231,13 @@ SELECT deptno, AVG(sal) FROM scott.emp ___ sal >= 1000 GROUP BY deptno ___ AVG(s
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT TO_CHAR(hiredate, 'YYYY') AS hire_year,
-           COUNT(*) AS hires,
-           SUM(sal + NVL(comm, 0)) AS total_comp
-    FROM scott.emp
-    GROUP BY TO_CHAR(hiredate, 'YYYY')
-    ORDER BY hire_year;
+    SELECT TO_CHAR(hiredate, 'YYYY') AS hire_year
+         , COUNT(*) AS hires
+         , SUM(sal + NVL(comm, 0)) AS total_comp
+      FROM scott.emp
+     GROUP BY TO_CHAR(hiredate, 'YYYY')
+     ORDER BY hire_year
+    ;
     ```
 
 ### `L080` — „Human Compiler“ Drill #1 (Code lesen ohne IDE)

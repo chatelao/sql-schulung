@@ -11,16 +11,17 @@ Ein klassischer Self-Join (`e LEFT JOIN m ON e.mgr_id = m.emp_id`) kennt nur **e
 
 ### `CONNECT BY PRIOR` & Hierarchie-Funktionen
 ```sql
-SELECT emp_id,
-       LEVEL AS lvl,
-       LPAD(' ', (LEVEL - 1) * 2) || emp_name AS org_tree,
-       CONNECT_BY_ROOT emp_name AS ceo_name,
-       SYS_CONNECT_BY_PATH(emp_name, ' -> ') AS path_from_ceo,
-       CONNECT_BY_ISLEAF AS is_leaf
-FROM adv_org_emp
-START WITH mgr_id IS NULL
+SELECT emp_id
+     , LEVEL AS lvl
+     , LPAD(' ', (LEVEL - 1) * 2) || emp_name AS org_tree
+     , CONNECT_BY_ROOT emp_name AS ceo_name
+     , SYS_CONNECT_BY_PATH(emp_name, ' -> ') AS path_from_ceo
+     , CONNECT_BY_ISLEAF AS is_leaf
+  FROM adv_org_emp
+ START WITH mgr_id IS NULL
 CONNECT BY PRIOR emp_id = mgr_id
-ORDER SIBLINGS BY emp_name;
+ ORDER SIBLINGS BY emp_name
+;
 ```
 - **`PRIOR emp_id = mgr_id`**: Top-Down (vom Chef zum Mitarbeiter). Umgekehrt (`PRIOR mgr_id = emp_id`) läuft Bottom-Up.
 - **`ORDER SIBLINGS BY`**: Sortiert Geschwisterknoten auf derselben Ebene, **ohne** die Baumstruktur zu zerstören.
@@ -148,18 +149,21 @@ flowchart TD
 ??? success "Musterlösungen zu Modul 1"
     ```sql
     -- 1 (Bottom-Up ab Becker):
-    SELECT LEVEL, emp_name, role_name
-    FROM adv_org_emp
-    START WITH emp_name = 'Becker'
-    CONNECT BY PRIOR mgr_id = emp_id;
-
+    SELECT LEVEL
+         , emp_name
+         , role_name
+      FROM adv_org_emp
+     START WITH emp_name = 'Becker'
+    CONNECT BY PRIOR mgr_id = emp_id
+    ;
     -- 2 (Nur Blattknoten):
-    SELECT emp_name, role_name
-    FROM adv_org_emp
-    WHERE CONNECT_BY_ISLEAF = 1
-    START WITH mgr_id IS NULL
-    CONNECT BY PRIOR emp_id = mgr_id;
-
+    SELECT emp_name
+         , role_name
+      FROM adv_org_emp
+     WHERE CONNECT_BY_ISLEAF = 1
+     START WITH mgr_id IS NULL
+    CONNECT BY PRIOR emp_id = mgr_id
+    ;
     -- 3 (Rekursive WITH-CTE mit Pfad):
     WITH org_cte (emp_id, emp_name, lvl, org_path) AS (
       SELECT emp_id, emp_name, 1, emp_name

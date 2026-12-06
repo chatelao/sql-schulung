@@ -50,30 +50,37 @@ INSERT INTO adv_bom VALUES ('RAHMEN',     'SCHRAUBE-M6', 8);
 INSERT INTO adv_bom VALUES ('ANTRIEB',    'SCHRAUBE-M6', 4);
 
 -- Beispiel Modul 1A: CONNECT BY mit Pfad & Einrueckung
-SELECT emp_id,
-       LEVEL AS lvl,
-       LPAD(' ', (LEVEL - 1) * 2) || emp_name AS org_tree,
-       SYS_CONNECT_BY_PATH(emp_name, ' -> ') AS path_from_ceo,
-       CONNECT_BY_ISLEAF AS is_leaf
-FROM adv_org_emp
-START WITH mgr_id IS NULL
+SELECT emp_id
+     , LEVEL AS lvl
+     , LPAD(' ', (LEVEL - 1) * 2) || emp_name AS org_tree
+     , SYS_CONNECT_BY_PATH(emp_name, ' -> ') AS path_from_ceo
+     , CONNECT_BY_ISLEAF AS is_leaf
+  FROM adv_org_emp
+ START WITH mgr_id IS NULL
 CONNECT BY PRIOR emp_id = mgr_id
-ORDER SIBLINGS BY emp_name;
+ ORDER SIBLINGS BY emp_name
+;
 
 -- Beispiel Modul 1B: ANSI Rekursive WITH-CTE fuer Stueckliste (BOM)
-WITH bom_tree (part_name, total_qty, lvl) AS (
-  SELECT child_part, qty, 1
-  FROM adv_bom
-  WHERE parent_part IS NULL
-  UNION ALL
-  SELECT b.child_part, t.total_qty * b.qty, t.lvl + 1
-  FROM adv_bom b
-  JOIN bom_tree t ON b.parent_part = t.part_name
-)
-SELECT part_name, SUM(total_qty) AS total_needed
-FROM bom_tree
-GROUP BY part_name
-ORDER BY part_name;
+  WITH bom_tree (part_name, total_qty, lvl) AS (
+       SELECT child_part
+            , qty
+            , 1
+         FROM adv_bom
+        WHERE parent_part IS NULL
+        UNION ALL
+       SELECT b.child_part
+            , t.total_qty * b.qty
+            , t.lvl + 1
+         FROM adv_bom b
+         JOIN bom_tree t ON b.parent_part = t.part_name
+       )
+SELECT part_name
+     , SUM(total_qty) AS total_needed
+  FROM bom_tree
+ GROUP BY part_name
+ ORDER BY part_name
+;
 
 -- -----------------------------------------------------------------------------
 -- 2. Modul 2: Regular Expressions (REGEXP_*)
@@ -88,13 +95,14 @@ INSERT INTO adv_logs VALUES (2, '2026-11-19 08:16:44 [WARN] user=bob ip=10.0.4.1
 INSERT INTO adv_logs VALUES (3, '2026-11-19 08:19:10 [ERROR] user=carol ip=172.16.0.5 status=500 path=/api/payments');
 
 -- Beispiel Modul 2: Capture Groups mit REGEXP_SUBSTR (subexpr)
-SELECT log_id,
-       REGEXP_SUBSTR(raw_line, '\[([A-Z]+)\]', 1, 1, NULL, 1) AS severity,
-       REGEXP_SUBSTR(raw_line, 'user=([a-z0-9_]+)', 1, 1, NULL, 1) AS username,
-       REGEXP_SUBSTR(raw_line, 'ip=([0-9.]+)', 1, 1, NULL, 1) AS ip_addr,
-       TO_NUMBER(REGEXP_SUBSTR(raw_line, 'status=([0-9]{3})', 1, 1, NULL, 1)) AS http_status
-FROM adv_logs
-WHERE REGEXP_LIKE(raw_line, '\[(WARN|ERROR)\]');
+SELECT log_id
+     , REGEXP_SUBSTR(raw_line, '\[([A-Z]+)\]', 1, 1, NULL, 1) AS severity
+     , REGEXP_SUBSTR(raw_line, 'user=([a-z0-9_]+)', 1, 1, NULL, 1) AS username
+     , REGEXP_SUBSTR(raw_line, 'ip=([0-9.]+)', 1, 1, NULL, 1) AS ip_addr
+     , TO_NUMBER(REGEXP_SUBSTR(raw_line, 'status=([0-9]{3})', 1, 1, NULL, 1)) AS http_status
+  FROM adv_logs
+ WHERE REGEXP_LIKE(raw_line, '\[(WARN|ERROR)\]')
+;
 
 -- -----------------------------------------------------------------------------
 -- 3. Modul 3: JSON in Oracle SQL
@@ -122,29 +130,30 @@ INSERT INTO adv_orders_json VALUES (1002, '{
 }');
 
 -- Beispiel Modul 3: JSON_TABLE mit NESTED PATH
-SELECT o.order_id,
-       jt.customer_name,
-       jt.tier,
-       jt.item_pos,
-       jt.sku,
-       jt.qty,
-       jt.price,
-       jt.qty * jt.price AS line_total
-FROM adv_orders_json o,
-     JSON_TABLE(
-       o.payload, '$'
-       COLUMNS (
-         customer_name VARCHAR2(50) PATH '$.customer.name',
-         tier          VARCHAR2(20) PATH '$.customer.tier',
-         NESTED PATH '$.items[*]'
+SELECT o.order_id
+     , jt.customer_name
+     , jt.tier
+     , jt.item_pos
+     , jt.sku
+     , jt.qty
+     , jt.price
+     , jt.qty * jt.price AS line_total
+  FROM adv_orders_json o
+     , JSON_TABLE(
+         o.payload, '$'
          COLUMNS (
-           item_pos FOR ORDINALITY,
-           sku      VARCHAR2(30) PATH '$.sku',
-           qty      NUMBER       PATH '$.qty',
-           price    NUMBER(10,2) PATH '$.price'
+           customer_name VARCHAR2(50) PATH '$.customer.name',
+           tier          VARCHAR2(20) PATH '$.customer.tier',
+           NESTED PATH '$.items[*]'
+           COLUMNS (
+             item_pos FOR ORDINALITY,
+             sku      VARCHAR2(30) PATH '$.sku',
+             qty      NUMBER       PATH '$.qty',
+             price    NUMBER(10,2) PATH '$.price'
+           )
          )
-       )
-     ) jt;
+       ) jt
+;
 
 -- -----------------------------------------------------------------------------
 -- 4. Modul 4: XML in Oracle SQL
@@ -168,69 +177,94 @@ INSERT INTO adv_catalog_xml VALUES (1, XMLTYPE('
 '));
 
 -- Beispiel Modul 4: XMLTABLE
-SELECT c.cat_id,
-       xt.dept,
-       xt.prod_id,
-       xt.prod_name,
-       xt.price,
-       xt.currency
-FROM adv_catalog_xml c,
-     XMLTABLE(
-       '/catalog/product'
-       PASSING c.xml_doc
-       COLUMNS
-         dept      VARCHAR2(20) PATH '../@dept',
-         prod_id   VARCHAR2(10) PATH '@id',
-         prod_name VARCHAR2(60) PATH 'name',
-         price     NUMBER(10,2) PATH 'price',
-         currency  VARCHAR2(5)  PATH 'price/@currency'
-     ) xt;
+SELECT c.cat_id
+     , xt.dept
+     , xt.prod_id
+     , xt.prod_name
+     , xt.price
+     , xt.currency
+  FROM adv_catalog_xml c
+     , XMLTABLE(
+         '/catalog/product'
+         PASSING c.xml_doc
+         COLUMNS
+           dept      VARCHAR2(20) PATH '../@dept',
+           prod_id   VARCHAR2(10) PATH '@id',
+           prod_name VARCHAR2(60) PATH 'name',
+           price     NUMBER(10,2) PATH 'price',
+           currency  VARCHAR2(5)  PATH 'price/@currency'
+       ) xt
+;
 
 -- -----------------------------------------------------------------------------
 -- 5. Modul 5: Window Functions (OVER, RANK, LAG, LISTAGG)
 -- -----------------------------------------------------------------------------
-SELECT emp_name,
-       role_name,
-       salary,
-       DENSE_RANK() OVER (ORDER BY salary DESC) AS sal_rank,
-       SUM(salary) OVER (ORDER BY salary DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
-       salary - LAG(salary) OVER (ORDER BY salary DESC) AS diff_to_prev
-FROM adv_org_emp;
+SELECT emp_name
+     , role_name
+     , salary
+     , DENSE_RANK() OVER (ORDER BY salary DESC) AS sal_rank
+     , SUM(salary) OVER (ORDER BY salary DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total
+     , salary - LAG(salary) OVER (ORDER BY salary DESC) AS diff_to_prev
+  FROM adv_org_emp
+;
 
 -- -----------------------------------------------------------------------------
 -- 6. Modul 6: ROLLUP, OUTER APPLY, MATCH_RECOGNIZE & Execution Plans
 -- -----------------------------------------------------------------------------
-SELECT CASE WHEN GROUPING(deptno) = 1 THEN 'GESAMT' ELSE TO_CHAR(deptno) END AS dept,
-       CASE WHEN GROUPING(job) = 1    THEN 'SUBTOTAL' ELSE job END AS job_grp,
-       SUM(sal) AS total_sal
-FROM scott.emp
-GROUP BY ROLLUP(deptno, job);
+SELECT CASE WHEN GROUPING(deptno) = 1 THEN 'GESAMT' ELSE TO_CHAR(deptno) END AS dept
+     , CASE WHEN GROUPING(job) = 1    THEN 'SUBTOTAL' ELSE job END AS job_grp
+     , SUM(sal) AS total_sal
+  FROM scott.emp
+ GROUP BY ROLLUP(deptno, job)
+;
 
-SELECT d.dname, top_emp.ename, top_emp.sal
-FROM scott.dept d
-OUTER APPLY (
-  SELECT e.ename, e.sal
-  FROM scott.emp e
-  WHERE e.deptno = d.deptno
-  ORDER BY e.sal DESC
-  FETCH FIRST 1 ROW ONLY
-) top_emp;
+SELECT d.dname
+     , top_emp.ename
+     , top_emp.sal
+  FROM scott.dept d
+ OUTER APPLY (
+       SELECT e.ename
+            , e.sal
+         FROM scott.emp e
+        WHERE e.deptno = d.deptno
+        ORDER BY e.sal DESC
+        FETCH FIRST 1 ROW ONLY
+       ) top_emp
+;
 
-WITH nums AS (
-  SELECT 1 n FROM dual UNION ALL SELECT 2 FROM dual UNION ALL SELECT 3 FROM dual
-  UNION ALL SELECT 5 FROM dual UNION ALL SELECT 6 FROM dual UNION ALL SELECT 9 FROM dual
-)
-SELECT start_n, end_n, island_len
-FROM nums
-MATCH_RECOGNIZE (
-  ORDER BY n
-  MEASURES FIRST(n) AS start_n, LAST(n) AS end_n, COUNT(*) AS island_len
-  PATTERN (strt consec*)
-  DEFINE consec AS n = PREV(n) + 1
-);
+  WITH nums AS (
+       SELECT 1 n FROM dual
+        UNION ALL
+       SELECT 2 FROM dual
+        UNION ALL
+       SELECT 3 FROM dual
+        UNION ALL
+       SELECT 5 FROM dual
+        UNION ALL
+       SELECT 6 FROM dual
+        UNION ALL
+       SELECT 9 FROM dual
+       )
+SELECT start_n
+     , end_n
+     , island_len
+  FROM nums
+       MATCH_RECOGNIZE (
+         ORDER BY n
+         MEASURES FIRST(n) AS start_n
+                , LAST(n) AS end_n
+                , COUNT(*) AS island_len
+         PATTERN (strt consec*)
+         DEFINE consec AS n = PREV(n) + 1
+       )
+;
 
 EXPLAIN PLAN FOR
-SELECT e.ename, d.dname FROM scott.emp e JOIN scott.dept d ON e.deptno = d.deptno;
+SELECT e.ename
+     , d.dname
+  FROM scott.emp e
+  JOIN scott.dept d ON e.deptno = d.deptno
+;
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 COMMIT;

@@ -153,11 +153,11 @@ flowchart TD
 ??? success "Musterlösungen zu Modul 3"
     ```sql
     -- 1:
-    SELECT order_id,
-           JSON_VALUE(payload, '$.customer.name') AS cust_name,
-           JSON_VALUE(payload, '$.orderDate' RETURNING DATE) AS order_dt
-    FROM adv_orders_json;
-
+    SELECT order_id
+         , JSON_VALUE(payload, '$.customer.name') AS cust_name
+         , JSON_VALUE(payload, '$.orderDate' RETURNING DATE) AS order_dt
+      FROM adv_orders_json
+    ;
     -- 2:
     SELECT o.order_id, jt.customer_name, SUM(jt.qty * jt.price) AS order_total
     FROM adv_orders_json o,
@@ -166,15 +166,12 @@ flowchart TD
            NESTED PATH '$.items[*]' COLUMNS (qty NUMBER PATH '$.qty', price NUMBER(10,2) PATH '$.price')
          )) jt
     GROUP BY o.order_id, jt.customer_name;
-
     -- 3:
-    SELECT JSON_OBJECT(
-             'department' VALUE d.dname,
-             'employees'  VALUE JSON_ARRAYAGG(e.ename ORDER BY e.ename)
-           ) AS dept_json
-    FROM scott.dept d
-    LEFT JOIN scott.emp e ON d.deptno = e.deptno
-    GROUP BY d.dname;
+    SELECT JSON_OBJECT( 'department' VALUE d.dname, 'employees' VALUE JSON_ARRAYAGG(e.ename ORDER BY e.ename) ) AS dept_json
+      FROM scott.dept d
+      LEFT JOIN scott.emp e ON d.deptno = e.deptno
+     GROUP BY d.dname
+    ;
     ```
 
 ## Oracle-Referenz (26ai)

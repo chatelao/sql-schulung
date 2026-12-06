@@ -12,12 +12,22 @@ CREATE TABLE ex_members (
 
 -- Aufgabe 2
 CREATE TABLE ex_emp_ctas AS SELECT * FROM scott.emp;
-SELECT constraint_name, constraint_type FROM user_constraints WHERE table_name = 'EX_EMP_CTAS';
+SELECT constraint_name
+     , constraint_type
+  FROM user_constraints
+ WHERE table_name = 'EX_EMP_CTAS'
+;
 
 -- Aufgabe 3
 CREATE OR REPLACE VIEW v_sales_only AS
-SELECT empno, ename, sal, deptno FROM my_emp_ddl WHERE deptno = 30
-WITH CHECK OPTION CONSTRAINT chk_v_sales;
+SELECT empno
+     , ename
+     , sal
+     , deptno
+  FROM my_emp_ddl
+ WHERE deptno = 30
+  WITH CHECK OPTION CONSTRAINT chk_v_sales
+;
 -- Test (wirft ORA-01402):
 -- UPDATE v_sales_only SET deptno = 10 WHERE empno = 7499;
 

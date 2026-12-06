@@ -10,12 +10,13 @@ Der schnellste Weg, einen **einzelnen** Wert aus einer `XMLTYPE`-Spalte zu lesen
 
 ### Stufe 1: Der einfachste Fall (`EXTRACTVALUE`, `EXTRACT`, `EXISTSNODE`)
 ```sql
-SELECT c.cat_id,
-       EXTRACTVALUE(c.xml_doc, '/catalog/@dept')             AS dept,
-       EXTRACTVALUE(c.xml_doc, '/catalog/product[1]/name')   AS first_prod,
-       EXTRACTVALUE(c.xml_doc, '/catalog/product[1]/price')  AS first_price
-FROM adv_catalog_xml c
-WHERE EXISTSNODE(c.xml_doc, '/catalog/product[@id="P20"]') = 1;
+SELECT c.cat_id
+     , EXTRACTVALUE(c.xml_doc, '/catalog/@dept') AS dept
+     , EXTRACTVALUE(c.xml_doc, '/catalog/product[1]/name') AS first_prod
+     , EXTRACTVALUE(c.xml_doc, '/catalog/product[1]/price') AS first_price
+  FROM adv_catalog_xml c
+ WHERE EXISTSNODE(c.xml_doc, '/catalog/product[@id="P20"]') = 1
+;
 ```
 - **`EXTRACTVALUE(xml, xpath)`**: Liefert genau **einen** Skalarwert (Text/Zahl). Gibt es mehr als einen Treffer (z. B. `/catalog/product/name` ohne `[1]`), bricht Oracle mit **`ORA-19025: EXTRACTVALUE returns value of only one node`** ab!
 - **`EXTRACT(xml, xpath)`**: Liefert ein `XMLTYPE`-Fragment (auch bei mehreren Treffern).
@@ -26,13 +27,11 @@ WHERE EXISTSNODE(c.xml_doc, '/catalog/product[@id="P20"]') = 1;
 
 ### Stufe 2: Moderner Ersatz für Einzelwerte & Filter (`XMLQUERY` / `XMLCAST` / `XMLEXISTS`)
 ```sql
-SELECT c.cat_id,
-       XMLCAST(
-         XMLQUERY('/catalog/@dept' PASSING c.xml_doc RETURNING CONTENT)
-         AS VARCHAR2(20)
-       ) AS dept
-FROM adv_catalog_xml c
-WHERE XMLEXISTS('/catalog/product[price > 80]' PASSING c.xml_doc);
+SELECT c.cat_id
+     , XMLCAST( XMLQUERY('/catalog/@dept' PASSING c.xml_doc RETURNING CONTENT) AS VARCHAR2(20) ) AS dept
+  FROM adv_catalog_xml c
+ WHERE XMLEXISTS('/catalog/product[price > 80]' PASSING c.xml_doc)
+;
 ```
 
 ### Stufe 3: `1:N`-Listen relational zerlegen (`XMLTABLE` mit `PASSING`)
@@ -156,24 +155,22 @@ flowchart LR
 ??? success "Musterlösungen zu Modul 4"
     ```sql
     -- 1:
-    SELECT cat_id,
-           EXTRACTVALUE(xml_doc, '/catalog/@dept') AS dept_legacy
-    FROM adv_catalog_xml
-    WHERE XMLEXISTS('/catalog/product[price > 80]' PASSING xml_doc);
-
+    SELECT cat_id
+         , EXTRACTVALUE(xml_doc, '/catalog/@dept') AS dept_legacy
+      FROM adv_catalog_xml
+     WHERE XMLEXISTS('/catalog/product[price > 80]' PASSING xml_doc)
+    ;
     -- 2:
     SELECT AVG(xt.price) AS avg_price
     FROM adv_catalog_xml c,
          XMLTABLE('/catalog/product' PASSING c.xml_doc COLUMNS price NUMBER(10,2) PATH 'price') xt;
-
     -- 3:
-    SELECT XMLELEMENT("department",
-             XMLATTRIBUTES(d.deptno AS "id", d.dname AS "name"),
-             XMLAGG(XMLELEMENT("employee", e.ename) ORDER BY e.ename)
-           ).getClobVal() AS dept_xml
-    FROM scott.dept d
-    LEFT JOIN scott.emp e ON d.deptno = e.deptno
-    GROUP BY d.deptno, d.dname;
+    SELECT XMLELEMENT("department", XMLATTRIBUTES(d.deptno AS "id", d.dname AS "name"), XMLAGG(XMLELEMENT("employee", e.ename) ORDER BY e.ename) ).getClobVal() AS dept_xml
+      FROM scott.dept d
+      LEFT JOIN scott.emp e ON d.deptno = e.deptno
+     GROUP BY d.deptno
+         , d.dname
+    ;
     ```
 
 ## Oracle-Referenz (26ai)

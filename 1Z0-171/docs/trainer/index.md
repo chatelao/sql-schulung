@@ -51,11 +51,13 @@ Für die 6er-Gruppe wird **genau eine gemeinsame Umgebung** genutzt (keine Misch
 - **Pflicht-Check vor Kurstag 1:** Jede Person führt den Smoke-Test aus `Variante A` einmal **von genau dem Laptop und Netzwerk** aus, mit dem sie am Kurs teilnimmt (Remote-Teilnehmende über Firmen-VPN!):
 
 ```sql
-SELECT d.dname, COUNT(e.empno) AS headcount
-FROM scott.dept d
-LEFT JOIN scott.emp e ON d.deptno = e.deptno
-GROUP BY d.dname
-ORDER BY d.dname;
+SELECT d.dname
+     , COUNT(e.empno) AS headcount
+  FROM scott.dept d
+  LEFT JOIN scott.emp e ON d.deptno = e.deptno
+ GROUP BY d.dname
+ ORDER BY d.dname
+;
 -- Erwartet: 4 Zeilen, darunter OPERATIONS mit headcount = 0
 ```
 

@@ -24,7 +24,10 @@ SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT table_name FROM dictionary WHERE table_name LIKE '%CONSTRAINT%';
+    SELECT table_name
+      FROM dictionary
+     WHERE table_name LIKE '%CONSTRAINT%'
+    ;
     ```
     `DICT` ist das Public Synonym für `DICTIONARY`.
 
@@ -33,9 +36,18 @@ SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
 - **Studio-Link**: [Tracker `L164`](https://chatelao.github.io/sql-schulung/#curriculum/L164)
 - **Beispiel**:
   ```sql
-  SELECT object_name, object_type, status FROM user_objects;
-  SELECT table_name, column_name, data_type, nullable
-  FROM user_tab_columns WHERE table_name = 'MY_EMP';
+  SELECT object_name
+       , object_type
+       , status
+    FROM user_objects
+  ;
+  SELECT table_name
+       , column_name
+       , data_type
+       , nullable
+    FROM user_tab_columns
+   WHERE table_name = 'MY_EMP'
+  ;
   ```
 - **Hinweis**: Tabellennamen stehen im Data Dictionary standardmäßig in **GROSSBUCHSTABEN** (`'MY_EMP'`, nicht `'my_emp'`).
 
@@ -49,8 +61,13 @@ SELECT table_name FROM ___ WHERE table_name LIKE '%CONSTRAINT%';
 - **Studio-Link**: [Tracker `L165`](https://chatelao.github.io/sql-schulung/#curriculum/L165)
 - **Beispiel**:
   ```sql
-  SELECT constraint_name, constraint_type, search_condition, delete_rule
-  FROM user_constraints WHERE table_name = 'LAB_TASKS';
+  SELECT constraint_name
+       , constraint_type
+       , search_condition
+       , delete_rule
+    FROM user_constraints
+   WHERE table_name = 'LAB_TASKS'
+  ;
   ```
 - **Constraint-Typen**: `P` (Primary Key), `R` (Referential / FK), `U` (Unique), `C` (Check **oder** `NOT NULL`!).
 
@@ -61,7 +78,11 @@ SELECT constraint_name, constraint_type FROM ___ WHERE table_name = 'MY_EMP';
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT constraint_name, constraint_type FROM user_constraints WHERE table_name = 'MY_EMP';
+    SELECT constraint_name
+         , constraint_type
+      FROM user_constraints
+     WHERE table_name = 'MY_EMP'
+    ;
     ```
     Wichtig: Objektnamen stehen im Dictionary immer in **GROSSBUCHSTABEN**!
 
@@ -71,7 +92,10 @@ SELECT constraint_name, constraint_type FROM ___ WHERE table_name = 'MY_EMP';
 - **Beispiel**:
   ```sql
   COMMENT ON TABLE my_emp IS 'Writable copy of classic SCOTT.EMP for training';
-  SELECT comments FROM user_tab_comments WHERE table_name = 'MY_EMP';
+  SELECT comments
+    FROM user_tab_comments
+   WHERE table_name = 'MY_EMP'
+  ;
   ```
 
 ---
@@ -86,7 +110,10 @@ ___ TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 ??? success "Musterlösung & Erklärung"
     ```sql
     COMMENT ON TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
-    SELECT comments FROM user_tab_comments WHERE table_name = 'MY_EMP';
+    SELECT comments
+      FROM user_tab_comments
+     WHERE table_name = 'MY_EMP'
+    ;
     ```
 
 ### `L167` — `TIMESTAMP`, `TIMESTAMP WITH TIME ZONE`, `TIMESTAMP WITH LOCAL TIME ZONE`
@@ -124,9 +151,11 @@ ___ TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 - **Beispiel**:
   ```sql
   ALTER SESSION SET TIME_ZONE = '+02:00';
-  SELECT SESSIONTIMEZONE, TZ_OFFSET('America/New_York'),
-         FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC')
-  FROM dual;
+  SELECT SESSIONTIMEZONE
+       , TZ_OFFSET('America/New_York')
+       , FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC')
+    FROM dual
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Setze die Session-Zeitzone auf `'Europe/Zurich'` und prüfe `CURRENT_TIMESTAMP`:
@@ -146,9 +175,10 @@ SELECT CURRENT_TIMESTAMP FROM dual;
 - **Studio-Link**: [Tracker `L170`](https://chatelao.github.io/sql-schulung/#curriculum/L170)
 - **Beispiel**:
   ```sql
-  SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18m,
-         SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m
-  FROM dual;
+  SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18m
+       , SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m
+    FROM dual
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Addiere genau **1 Jahr und 6 Monate** zu `SYSDATE` mithilfe eines Intervall-Literals:
@@ -158,7 +188,9 @@ SELECT SYSDATE + INTERVAL '1-6' ___ FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT SYSDATE + INTERVAL '1-6' YEAR TO MONTH FROM dual;
+    SELECT SYSDATE + INTERVAL '1-6' YEAR TO MONTH
+      FROM dual
+    ;
     ```
 
 ### `L171` — `EXTRACT`, `TO_TIMESTAMP`, `TO_YMINTERVAL` & `TO_DSINTERVAL`
@@ -166,8 +198,14 @@ SELECT SYSDATE + INTERVAL '1-6' ___ FROM dual;
 - **Studio-Link**: [Tracker `L171`](https://chatelao.github.io/sql-schulung/#curriculum/L171) · [SQL Ref: TO_TIMESTAMP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_TIMESTAMP.html)
 - **Beispiel**:
   ```sql
-  SELECT EXTRACT(YEAR FROM hiredate) AS yr, EXTRACT(MONTH FROM hiredate) AS mo FROM scott.emp;
-  SELECT DATE '2026-01-15' + TO_YMINTERVAL('02-03') FROM dual; -- 2028-04-15
+  SELECT EXTRACT(YEAR FROM hiredate) AS yr
+       , EXTRACT(MONTH FROM hiredate) AS mo
+    FROM scott.emp
+  ;
+  SELECT DATE '2026-01-15' + TO_YMINTERVAL('02-03')
+    FROM dual
+  ;
+  -- 2028-04-15
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Extrahiere nur das Jahr aus `SYSDATE` per ANSI-Funktion:
@@ -177,7 +215,9 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT EXTRACT(YEAR FROM SYSDATE) FROM dual;
+    SELECT EXTRACT(YEAR FROM SYSDATE)
+      FROM dual
+    ;
     ```
     Für `HOUR`/`MINUTE`/`SECOND` benötigt `EXTRACT` einen `TIMESTAMP` (nicht `DATE`).
 
@@ -188,10 +228,9 @@ SELECT ___(YEAR FROM SYSDATE) FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT (FROM_TZ(TIMESTAMP '2026-11-19 10:00:00', 'Europe/Berlin')
-            + TO_DSINTERVAL('0 09:15:00'))
-           AT TIME ZONE 'America/New_York' AS arrival_ny
-    FROM dual;
+    SELECT (FROM_TZ(TIMESTAMP '2026-11-19 10:00:00', 'Europe/Berlin') + TO_DSINTERVAL('0 09:15:00')) AT TIME ZONE 'America/New_York' AS arrival_ny
+      FROM dual
+    ;
     -- Ergebnis: 2026-11-19 13:15:00 AMERICA/NEW_YORK (6h Zeitdifferenz!)
     ```
 

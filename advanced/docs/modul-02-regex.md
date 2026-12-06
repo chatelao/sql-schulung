@@ -16,12 +16,13 @@
 
 ### Capture Groups (`subexpr`) in Aktion
 ```sql
-SELECT log_id,
-       REGEXP_SUBSTR(raw_line, '\[([A-Z]+)\]', 1, 1, NULL, 1) AS severity,
-       REGEXP_SUBSTR(raw_line, 'user=([a-z0-9_]+)', 1, 1, NULL, 1) AS username,
-       TO_NUMBER(REGEXP_SUBSTR(raw_line, 'status=([0-9]{3})', 1, 1, NULL, 1)) AS http_status
-FROM adv_logs
-WHERE REGEXP_LIKE(raw_line, '\[(WARN|ERROR)\]');
+SELECT log_id
+     , REGEXP_SUBSTR(raw_line, '\[([A-Z]+)\]', 1, 1, NULL, 1) AS severity
+     , REGEXP_SUBSTR(raw_line, 'user=([a-z0-9_]+)', 1, 1, NULL, 1) AS username
+     , TO_NUMBER(REGEXP_SUBSTR(raw_line, 'status=([0-9]{3})', 1, 1, NULL, 1)) AS http_status
+  FROM adv_logs
+ WHERE REGEXP_LIKE(raw_line, '\[(WARN|ERROR)\]')
+;
 ```
 - **Match-Parameter**: `'i'` (case-insensitive), `'c'` (case-sensitive), `'n'` (`.` matcht auch Zeilenumbruch), `'m'` (`^`/`$` je Zeile).
 - **Greedy vs. Non-Greedy**: `.*` frisst so viel wie möglich; `.*?` stoppt beim ersten Treffer des Folgezeichens.
@@ -124,19 +125,21 @@ flowchart LR
 ??? success "Musterlösungen zu Modul 2"
     ```sql
     -- 1:
-    SELECT log_id, REGEXP_SUBSTR(raw_line, 'path=([^ ]+)', 1, 1, NULL, 1) AS api_path
-    FROM adv_logs;
-
+    SELECT log_id
+         , REGEXP_SUBSTR(raw_line, 'path=([^ ]+)', 1, 1, NULL, 1) AS api_path
+      FROM adv_logs
+    ;
     -- 2:
-    SELECT log_id,
-           REGEXP_REPLACE(raw_line, 'ip=([0-9]+\.[0-9]+)\.[0-9]+\.[0-9]+', 'ip=\1.x.x') AS masked_log
-    FROM adv_logs;
-
+    SELECT log_id
+         , REGEXP_REPLACE(raw_line, 'ip=([0-9]+\.[0-9]+)\.[0-9]+\.[0-9]+', 'ip=\1.x.x') AS masked_log
+      FROM adv_logs
+    ;
     -- 3:
-    SELECT LEVEL AS pos,
-           REGEXP_SUBSTR('SQL,PLSQL,APEX,JSON', '[^,]+', 1, LEVEL) AS token
-    FROM dual
-    CONNECT BY LEVEL <= REGEXP_COUNT('SQL,PLSQL,APEX,JSON', ',') + 1;
+    SELECT LEVEL AS pos
+         , REGEXP_SUBSTR('SQL,PLSQL,APEX,JSON', '[^,]+', 1, LEVEL) AS token
+      FROM dual
+    CONNECT BY LEVEL <= REGEXP_COUNT('SQL,PLSQL,APEX,JSON', ',') + 1
+    ;
     ```
 
 ## Oracle-Referenz (26ai)

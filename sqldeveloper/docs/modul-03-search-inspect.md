@@ -19,9 +19,12 @@ Statt im Navigator dutzende Ordner aufzuklappen, öffnet das **Fernglas-Icon** (
 !!! tip "Alternative per SQL (automatisierbar & Client-unabhängig)"
     Die GUI-Suche nutzt intern genau diese Data-Dictionary-Views, die du auch direkt abfragen kannst (funktioniert auch in VS Code, SQLcl und FreeSQL):
     ```sql
-    SELECT table_name, column_name, data_type
-    FROM all_tab_columns
-    WHERE column_name LIKE '%REF_33%';
+    SELECT table_name
+         , column_name
+         , data_type
+      FROM all_tab_columns
+     WHERE column_name LIKE '%REF_33%'
+    ;
     ```
 
 ---
@@ -93,10 +96,18 @@ flowchart LR
 ??? success "Musterlösungen zu Modul 3"
     ```sql
     -- Aufgabe 3:
-    SELECT table_name, column_id, column_name, data_type, data_precision, data_scale, nullable
-    FROM user_tab_columns
-    WHERE table_name LIKE 'SD_%'
-    ORDER BY table_name, column_id;
+    SELECT table_name
+         , column_id
+         , column_name
+         , data_type
+         , data_precision
+         , data_scale
+         , nullable
+      FROM user_tab_columns
+     WHERE table_name LIKE 'SD_%'
+     ORDER BY table_name
+         , column_id
+    ;
     ```
 
 ---

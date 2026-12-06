@@ -40,8 +40,10 @@ style: |
 ## Phase 1 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT DISTINCT deptno, job
-FROM scott.emp;
+SELECT DISTINCT deptno
+     , job
+  FROM scott.emp
+;
 ```
 
 - **Frage 1:** Gilt `DISTINCT` nur für `deptno` oder für die Kombination `(deptno, job)`?
@@ -73,9 +75,11 @@ FROM scott.emp;
 ## Phase 2 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT ename, comm
-FROM scott.emp
-WHERE NOT (comm > 0);
+SELECT ename
+     , comm
+  FROM scott.emp
+ WHERE NOT (comm > 0)
+;
 ```
 
 - **Frage:** Wie viele der 14 Zeilen aus `scott.emp` erscheinen (10 haben `comm IS NULL`, 1 hat `comm = 0`, 3 haben `comm > 0`)?
@@ -106,9 +110,9 @@ WHERE NOT (comm > 0);
 ## Phase 3 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT SUBSTR('anna.meier@firma.ch',
-              INSTR('anna.meier@firma.ch', '@') + 1) AS domain
-FROM dual;
+SELECT SUBSTR('anna.meier@firma.ch', INSTR('anna.meier@firma.ch', '@') + 1) AS domain
+  FROM dual
+;
 ```
 
 - **Frage:** Welchen String liefert diese Abfrage?
@@ -140,10 +144,13 @@ FROM dual;
 ## Phase 4 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT deptno, job, COUNT(*)
-FROM scott.emp
-WHERE COUNT(*) > 1
-GROUP BY deptno;
+SELECT deptno
+     , job
+     , COUNT(*)
+  FROM scott.emp
+ WHERE COUNT(*) > 1
+ GROUP BY deptno
+;
 ```
 
 - **Frage:** Welche **zwei** `ORA-`-Fehler stecken in dieser Query?
@@ -173,9 +180,12 @@ GROUP BY deptno;
 ## Phase 5 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT e.ename, e.deptno, d.dname
-FROM scott.emp e
-JOIN scott.dept d USING (deptno);
+SELECT e.ename
+     , e.deptno
+     , d.dname
+  FROM scott.emp e
+  JOIN scott.dept d USING (deptno)
+;
 ```
 
 - **Frage:** Läuft diese Query oder wirft sie einen Fehler?
@@ -205,10 +215,14 @@ JOIN scott.dept d USING (deptno);
 ## Phase 6 (3/3): Predict-Pause (Alle 6 in den Teams-Chat!)
 
 ```sql
-SELECT deptno AS abt FROM scott.emp WHERE deptno = 10
-UNION
-SELECT deptno AS abteilung FROM scott.dept
-ORDER BY abteilung;
+SELECT deptno AS abt
+  FROM scott.emp
+ WHERE deptno = 10
+ UNION
+SELECT deptno AS abteilung
+  FROM scott.dept
+ ORDER BY abteilung
+;
 ```
 
 - **Frage:** Warum scheitert dieses `ORDER BY`?

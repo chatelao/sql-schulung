@@ -29,7 +29,11 @@ SELECT e.ename, d.dname FROM scott.emp e ___ scott.dept d;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, d.dname FROM scott.emp e CROSS JOIN scott.dept d;
+    SELECT e.ename
+         , d.dname
+      FROM scott.emp e
+     CROSS JOIN scott.dept d
+    ;
     ```
     Ergebnis: `14 × 4 = 56` Zeilen.
 
@@ -52,9 +56,14 @@ SELECT e.ename, d.dname FROM scott.emp e ___ scott.dept d;
 - **Studio-Link**: [Tracker `L086`](https://chatelao.github.io/sql-schulung/#curriculum/L086)
 - **Beispiel**:
   ```sql
-  SELECT e.empno, e.ename, e.deptno, d.dname, d.loc
-  FROM scott.emp e
-  INNER JOIN scott.dept d ON e.deptno = d.deptno;
+  SELECT e.empno
+       , e.ename
+       , e.deptno
+       , d.dname
+       , d.loc
+    FROM scott.emp e
+   INNER JOIN scott.dept d ON e.deptno = d.deptno
+  ;
   ```
   **Erwartete Ausgabe**: 14 Zeilen — `DEPT 40 (OPERATIONS)` fehlt!
 
@@ -65,7 +74,12 @@ SELECT e.ename, d.dname, d.loc FROM scott.emp e ___ scott.dept d ___ e.deptno = 
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, d.dname, d.loc FROM scott.emp e INNER JOIN scott.dept d ON e.deptno = d.deptno;
+    SELECT e.ename
+         , d.dname
+         , d.loc
+      FROM scott.emp e
+     INNER JOIN scott.dept d ON e.deptno = d.deptno
+    ;
     ```
     Liefert 14 Zeilen (`DEPT 40 OPERATIONS` hat keine Mitarbeitenden und fehlt).
 
@@ -74,11 +88,15 @@ SELECT e.ename, d.dname, d.loc FROM scott.emp e ___ scott.dept d ___ e.deptno = 
 - **Studio-Link**: [Tracker `L087`](https://chatelao.github.io/sql-schulung/#curriculum/L087)
 - **Beispiel**:
   ```sql
-  SELECT e.last_name, d.department_name, l.city, c.country_name
-  FROM hr.employees e
-  JOIN hr.departments d ON e.department_id = d.department_id
-  JOIN hr.locations l   ON d.location_id = l.location_id
-  JOIN hr.countries c   ON l.country_id = c.country_id;
+  SELECT e.last_name
+       , d.department_name
+       , l.city
+       , c.country_name
+    FROM hr.employees e
+    JOIN hr.departments d ON e.department_id = d.department_id
+    JOIN hr.locations l ON d.location_id = l.location_id
+    JOIN hr.countries c ON l.country_id = c.country_id
+  ;
   -- Erwartet: 106 Zeilen (Kimberely Grant hat department_id IS NULL!)
   ```
 
@@ -94,11 +112,16 @@ SELECT e.ename, d.dname, d.loc FROM scott.emp e ___ scott.dept d ___ e.deptno = 
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT d.dname, d.loc, COUNT(*) AS cnt, SUM(e.sal) AS total_sal
-    FROM scott.emp e
-    JOIN scott.dept d ON e.deptno = d.deptno
-    WHERE e.sal >= 1000
-    GROUP BY d.dname, d.loc;
+    SELECT d.dname
+         , d.loc
+         , COUNT(*) AS cnt
+         , SUM(e.sal) AS total_sal
+      FROM scott.emp e
+      JOIN scott.dept d ON e.deptno = d.deptno
+     WHERE e.sal >= 1000
+     GROUP BY d.dname
+         , d.loc
+    ;
     ```
 
 ### `L089` — `NATURAL JOIN` & seine versteckte Multi-Column-Falle
@@ -107,11 +130,20 @@ SELECT e.ename, d.dname, d.loc FROM scott.emp e ___ scott.dept d ___ e.deptno = 
 - **Beispiel**:
   ```sql
   -- In SCOTT ok (nur DEPTNO stimmt überein -> 14 Zeilen):
-  SELECT empno, ename, dname FROM scott.emp NATURAL JOIN scott.dept;
-
+  SELECT empno
+       , ename
+       , dname
+    FROM scott.emp
+  NATURAL JOIN scott.dept
+  ;
   -- FALLE IN HR: Sowohl DEPARTMENT_ID als auch MANAGER_ID sind gleichnamig!
-  SELECT employee_id, last_name, department_name
-  FROM hr.employees NATURAL JOIN hr.departments; -- Nur 32 statt 106 Zeilen!
+  SELECT employee_id
+       , last_name
+       , department_name
+    FROM hr.employees
+  NATURAL JOIN hr.departments
+  ;
+  -- Nur 32 statt 106 Zeilen!
   ```
 
 - **Selbstlern-Aufgabe:** Welche versteckte Gefahr birgt `SELECT * FROM hr.employees NATURAL JOIN hr.departments;`?
@@ -131,7 +163,12 @@ SELECT e.ename, deptno, d.dname FROM scott.emp e JOIN scott.dept d ___ (deptno);
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, deptno, d.dname FROM scott.emp e JOIN scott.dept d USING (deptno);
+    SELECT e.ename
+         , deptno
+         , d.dname
+      FROM scott.emp e
+      JOIN scott.dept d USING (deptno)
+    ;
     ```
     `deptno` steht **ohne** Tabellen-Qualifier.
 
@@ -145,7 +182,11 @@ SELECT e.ename, deptno, d.dname FROM scott.emp e JOIN scott.dept d ___ (deptno);
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, deptno FROM scott.emp e JOIN scott.dept d USING (deptno);
+    SELECT e.ename
+         , deptno
+      FROM scott.emp e
+      JOIN scott.dept d USING (deptno)
+    ;
     ```
     Eine in `USING (...)` genannte Spalte darf nirgends im Statement (auch nicht in `SELECT`/`WHERE`/`ORDER BY`) mit einem Tabellen-Alias qualifiziert werden!
 
@@ -175,12 +216,19 @@ SELECT e.ename, deptno, d.dname FROM scott.emp e JOIN scott.dept d ___ (deptno);
 
 - **Selbstlern-Aufgabe:** Lückentext: Zeige alle 107 `hr.employees` inklusive `Kimberely Grant` (ohne Abteilung):
 ```sql
-SELECT e.last_name, d.department_name FROM hr.employees e ___ hr.departments d ON e.department_id = d.department_id;
+SELECT e.last_name
+     , d.department_name
+  FROM hr.employees e ___ hr.departments d ON e.department_id = d.department_id
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.last_name, d.department_name FROM hr.employees e LEFT OUTER JOIN hr.departments d ON e.department_id = d.department_id;
+    SELECT e.last_name
+         , d.department_name
+      FROM hr.employees e
+      LEFT OUTER JOIN hr.departments d ON e.department_id = d.department_id
+    ;
     ```
     `Kimberely Grant` erscheint mit `department_name = NULL` (`107 Zeilen`).
 
@@ -196,7 +244,11 @@ SELECT d.dname, e.ename FROM scott.emp e ___ scott.dept d ON e.deptno = d.deptno
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT d.dname, e.ename FROM scott.emp e RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno;
+    SELECT d.dname
+         , e.ename
+      FROM scott.emp e
+     RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno
+    ;
     ```
     Ergebnis: `15 Zeilen` (14 Mitarbeitende + `OPERATIONS` mit `ename = NULL`).
 
@@ -215,10 +267,11 @@ SELECT d.dname, e.ename FROM scott.emp e ___ scott.dept d ON e.deptno = d.deptno
 - **Beispiel**:
   ```sql
   -- RICHTIG: Alle 4 Departments bleiben, nur CLERKs werden gejoint (7 Zeilen inkl. 30/40):
-  SELECT d.dname, e.ename
-  FROM scott.dept d
-  LEFT JOIN scott.emp e ON d.deptno = e.deptno AND e.job = 'CLERK';
-
+  SELECT d.dname
+       , e.ename
+    FROM scott.dept d
+    LEFT JOIN scott.emp e ON d.deptno = e.deptno AND e.job = 'CLERK'
+  ;
   -- FALLE: WHERE e.job = 'CLERK' entfernt DEPT 40 wieder -> nur 4 Zeilen!
   ```
 
@@ -236,20 +289,29 @@ SELECT d.dname, e.ename FROM scott.emp e ___ scott.dept d ON e.deptno = d.deptno
 - **Studio-Link**: [Tracker `L097`](https://chatelao.github.io/sql-schulung/#curriculum/L097) · [Join Visualizer: SELF ↗](https://chatelao.github.io/sql-schulung/#labs/joins/SELF)
 - **Beispiel**:
   ```sql
-  SELECT e.ename AS employee, m.ename AS manager
-  FROM scott.emp e
-  LEFT JOIN scott.emp m ON e.mgr = m.empno;
+  SELECT e.ename AS employee
+       , m.ename AS manager
+    FROM scott.emp e
+    LEFT JOIN scott.emp m ON e.mgr = m.empno
+  ;
   -- 14 Zeilen: KING hat manager = NULL
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Gib jeden Mitarbeiter aus `scott.emp` mit seinem Vorgesetzten (inkl. `KING`) aus:
 ```sql
-SELECT e.ename AS mitarbeiter, NVL(m.ename, 'TOP') AS chef FROM scott.emp e ___ scott.emp m ON e.mgr = m.___;
+SELECT e.ename AS mitarbeiter
+     , NVL(m.ename, 'TOP') AS chef
+  FROM scott.emp e ___ scott.emp m ON e.mgr = m.___
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename AS mitarbeiter, NVL(m.ename, 'TOP') AS chef FROM scott.emp e LEFT JOIN scott.emp m ON e.mgr = m.empno;
+    SELECT e.ename AS mitarbeiter
+         , NVL(m.ename, 'TOP') AS chef
+      FROM scott.emp e
+      LEFT JOIN scott.emp m ON e.mgr = m.empno
+    ;
     ```
     `LEFT JOIN` bewahrt `KING` (`mgr IS NULL`, `14 Zeilen`).
 
@@ -260,12 +322,22 @@ SELECT e.ename AS mitarbeiter, NVL(m.ename, 'TOP') AS chef FROM scott.emp e ___ 
 
 - **Selbstlern-Aufgabe:** Lückentext: Ordne jedem Mitarbeiter in `scott.emp` seine Gehaltsstufe aus `scott.salgrade` zu:
 ```sql
-SELECT e.ename, e.sal, s.grade FROM scott.emp e JOIN scott.salgrade s ON e.sal ___ s.losal ___ s.hisal;
+SELECT e.ename
+     , e.sal
+     , s.grade
+  FROM scott.emp e
+  JOIN scott.salgrade s ON e.sal ___ s.losal ___ s.hisal
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, e.sal, s.grade FROM scott.emp e JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal;
+    SELECT e.ename
+         , e.sal
+         , s.grade
+      FROM scott.emp e
+      JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+    ;
     ```
     Klassischer Non-Equijoin (`14 Zeilen`).
 
@@ -278,7 +350,11 @@ SELECT e.ename, e.sal, s.grade FROM scott.emp e JOIN scott.salgrade s ON e.sal _
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, d.dname FROM scott.emp e LEFT OUTER JOIN scott.dept d ON e.deptno = d.deptno;
+    SELECT e.ename
+         , d.dname
+      FROM scott.emp e
+      LEFT OUTER JOIN scott.dept d ON e.deptno = d.deptno
+    ;
     ```
     Das `(+)` steht bei Oracle-Legacy-Syntax auf der **optionalen** (NULL-ergänzten) Seite.
 
@@ -289,12 +365,18 @@ SELECT e.ename, e.sal, s.grade FROM scott.emp e JOIN scott.salgrade s ON e.sal _
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, d.dname, m.ename AS manager, e.sal, s.grade
-    FROM scott.emp e
-    JOIN scott.dept d ON e.deptno = d.deptno
-    LEFT JOIN scott.emp m ON e.mgr = m.empno
-    JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
-    ORDER BY s.grade DESC, e.ename;
+    SELECT e.ename
+         , d.dname
+         , m.ename AS manager
+         , e.sal
+         , s.grade
+      FROM scott.emp e
+      JOIN scott.dept d ON e.deptno = d.deptno
+      LEFT JOIN scott.emp m ON e.mgr = m.empno
+      JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
+     ORDER BY s.grade DESC
+         , e.ename
+    ;
     ```
 
 ### `L101`–`L102` — Multi-Table Reporting Lab (`SCOTT` & `HR`)
@@ -307,18 +389,23 @@ SELECT e.ename, e.sal, s.grade FROM scott.emp e JOIN scott.salgrade s ON e.sal _
 ??? success "Musterlösungen zu L101–L102"
     ```sql
     -- L101:
-    SELECT d.dname, COUNT(e.empno) AS headcount, ROUND(AVG(NVL(e.sal, 0)), 2) AS avg_sal
-    FROM scott.dept d
-    LEFT JOIN scott.emp e ON d.deptno = e.deptno
-    GROUP BY d.dname
-    ORDER BY d.dname;
-
+    SELECT d.dname
+         , COUNT(e.empno) AS headcount
+         , ROUND(AVG(NVL(e.sal, 0)), 2) AS avg_sal
+      FROM scott.dept d
+      LEFT JOIN scott.emp e ON d.deptno = e.deptno
+     GROUP BY d.dname
+     ORDER BY d.dname
+    ;
     -- L102:
-    SELECT d.department_name, COUNT(e.employee_id) AS headcount
-    FROM hr.departments d
-    LEFT JOIN hr.employees e ON d.department_id = e.department_id
-    GROUP BY d.department_name
-    ORDER BY headcount DESC, d.department_name;
+    SELECT d.department_name
+         , COUNT(e.employee_id) AS headcount
+      FROM hr.departments d
+      LEFT JOIN hr.employees e ON d.department_id = e.department_id
+     GROUP BY d.department_name
+     ORDER BY headcount DESC
+         , d.department_name
+    ;
     ```
 
 ---

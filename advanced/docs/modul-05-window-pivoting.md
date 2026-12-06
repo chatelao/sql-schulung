@@ -112,20 +112,22 @@ flowchart LR
 ??? success "Musterlösungen zu Modul 5"
     ```sql
     -- 1:
-    SELECT deptno, ename, sal, rnk
-    FROM (
-      SELECT deptno, ename, sal,
-             DENSE_RANK() OVER (PARTITION BY deptno ORDER BY sal DESC) AS rnk
-      FROM scott.emp
-    )
-    WHERE rnk <= 2;
-
+    SELECT deptno
+         , ename
+         , sal
+         , rnk
+      FROM ( SELECT deptno, ename, sal, DENSE_RANK() OVER (PARTITION BY deptno ORDER BY sal DESC) AS rnk FROM scott.emp )
+     WHERE rnk <= 2
+    ;
     -- 2:
-    SELECT deptno, ename, sal,
-           ROUND(RATIO_TO_REPORT(sal) OVER (PARTITION BY deptno) * 100, 1) AS dept_pct
-    FROM scott.emp
-    ORDER BY deptno, sal DESC;
-
+    SELECT deptno
+         , ename
+         , sal
+         , ROUND(RATIO_TO_REPORT(sal) OVER (PARTITION BY deptno) * 100, 1) AS dept_pct
+      FROM scott.emp
+     ORDER BY deptno
+         , sal DESC
+    ;
     -- 3:
     SELECT *
     FROM (SELECT job, deptno, sal FROM scott.emp)

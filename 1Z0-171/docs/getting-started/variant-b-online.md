@@ -16,8 +16,20 @@ Nutze dieses Setup, wenn du keine lokalen Admin-Rechte hast, auf einem Chromeboo
 3. Öffne ein neues **SQL Worksheet**.
 4. Teste sofort die vorinstallierten `SCOTT`- und `HR`-Schemas:
    ```sql
-   SELECT empno, ename, job, sal, comm FROM scott.emp ORDER BY sal DESC;
-   SELECT first_name, last_name, salary FROM hr.employees FETCH FIRST 5 ROWS ONLY;
+   SELECT empno
+        , ename
+        , job
+        , sal
+        , comm
+     FROM scott.emp
+    ORDER BY sal DESC
+   ;
+   SELECT first_name
+        , last_name
+        , salary
+     FROM hr.employees
+    FETCH FIRST 5 ROWS ONLY
+   ;
    ```
 5. Für **Phase 7 (DML)** und **Phase 8 (DDL)** legst du schreibbare Tabellen in deinem persönlichen Schema an, indem du [`scott_tiger.sql`](../schemas/scott_tiger.sql) im Worksheet ausführst.
 6. Oder starte direkt aus jedem Modul über unser vorbereitetes [**FreeSQL Lab Pack & Live-Sandboxes**](../labs/freesql-upload-pack.md) (Ein-Klick-Links für `freesql.com/embedded/` sowie `.sql`-Dateien zum Download für **My Content → Upload Script**).

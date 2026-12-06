@@ -8,33 +8,59 @@
 -- ----------------------------------------------------------------------------
 
 -- L163-L166: Data Dictionary Views und COMMENT ON
-SELECT object_name, object_type, status
-FROM user_objects
-ORDER BY object_type, object_name;
+SELECT object_name
+     , object_type
+     , status
+  FROM user_objects
+ ORDER BY object_type
+     , object_name
+;
 
-SELECT table_name, constraint_name, constraint_type, search_condition
-FROM user_constraints
-ORDER BY table_name, constraint_name;
+SELECT table_name
+     , constraint_name
+     , constraint_type
+     , search_condition
+  FROM user_constraints
+ ORDER BY table_name
+     , constraint_name
+;
 
 COMMENT ON TABLE my_emp IS 'Schreibbare Trainingskopie von SCOTT.EMP';
-SELECT table_name, comments FROM user_tab_comments WHERE table_name = 'MY_EMP';
+SELECT table_name
+     , comments
+  FROM user_tab_comments
+ WHERE table_name = 'MY_EMP'
+;
 
 -- L167-L171: Time Zones und INTERVAL Data Types
 ALTER SESSION SET TIME_ZONE = '+02:00';
-SELECT DBTIMEZONE, SESSIONTIMEZONE, TZ_OFFSET('America/New_York') FROM dual;
+SELECT DBTIMEZONE
+     , SESSIONTIMEZONE
+     , TZ_OFFSET('America/New_York')
+  FROM dual
+;
 
-SELECT CURRENT_DATE, CURRENT_TIMESTAMP, LOCALTIMESTAMP FROM dual;
+SELECT CURRENT_DATE
+     , CURRENT_TIMESTAMP
+     , LOCALTIMESTAMP
+  FROM dual
+;
 
-SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18_months,
-       SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m,
-       FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC') AS utc_ts,
-       TO_TIMESTAMP('2026-11-20 14:30:00', 'YYYY-MM-DD HH24:MI:SS') AS parsed_ts,
-       DATE '2026-01-15' + TO_YMINTERVAL('02-03') AS plus_2y_3m,
-       SYSTIMESTAMP + TO_DSINTERVAL('0 05:15:00') AS plus_5h_15m
-FROM dual;
+SELECT DATE '2026-01-15' + INTERVAL '1-6' YEAR TO MONTH AS plus_18_months
+     , SYSTIMESTAMP + INTERVAL '3 04:30:00' DAY TO SECOND AS plus_3d_4h30m
+     , FROM_TZ(TIMESTAMP '2026-11-19 09:00:00', 'UTC') AS utc_ts
+     , TO_TIMESTAMP('2026-11-20 14:30:00', 'YYYY-MM-DD HH24:MI:SS') AS parsed_ts
+     , DATE '2026-01-15' + TO_YMINTERVAL('02-03') AS plus_2y_3m
+     , SYSTIMESTAMP + TO_DSINTERVAL('0 05:15:00') AS plus_5h_15m
+  FROM dual
+;
 
-SELECT ename, hiredate, EXTRACT(YEAR FROM hiredate) AS hire_year, EXTRACT(MONTH FROM hiredate) AS hire_month
-FROM scott.emp;
+SELECT ename
+     , hiredate
+     , EXTRACT(YEAR FROM hiredate) AS hire_year
+     , EXTRACT(MONTH FROM hiredate) AS hire_month
+  FROM scott.emp
+;
 
 -- ----------------------------------------------------------------------------
 -- TEIL 2: SELBSTSTÄNDIGE ÜBUNGSAUFGABEN (Lösungen in solutions/phase-09-dict-tz-dcl-solutions.sql)

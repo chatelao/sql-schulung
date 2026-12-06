@@ -27,10 +27,15 @@ Zur Standortbestimmung im 30-Lektionen-Praxispfad stehen zwei Checkpoints bereit
 
     **Teil B:**
     ```sql
-    SELECT table_name, column_name, data_type, data_precision
-    FROM user_tab_columns
-    WHERE column_name IN ('TX_REF_33', 'POSTAL_CODE')
-    ORDER BY table_name, column_name;
+    SELECT table_name
+         , column_name
+         , data_type
+         , data_precision
+      FROM user_tab_columns
+     WHERE column_name IN ('TX_REF_33', 'POSTAL_CODE')
+     ORDER BY table_name
+         , column_name
+    ;
     ```
 
 ---
@@ -59,17 +64,18 @@ Zur Standortbestimmung im 30-Lektionen-Praxispfad stehen zwei Checkpoints bereit
     **Teil B:**
     ```sql
     -- 1. & 2. Verlustfreie Export-Query
-    SELECT t.tx_id,
-           TO_CHAR(t.tx_ref_33) AS tx_ref_33_txt,
-           c.customer_name,
-           c.postal_code,
-           t.product_code,
-           t.amount,
-           TO_CHAR(t.booking_ts, 'YYYY-MM-DD HH24:MI:SS') AS booking_ts_iso,
-           REPLACE(REPLACE(t.memo_text, CHR(13), ' '), CHR(10), ' ') AS memo_clean
-    FROM sd_customers c
-    JOIN sd_accounts a     ON c.customer_id = a.customer_id
-    LEFT JOIN sd_transactions t ON a.account_id = t.account_id
-    ORDER BY t.tx_id;
+    SELECT t.tx_id
+         , TO_CHAR(t.tx_ref_33) AS tx_ref_33_txt
+         , c.customer_name
+         , c.postal_code
+         , t.product_code
+         , t.amount
+         , TO_CHAR(t.booking_ts, 'YYYY-MM-DD HH24:MI:SS') AS booking_ts_iso
+         , REPLACE(REPLACE(t.memo_text, CHR(13), ' '), CHR(10), ' ') AS memo_clean
+      FROM sd_customers c
+      JOIN sd_accounts a ON c.customer_id = a.customer_id
+      LEFT JOIN sd_transactions t ON a.account_id = t.account_id
+     ORDER BY t.tx_id
+    ;
     ```
     **Excel-Kontrollformeln:** `=LÄNGE(B2)` → `33`, `=ISTTEXT(B2)` → `WAHR`, `=RECHTS(B2;5)` → `"90123"` (bei `tx_id = 1`).

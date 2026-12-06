@@ -20,7 +20,8 @@ In `1Z0-171` werden häufig 2–4 Funktionen ineinander verschachtelt. Arbeite i
 
 ```sql
 SELECT SUBSTR(email, 1, INSTR(email || '@', '@') - 1) AS user_part
-FROM (SELECT 'anna.meier@firma.de' AS email FROM dual);
+  FROM (SELECT 'anna.meier@firma.de' AS email FROM dual)
+;
 ```
 
 1. **Innen (`email || '@'`)**: `'anna.meier@firma.de@'` (Sicherheits-`@`, falls kein `@` vorkommt).

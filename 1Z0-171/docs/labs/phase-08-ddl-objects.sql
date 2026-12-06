@@ -52,11 +52,22 @@ CREATE GLOBAL TEMPORARY TABLE lab_cart_gtt (
 -- L154-L156: Views mit WITH CHECK OPTION und WITH READ ONLY
 CREATE TABLE my_emp_ddl AS SELECT * FROM scott.emp;
 CREATE OR REPLACE VIEW v_dept20_emps AS
-SELECT empno, ename, sal, deptno FROM my_emp_ddl WHERE deptno = 20
-WITH CHECK OPTION CONSTRAINT chk_v_dept20;
+SELECT empno
+     , ename
+     , sal
+     , deptno
+  FROM my_emp_ddl
+ WHERE deptno = 20
+  WITH CHECK OPTION CONSTRAINT chk_v_dept20
+;
 
 CREATE OR REPLACE VIEW v_ro_emp AS
-SELECT empno, ename, sal FROM my_emp_ddl WITH READ ONLY;
+SELECT empno
+     , ename
+     , sal
+  FROM my_emp_ddl
+  WITH READ ONLY
+;
 
 -- L158: Sequence und IDENTITY Column
 CREATE SEQUENCE lab_seq START WITH 100 INCREMENT BY 10 NOCACHE;

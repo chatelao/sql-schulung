@@ -13,15 +13,28 @@
 - **Studio-Link**: [Tracker `L043`](https://chatelao.github.io/sql-schulung/#curriculum/L043) · [SQL Ref: LOWER](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LOWER.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, INITCAP(ename) AS proper, LOWER(job) AS job_low FROM scott.emp;
+  SELECT ename
+       , INITCAP(ename) AS proper
+       , LOWER(job) AS job_low
+    FROM scott.emp
+  ;
   -- Case-insensitiver Suchfilter:
-  SELECT ename FROM scott.emp WHERE UPPER(ename) = 'SMITH'; -- 1 Zeile
+  SELECT ename
+    FROM scott.emp
+   WHERE UPPER(ename) = 'SMITH'
+  ;
+  -- 1 Zeile
   ```
 - **Selbstlern-Aufgabe**: Gib alle Mitarbeiter aus `HR.EMPLOYEES` aus, deren `last_name` kleingeschrieben `'king'` lautet (erwartet: 2 Zeilen).
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT employee_id, first_name, last_name FROM hr.employees WHERE LOWER(last_name) = 'king';
+    SELECT employee_id
+         , first_name
+         , last_name
+      FROM hr.employees
+     WHERE LOWER(last_name) = 'king'
+    ;
     ```
 
 ### `L044` — `CONCAT` vs. `||` und `LENGTH`
@@ -37,7 +50,10 @@ SELECT ___(first_name, ___(' ', last_name)) AS full_name, LENGTH(last_name) FROM
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT CONCAT(first_name, CONCAT(' ', last_name)) AS full_name, LENGTH(last_name) FROM hr.employees;
+    SELECT CONCAT(first_name, CONCAT(' ', last_name)) AS full_name
+         , LENGTH(last_name)
+      FROM hr.employees
+    ;
     ```
     `CONCAT` akzeptiert exakt 2 Argumente; für 3+ Teile ist `||` meist lesbarer.
 
@@ -46,8 +62,14 @@ SELECT ___(first_name, ___(' ', last_name)) AS full_name, LENGTH(last_name) FROM
 - **Studio-Link**: [Tracker `L045`](https://chatelao.github.io/sql-schulung/#curriculum/L045) · [SQL Ref: TRIM](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TRIM.html)
 - **Beispiel**:
   ```sql
-  SELECT TRIM('S' FROM 'SMITHS') FROM dual;         -- 'MITH'
-  SELECT TRIM(LEADING '0' FROM '007499') FROM dual; -- '7499'
+  SELECT TRIM('S' FROM 'SMITHS')
+    FROM dual
+  ;
+  -- 'MITH'
+  SELECT TRIM(LEADING '0' FROM '007499')
+    FROM dual
+  ;
+  -- '7499'
   ```
 - !!! warning "1Z0-171 Exam Trap"
     `TRIM(char FROM str)` erlaubt als Trim-Zeichen **nur ein einzelnes Zeichen** (`TRIM('AB' FROM 'ABSMITH')` wirft **`ORA-30001`**). Für mehrere Zeichen nutze `LTRIM('ABSMITH', 'AB')` / `RTRIM`.
@@ -62,8 +84,14 @@ SELECT ___(first_name, ___(' ', last_name)) AS full_name, LENGTH(last_name) FROM
 - **Studio-Link**: [Tracker `L046`](https://chatelao.github.io/sql-schulung/#curriculum/L046) · [SQL Ref: REPLACE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/REPLACE.html)
 - **Beispiel**:
   ```sql
-  SELECT REPLACE('JACK AND JUE', 'J', 'BL') FROM dual; -- 'BLACK AND BLUE'
-  SELECT REPLACE('123-456-789', '-') FROM dual;        -- '123456789' (ohne 3. Arg -> entfernen!)
+  SELECT REPLACE('JACK AND JUE', 'J', 'BL')
+    FROM dual
+  ;
+  -- 'BLACK AND BLUE'
+  SELECT REPLACE('123-456-789', '-')
+    FROM dual
+  ;
+  -- '123456789' (ohne 3. Arg -> entfernen!)
   ```
 
 ---
@@ -77,7 +105,9 @@ SELECT ___('ORACLE 26ai/23ai', '26ai/23ai', '26ai') FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT REPLACE('ORACLE 26ai/23ai', '26ai/23ai', '26ai') FROM dual;
+    SELECT REPLACE('ORACLE 26ai/23ai', '26ai/23ai', '26ai')
+      FROM dual
+    ;
     ```
     Ergebnis: `'ORACLE 26ai'`.
 
@@ -119,7 +149,9 @@ SELECT ___('BANANA', 'A', 1, ___) FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT INSTR('BANANA', 'A', 1, 2) FROM dual;
+    SELECT INSTR('BANANA', 'A', 1, 2)
+      FROM dual
+    ;
     ```
     Ergebnis: `4` (erstes `A` auf 2, zweites `A` auf 4).
 
@@ -128,8 +160,14 @@ SELECT ___('BANANA', 'A', 1, ___) FROM dual;
 - **Studio-Link**: [Tracker `L050`](https://chatelao.github.io/sql-schulung/#curriculum/L050) · [Verschachtelungs-Leitfaden](../cheatsheets/functions-reference.md)
 - **Beispiel**:
   ```sql
-  SELECT LPAD(sal, 6, '*') FROM scott.emp; -- z. B. '***800'
-  SELECT SUBSTR('anna.meier@firma.de', 1, INSTR('anna.meier@firma.de', '@') - 1) FROM dual; -- 'anna.meier'
+  SELECT LPAD(sal, 6, '*')
+    FROM scott.emp
+  ;
+  -- z. B. '***800'
+  SELECT SUBSTR('anna.meier@firma.de', 1, INSTR('anna.meier@firma.de', '@') - 1)
+    FROM dual
+  ;
+  -- 'anna.meier'
   ```
 
 ---
@@ -143,7 +181,9 @@ SELECT SUBSTR('anna.meier@firma.ch', ___('anna.meier@firma.ch', '@') + 1) FROM d
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT SUBSTR('anna.meier@firma.ch', INSTR('anna.meier@firma.ch', '@') + 1) FROM dual;
+    SELECT SUBSTR('anna.meier@firma.ch', INSTR('anna.meier@firma.ch', '@') + 1)
+      FROM dual
+    ;
     ```
     `INSTR` liefert `11`, `+ 1` startet bei `12` → `'firma.ch'`.
 
@@ -179,7 +219,11 @@ SELECT ___(7369, 2), ___(4.1), ___(4.9) FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT MOD(7369, 2), CEIL(4.1), FLOOR(4.9) FROM dual;
+    SELECT MOD(7369, 2)
+         , CEIL(4.1)
+         , FLOOR(4.9)
+      FROM dual
+    ;
     ```
     Ergebnisse: `1` (ungerade), `5`, `4`.
 
@@ -193,7 +237,12 @@ SELECT ___(7369, 2), ___(4.1), ___(4.9) FROM dual;
 ??? success "Musterlösungen zu L054"
     ```sql
     -- 1:
-    SELECT ename, sal, TRUNC(sal, -2) AS sal_hundreds, MOD(sal, 100) AS remainder FROM scott.emp;
+    SELECT ename
+         , sal
+         , TRUNC(sal, -2) AS sal_hundreds
+         , MOD(sal, 100) AS remainder
+      FROM scott.emp
+    ;
     -- 2: 200 | 100
     ```
 
@@ -222,7 +271,10 @@ SELECT SYSDATE + ___ FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT SYSDATE + 0.5 FROM dual; -- oder SYSDATE + 12/24
+    SELECT SYSDATE + 0.5
+      FROM dual
+    ;
+    -- oder SYSDATE + 12/24
     ```
     In Oracle Date Arithmetic entspricht `1` genau einem Tag (24 Stunden).
 
@@ -231,8 +283,14 @@ SELECT SYSDATE + ___ FROM dual;
 - **Studio-Link**: [Tracker `L057`](https://chatelao.github.io/sql-schulung/#curriculum/L057) · [SQL Ref: MONTHS_BETWEEN](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/MONTHS_BETWEEN.html)
 - **Beispiel**:
   ```sql
-  SELECT MONTHS_BETWEEN(DATE '1981-11-17', DATE '1980-12-17') FROM dual; -- 11
-  SELECT ADD_MONTHS(DATE '2024-01-31', 1) FROM dual;                      -- 2024-02-29
+  SELECT MONTHS_BETWEEN(DATE '1981-11-17', DATE '1980-12-17')
+    FROM dual
+  ;
+  -- 11
+  SELECT ADD_MONTHS(DATE '2024-01-31', 1)
+    FROM dual
+  ;
+  -- 2024-02-29
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Berechne die vollen Monate zwischen `SYSDATE` und `hiredate` in `scott.emp` und addiere 6 Monate auf `hiredate`:
@@ -242,7 +300,11 @@ SELECT ename, TRUNC(___(SYSDATE, hiredate)), ___(hiredate, 6) FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, TRUNC(MONTHS_BETWEEN(SYSDATE, hiredate)), ADD_MONTHS(hiredate, 6) FROM scott.emp;
+    SELECT ename
+         , TRUNC(MONTHS_BETWEEN(SYSDATE, hiredate))
+         , ADD_MONTHS(hiredate, 6)
+      FROM scott.emp
+    ;
     ```
     `MONTHS_BETWEEN(neu, alt)` liefert positive Monate, wenn das erste Argument neuer ist.
 
@@ -258,7 +320,9 @@ SELECT ___(SYSDATE) FROM dual;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT LAST_DAY(SYSDATE) FROM dual;
+    SELECT LAST_DAY(SYSDATE)
+      FROM dual
+    ;
     ```
     Für den nächsten Montag nutzt man `NEXT_DAY(SYSDATE, 'MONDAY')` (sprachabhängig nach `NLS_DATE_LANGUAGE`).
 
@@ -282,9 +346,19 @@ SELECT ___(SYSDATE) FROM dual;
 ??? success "Musterlösungen zu L060"
     ```sql
     -- 1:
-    SELECT ename, hiredate, ADD_MONTHS(hiredate, 6) AS probation_end, LAST_DAY(hiredate) AS first_payday FROM scott.emp;
+    SELECT ename
+         , hiredate
+         , ADD_MONTHS(hiredate, 6) AS probation_end
+         , LAST_DAY(hiredate) AS first_payday
+      FROM scott.emp
+    ;
     -- 2:
-    SELECT employee_id, last_name, hire_date FROM hr.employees WHERE TRUNC(hire_date, 'MONTH') = hire_date;
+    SELECT employee_id
+         , last_name
+         , hire_date
+      FROM hr.employees
+     WHERE TRUNC(hire_date, 'MONTH') = hire_date
+    ;
     ```
 
 ---
@@ -324,7 +398,10 @@ SELECT ename, ___(sal, '99,990.00') FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, TO_CHAR(sal, '99,990.00') FROM scott.emp;
+    SELECT ename
+         , TO_CHAR(sal, '99,990.00')
+      FROM scott.emp
+    ;
     ```
     `0` erzwingt führende/nachgestellte Nullen (`800.00`), `9` unterdrückt führende Nullen.
 
@@ -351,10 +428,19 @@ SELECT ename, ___(sal, '99,990.00') FROM scott.emp;
 - **Studio-Link**: [Tracker `L065`](https://chatelao.github.io/sql-schulung/#curriculum/L065)
 - **Beispiel**:
   ```sql
-  SELECT ename, sal + NVL(comm, 0) AS total_pay FROM scott.emp;
+  SELECT ename
+       , sal + NVL(comm, 0) AS total_pay
+    FROM scott.emp
+  ;
   -- EXAM TRAP: NVL(comm, 'No Comm') wirft ORA-01722! Fix:
-  SELECT ename, NVL(TO_CHAR(comm), 'No Comm') FROM scott.emp;
-  SELECT ename, NVL2(comm, 'Has Comm', 'No Comm') FROM scott.emp;
+  SELECT ename
+       , NVL(TO_CHAR(comm), 'No Comm')
+    FROM scott.emp
+  ;
+  SELECT ename
+       , NVL2(comm, 'Has Comm', 'No Comm')
+    FROM scott.emp
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Warum wirft `SELECT ename, NVL(comm, 'keine') FROM scott.emp;` einen Fehler?
@@ -374,7 +460,10 @@ SELECT ename, ___(comm, sal, 0) FROM scott.emp;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, COALESCE(comm, sal, 0) FROM scott.emp;
+    SELECT ename
+         , COALESCE(comm, sal, 0)
+      FROM scott.emp
+    ;
     ```
     `COALESCE` wertet von links nach rechts per Short-Circuit aus (alle Argumente müssen typkompatibel sein).
 
@@ -383,23 +472,28 @@ SELECT ename, ___(comm, sal, 0) FROM scott.emp;
 - **Studio-Link**: [Tracker `L067`](https://chatelao.github.io/sql-schulung/#curriculum/L067)
 - **Beispiel**:
   ```sql
-  SELECT ename, job, sal,
-         CASE job
-           WHEN 'ANALYST'  THEN sal * 1.10
-           WHEN 'SALESMAN' THEN sal * 1.05
-           ELSE sal
-         END AS revised_sal
-  FROM scott.emp;
+  SELECT ename
+       , job
+       , sal
+       , CASE job WHEN 'ANALYST' THEN sal * 1.10 WHEN 'SALESMAN' THEN sal * 1.05 ELSE sal END AS revised_sal
+    FROM scott.emp
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Klassifiziere Gehälter in `scott.emp` als `'Hoch'` (`>= 3000`), `'Mittel'` (`>= 1500`) oder `'Basis'`:
 ```sql
-SELECT ename, CASE ___ sal >= 3000 ___ 'Hoch' WHEN sal >= 1500 THEN 'Mittel' ___ 'Basis' END FROM scott.emp;
+SELECT ename
+     , CASE ___ sal >= 3000 ___ 'Hoch' WHEN sal >= 1500 THEN 'Mittel' ___ 'Basis' END
+  FROM scott.emp
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, CASE WHEN sal >= 3000 THEN 'Hoch' WHEN sal >= 1500 THEN 'Mittel' ELSE 'Basis' END FROM scott.emp;
+    SELECT ename
+         , CASE WHEN sal >= 3000 THEN 'Hoch' WHEN sal >= 1500 THEN 'Mittel' ELSE 'Basis' END
+      FROM scott.emp
+    ;
     ```
     Ohne `ELSE` liefert `CASE` bei fehlendem Match `NULL`.
 

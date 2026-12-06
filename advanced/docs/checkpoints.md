@@ -28,13 +28,13 @@ Zur Standortbestimmung im 60-Lektionen-Aufbaupfad stehen zwei Checkpoints bereit
     **Teil B:**
     ```sql
     -- 1. Hierarchie
-    SELECT LPAD(' ', (LEVEL - 1) * 2) || ename AS tree,
-           SYS_CONNECT_BY_PATH(ename, ' / ') AS path
-    FROM scott.emp
-    START WITH mgr IS NULL
+    SELECT LPAD(' ', (LEVEL - 1) * 2) || ename AS tree
+         , SYS_CONNECT_BY_PATH(ename, ' / ') AS path
+      FROM scott.emp
+     START WITH mgr IS NULL
     CONNECT BY PRIOR empno = mgr
-    ORDER SIBLINGS BY ename;
-
+     ORDER SIBLINGS BY ename
+    ;
     -- 2. JSON_TABLE + REGEXP_LIKE
     SELECT o.order_id, jt.sku
     FROM adv_orders o,
@@ -69,19 +69,17 @@ Zur Standortbestimmung im 60-Lektionen-Aufbaupfad stehen zwei Checkpoints bereit
     **Teil B:**
     ```sql
     -- 1. Window Functions
-    SELECT deptno, ename, sal,
-           SUM(sal) OVER (PARTITION BY deptno) AS dept_total,
-           LEAD(sal) OVER (PARTITION BY deptno ORDER BY sal DESC) AS next_lower_sal
-    FROM scott.emp;
-
+    SELECT deptno
+         , ename
+         , sal
+         , SUM(sal) OVER (PARTITION BY deptno) AS dept_total
+         , LEAD(sal) OVER (PARTITION BY deptno ORDER BY sal DESC) AS next_lower_sal
+      FROM scott.emp
+    ;
     -- 2. OUTER APPLY
-    SELECT d.dname, e.ename, e.sal
-    FROM scott.dept d
-    OUTER APPLY (
-      SELECT ename, sal
-      FROM scott.emp emp
-      WHERE emp.deptno = d.deptno
-      ORDER BY sal DESC
-      FETCH FIRST 2 ROWS ONLY
-    ) e;
+    SELECT d.dname
+         , e.ename
+         , e.sal
+      FROM scott.dept d OUTER APPLY ( SELECT ename, sal FROM scott.emp emp WHERE emp.deptno = d.deptno ORDER BY sal DESC FETCH FIRST 2 ROWS ONLY ) e
+    ;
     ```

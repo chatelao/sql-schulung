@@ -13,14 +13,24 @@
 - **Studio-Link**: [Tracker `L021`](https://chatelao.github.io/sql-schulung/#curriculum/L021) · [SQL Ref: SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, job, sal FROM scott.emp WHERE deptno = 10;
+  SELECT ename
+       , job
+       , sal
+    FROM scott.emp
+   WHERE deptno = 10
+  ;
   ```
   **Erwartete Ausgabe**: 3 Zeilen (`CLARK`, `KING`, `MILLER`).
 - **Selbstlern-Aufgabe**: Finde alle Mitarbeiter in `SCOTT.EMP`, die mehr als `2500` verdienen (erwartet: 5 Zeilen).
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, job, sal FROM scott.emp WHERE sal > 2500;
+    SELECT ename
+         , job
+         , sal
+      FROM scott.emp
+     WHERE sal > 2500
+    ;
     -- JONES (2975), BLAKE (2850), SCOTT (3000), KING (5000), FORD (3000)
     ```
 
@@ -38,8 +48,11 @@
 - **Studio-Link**: [Tracker `L023`](https://chatelao.github.io/sql-schulung/#curriculum/L023) · [SQL Ref: Literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, hiredate FROM scott.emp
-  WHERE hiredate >= DATE '1982-01-01';
+  SELECT ename
+       , hiredate
+    FROM scott.emp
+   WHERE hiredate >= DATE '1982-01-01'
+  ;
   ```
   **Erwartete Ausgabe**: 3 Zeilen (`SCOTT`, `ADAMS`, `MILLER`).
 
@@ -50,7 +63,11 @@ SELECT ename, hiredate FROM scott.emp WHERE hiredate > DATE '___';
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, hiredate FROM scott.emp WHERE hiredate > DATE '1982-01-01';
+    SELECT ename
+         , hiredate
+      FROM scott.emp
+     WHERE hiredate > DATE '1982-01-01'
+    ;
     ```
     ANSI Date Literals nutzen immer das Format `DATE 'YYYY-MM-DD'` unabhängig von `NLS_DATE_FORMAT` (`2 Zeilen`: `SCOTT`, `ADAMS`).
 
@@ -62,9 +79,11 @@ SELECT ename, hiredate FROM scott.emp WHERE hiredate > DATE '___';
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal * 12 AS annual
-    FROM scott.emp
-    WHERE sal * 12 > 30000;
+    SELECT ename
+         , sal * 12 AS annual
+      FROM scott.emp
+     WHERE sal * 12 > 30000
+    ;
     ```
 
 ---
@@ -76,7 +95,11 @@ SELECT ename, hiredate FROM scott.emp WHERE hiredate > DATE '___';
 - **Studio-Link**: [Tracker `L025`](https://chatelao.github.io/sql-schulung/#curriculum/L025) · [SQL Ref: BETWEEN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/BETWEEN-Condition.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, sal FROM scott.emp WHERE sal BETWEEN 1250 AND 2850;
+  SELECT ename
+       , sal
+    FROM scott.emp
+   WHERE sal BETWEEN 1250 AND 2850
+  ;
   ```
   **Erwartete Ausgabe**: 7 Zeilen (`ALLEN`, `WARD`, `MARTIN`, `BLAKE`, `CLARK`, `TURNER`, `MILLER` — beide Grenzen inklusive!).
 - !!! warning "1Z0-171 Exam Trap"
@@ -89,7 +112,11 @@ SELECT ename, sal FROM scott.emp WHERE sal ___ 1250 ___ 1600;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal FROM scott.emp WHERE sal BETWEEN 1250 AND 1600;
+    SELECT ename
+         , sal
+      FROM scott.emp
+     WHERE sal BETWEEN 1250 AND 1600
+    ;
     ```
     `BETWEEN` ist immer inklusive (`>= 1250 AND <= 1600`, `4 Zeilen`).
 
@@ -98,7 +125,11 @@ SELECT ename, sal FROM scott.emp WHERE sal ___ 1250 ___ 1600;
 - **Studio-Link**: [Tracker `L026`](https://chatelao.github.io/sql-schulung/#curriculum/L026) · [SQL Ref: IN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/IN-Condition.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, job FROM scott.emp WHERE job IN ('MANAGER', 'ANALYST');
+  SELECT ename
+       , job
+    FROM scott.emp
+   WHERE job IN ('MANAGER', 'ANALYST')
+  ;
   ```
   **Erwartete Ausgabe**: 5 Zeilen (`JONES`, `BLAKE`, `CLARK`, `SCOTT`, `FORD`).
 
@@ -112,15 +143,30 @@ SELECT ename, sal FROM scott.emp WHERE sal ___ 1250 ___ 1600;
 - **Studio-Link**: [Tracker `L027`](https://chatelao.github.io/sql-schulung/#curriculum/L027) · [SQL Ref: About SQL Conditions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/About-SQL-Conditions.html)
 - **Beispiel**:
   ```sql
-  SELECT ename FROM scott.emp WHERE ename LIKE 'A%';     -- ALLEN, ADAMS (2 Zeilen)
-  SELECT ename FROM scott.emp WHERE ename LIKE '___TH';  -- SMITH (1 Zeile)
-  SELECT job_id FROM hr.jobs WHERE job_id LIKE 'SA\_%' ESCAPE '\'; -- SA_MAN, SA_REP (2 Zeilen)
+  SELECT ename
+    FROM scott.emp
+   WHERE ename LIKE 'A%'
+  ;
+  -- ALLEN, ADAMS (2 Zeilen)
+  SELECT ename
+    FROM scott.emp
+   WHERE ename LIKE '___TH'
+  ;
+  -- SMITH (1 Zeile)
+  SELECT job_id
+    FROM hr.jobs
+   WHERE job_id LIKE 'SA\_%' ESCAPE '\'
+  ;
+  -- SA_MAN, SA_REP (2 Zeilen)
   ```
 - **Selbstlern-Aufgabe**: Finde alle Mitarbeiter in `SCOTT.EMP`, deren Name an der zweiten Stelle ein `'L'` hat (erwartet: 3 Zeilen).
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename FROM scott.emp WHERE ename LIKE '_L%';
+    SELECT ename
+      FROM scott.emp
+     WHERE ename LIKE '_L%'
+    ;
     -- ALLEN, BLAKE, CLARK
     ```
 
@@ -129,8 +175,18 @@ SELECT ename, sal FROM scott.emp WHERE sal ___ 1250 ___ 1600;
 - **Studio-Link**: [Tracker `L028`](https://chatelao.github.io/sql-schulung/#curriculum/L028) · [SQL Ref: Nulls](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, comm FROM scott.emp WHERE comm IS NULL;     -- 10 Zeilen
-  SELECT ename, comm FROM scott.emp WHERE comm IS NOT NULL; -- 4 Zeilen (inkl. TURNER mit 0!)
+  SELECT ename
+       , comm
+    FROM scott.emp
+   WHERE comm IS NULL
+  ;
+  -- 10 Zeilen
+  SELECT ename
+       , comm
+    FROM scott.emp
+   WHERE comm IS NOT NULL
+  ;
+  -- 4 Zeilen (inkl. TURNER mit 0!)
   ```
 - !!! warning "1Z0-171 Exam Trap"
     `WHERE comm = NULL` oder `WHERE comm <> NULL` wirft **keinen** Fehler – es liefert stillschweigend **0 Zeilen**, weil jeder Vergleich mit `NULL` zu `UNKNOWN` auswertet!
@@ -146,7 +202,10 @@ SELECT ename FROM scott.emp WHERE ename LIKE '___';
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename FROM scott.emp WHERE ename LIKE '_A%';
+    SELECT ename
+      FROM scott.emp
+     WHERE ename LIKE '_A%'
+    ;
     ```
     `_` steht für genau 1 Zeichen, `%` für 0..N Zeichen (`WARD`, `MARTIN`, `JAMES`).
 
@@ -162,7 +221,13 @@ SELECT ename, job, sal FROM scott.emp WHERE job = 'CLERK' ___ sal < 1200;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, job, sal FROM scott.emp WHERE job = 'CLERK' AND sal < 1200;
+    SELECT ename
+         , job
+         , sal
+      FROM scott.emp
+     WHERE job = 'CLERK'
+       AND sal < 1200
+    ;
     ```
     Liefert `SMITH` (`800`), `ADAMS` (`1100`) und `JAMES` (`950`).
 
@@ -175,7 +240,10 @@ SELECT ename, job, sal FROM scott.emp WHERE job = 'CLERK' ___ sal < 1200;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename FROM scott.emp WHERE comm IS NULL;
+    SELECT ename
+      FROM scott.emp
+     WHERE comm IS NULL
+    ;
     ```
     Vergleiche mit `NULL` nutzen immer `IS NULL` bzw. `IS NOT NULL` (`10 Zeilen`).
 
@@ -196,7 +264,13 @@ SELECT ename, deptno, sal FROM scott.emp WHERE (deptno = 10 ___ deptno = 20) ___
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, deptno, sal FROM scott.emp WHERE (deptno = 10 OR deptno = 20) AND sal >= 2500;
+    SELECT ename
+         , deptno
+         , sal
+      FROM scott.emp
+     WHERE (deptno = 10 OR deptno = 20)
+       AND sal >= 2500
+    ;
     ```
     Ohne Klammern würde `AND` vor `OR` binden!
 
@@ -206,12 +280,22 @@ SELECT ename, deptno, sal FROM scott.emp WHERE (deptno = 10 ___ deptno = 20) ___
 - **Beispiel**:
   ```sql
   -- Liefert ALLE Salesmen (auch unter 1500!), plus President > 1500 (5 Zeilen):
-  SELECT ename, job, sal FROM scott.emp
-  WHERE job = 'SALESMAN' OR job = 'PRESIDENT' AND sal > 1500;
-
+  SELECT ename
+       , job
+       , sal
+    FROM scott.emp
+   WHERE job = 'SALESMAN'
+      OR job = 'PRESIDENT'
+     AND sal > 1500
+  ;
   -- Klammern ändern die Bedeutung komplett (3 Zeilen: ALLEN, KING, TURNER):
-  SELECT ename, job, sal FROM scott.emp
-  WHERE (job = 'SALESMAN' OR job = 'PRESIDENT') AND sal > 1500;
+  SELECT ename
+       , job
+       , sal
+    FROM scott.emp
+   WHERE (job = 'SALESMAN' OR job = 'PRESIDENT')
+     AND sal > 1500
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Welche Zeilen liefert `SELECT ename, comm FROM scott.emp WHERE NOT (comm > 0);`?
@@ -232,14 +316,36 @@ SELECT ename, deptno, sal FROM scott.emp WHERE (deptno = 10 ___ deptno = 20) ___
 ??? success "Musterlösungen zu L033 (1–5)"
     ```sql
     -- 1:
-    SELECT ename, deptno, sal FROM scott.emp WHERE deptno IN (20, 30) AND sal >= 2850;
+    SELECT ename
+         , deptno
+         , sal
+      FROM scott.emp
+     WHERE deptno IN (20, 30)
+       AND sal >= 2850
+    ;
     -- 2:
-    SELECT ename, job FROM scott.emp WHERE job NOT IN ('CLERK', 'SALESMAN');
+    SELECT ename
+         , job
+      FROM scott.emp
+     WHERE job NOT IN ('CLERK', 'SALESMAN')
+    ;
     -- 3: Bei SMITH ist comm NULL -> NOT (NULL > 0) = NOT (UNKNOWN) = UNKNOWN! Nur TURNER (comm = 0) ergibt TRUE.
     -- 4:
-    SELECT employee_id, last_name, salary FROM hr.employees WHERE department_id IN (50, 80) AND salary >= 10000;
+    SELECT employee_id
+         , last_name
+         , salary
+      FROM hr.employees
+     WHERE department_id IN (50, 80)
+       AND salary >= 10000
+    ;
     -- 5:
-    SELECT employee_id, last_name, job_id FROM hr.employees WHERE commission_pct IS NULL AND job_id IN ('IT_PROG', 'SA_REP');
+    SELECT employee_id
+         , last_name
+         , job_id
+      FROM hr.employees
+     WHERE commission_pct IS NULL
+       AND job_id IN ('IT_PROG', 'SA_REP')
+    ;
     ```
 
 ---
@@ -253,12 +359,18 @@ SELECT ename, deptno, sal FROM scott.emp WHERE (deptno = 10 ___ deptno = 20) ___
 
 - **Selbstlern-Aufgabe:** Lückentext: Sortiere `scott.emp` aufsteigend nach `deptno` und innerhalb der Abteilung absteigend nach `sal`:
 ```sql
-SELECT deptno, ename, sal FROM scott.emp ORDER BY deptno ___, sal ___; 
+SELECT deptno, ename, sal FROM scott.emp ORDER BY deptno ___, sal ___;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT deptno, ename, sal FROM scott.emp ORDER BY deptno ASC, sal DESC;
+    SELECT deptno
+         , ename
+         , sal
+      FROM scott.emp
+     ORDER BY deptno ASC
+         , sal DESC
+    ;
     ```
     `ASC` ist Standard, `DESC` sortiert absteigend (`14 Zeilen`).
 
@@ -267,21 +379,29 @@ SELECT deptno, ename, sal FROM scott.emp ORDER BY deptno ___, sal ___;
 - **Studio-Link**: [Tracker `L035`](https://chatelao.github.io/sql-schulung/#curriculum/L035)
 - **Beispiel**:
   ```sql
-  SELECT ename, sal * 12 AS annual_sal, comm
-  FROM scott.emp
-  ORDER BY annual_sal DESC, comm NULLS FIRST;
+  SELECT ename
+       , sal * 12 AS annual_sal
+       , comm
+    FROM scott.emp
+   ORDER BY annual_sal DESC
+       , comm NULLS FIRST
+  ;
   ```
 - !!! warning "1Z0-171 Exam Trap"
     Standardmäßig behandelt Oracle `NULL` als den **größten Wert**: Bei `ASC` stehen `NULL`s **zuletzt (`NULLS LAST`)**, bei `DESC` stehen `NULL`s **zuerst (`NULLS FIRST`)**!
 
 - **Selbstlern-Aufgabe:** Lückentext: Sortiere nach Provision aufsteigend, aber zeige `NULL`-Werte **zuerst**:
 ```sql
-SELECT ename, comm FROM scott.emp ORDER BY comm ASC ___; 
+SELECT ename, comm FROM scott.emp ORDER BY comm ASC ___;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, comm FROM scott.emp ORDER BY comm ASC NULLS FIRST;
+    SELECT ename
+         , comm
+      FROM scott.emp
+     ORDER BY comm ASC NULLS FIRST
+    ;
     ```
     Standard bei `ASC` ist `NULLS LAST`; mit `NULLS FIRST` stehen die 10 `NULL`-Zeilen oben.
 
@@ -291,20 +411,36 @@ SELECT ename, comm FROM scott.emp ORDER BY comm ASC ___;
 - **Beispiel**:
   ```sql
   -- Top 3 Bestverdiener in SCOTT: KING (5000), SCOTT (3000), FORD (3000)
-  SELECT ename, sal FROM scott.emp ORDER BY sal DESC FETCH FIRST 3 ROWS ONLY;
-
+  SELECT ename
+       , sal
+    FROM scott.emp
+   ORDER BY sal DESC
+   FETCH FIRST 3 ROWS ONLY
+  ;
   -- Pagination: Top 3 überspringen, nächste 3 holen
-  SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY;
+  SELECT ename
+       , sal
+    FROM scott.emp
+   ORDER BY sal DESC
+  OFFSET 3 ROWS
+   FETCH NEXT 3 ROWS ONLY
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Überspringe die 3 höchsten Gehälter in `scott.emp` und gib die nächsten 3 (inklusive Gleichstände) aus:
 ```sql
-SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET ___ ROWS FETCH NEXT ___ ROWS ___; 
+SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET ___ ROWS FETCH NEXT ___ ROWS ___;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET 3 ROWS FETCH NEXT 3 ROWS WITH TIES;
+    SELECT ename
+         , sal
+      FROM scott.emp
+     ORDER BY sal DESC
+    OFFSET 3 ROWS
+     FETCH NEXT 3 ROWS WITH TIES
+    ;
     ```
     `OFFSET 3` überspringt `KING`, `SCOTT`, `FORD`; `WITH TIES` nimmt Gleichstände auf dem 3. Rang der Ausgabe mit.
 
@@ -314,7 +450,12 @@ SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET ___ ROWS FETCH NEXT __
 - **Beispiel**:
   ```sql
   -- Liefert 3 Zeilen statt 2, weil SCOTT und FORD beide 3000 verdienen!
-  SELECT ename, sal FROM scott.emp ORDER BY sal DESC FETCH FIRST 2 ROWS WITH TIES;
+  SELECT ename
+       , sal
+    FROM scott.emp
+   ORDER BY sal DESC
+   FETCH FIRST 2 ROWS WITH TIES
+  ;
   ```
 - **Selbstlern-Aufgabe**: Warum wirft `SELECT ename, sal FROM scott.emp FETCH FIRST 2 ROWS WITH TIES;` (ohne `ORDER BY`) in Oracle einen Fehler?
 
@@ -331,12 +472,20 @@ SELECT ename, sal FROM scott.emp ORDER BY sal DESC OFFSET ___ ROWS FETCH NEXT __
 - **Beispiel**:
   ```sql
   -- Fragt bei jeder Ausführung neu:
-  SELECT empno, ename, sal FROM scott.emp WHERE deptno = &dept_num;
-
+  SELECT empno
+       , ename
+       , sal
+    FROM scott.emp
+   WHERE deptno = &dept_num
+  ;
   -- Fragt genau einmal und definiert Session-Variable; Strings brauchen '...'!
-  SELECT empno, ename, &&col_name FROM scott.emp
-  WHERE job = '&target_job'
-  ORDER BY &col_name;
+  SELECT empno
+       , ename
+       , &&col_name
+    FROM scott.emp
+   WHERE job = '&target_job'
+   ORDER BY &col_name
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Was ist der Unterschied zwischen `&dept` und `&&dept` in SQL*Plus / SQLcl?

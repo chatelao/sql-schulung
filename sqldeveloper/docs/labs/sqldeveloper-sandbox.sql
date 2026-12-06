@@ -91,15 +91,16 @@ INSERT INTO sd_transactions VALUES (
 
 -- 61 weitere Zeilen (gesamt 65 Zeilen > 50-Zeilen-Standardfetch)
 INSERT INTO sd_transactions (tx_id, account_id, tx_ref_33, product_code, amount, booking_ts, memo_text)
-SELECT 4 + LEVEL,
-       1001 + MOD(LEVEL - 1, 4),
-       TO_NUMBER('5000000000000000000000000000' || LPAD(TO_CHAR(10000 + LEVEL), 5, '0')),
-       CASE MOD(LEVEL, 3) WHEN 0 THEN '03-04' WHEN 1 THEN '07-08' ELSE '11-12' END,
-       ROUND(100 + LEVEL * 13.37, 2),
-       TIMESTAMP '2026-11-05 08:00:00' + NUMTODSINTERVAL(LEVEL * 37, 'MINUTE'),
-       CASE WHEN MOD(LEVEL, 5) = 0 THEN NULL ELSE 'Batch-Buchung #' || LEVEL || '; Test' END
-FROM dual
-CONNECT BY LEVEL <= 61;
+SELECT 4 + LEVEL
+     , 1001 + MOD(LEVEL - 1, 4)
+     , TO_NUMBER('5000000000000000000000000000' || LPAD(TO_CHAR(10000 + LEVEL), 5, '0'))
+     , CASE MOD(LEVEL, 3) WHEN 0 THEN '03-04' WHEN 1 THEN '07-08' ELSE '11-12' END
+     , ROUND(100 + LEVEL * 13.37, 2)
+     , TIMESTAMP '2026-11-05 08:00:00' + NUMTODSINTERVAL(LEVEL * 37, 'MINUTE')
+     , CASE WHEN MOD(LEVEL, 5) = 0 THEN NULL ELSE 'Batch-Buchung #' || LEVEL || '; Test' END
+  FROM dual
+CONNECT BY LEVEL <= 61
+;
 
 COMMIT;
 
@@ -107,26 +108,28 @@ COMMIT;
 -- 4. Export-View (fuer Quellcode-Suche in Modul 3 und Export-Uebungen in Modul 6)
 -- -----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW sd_v_tx_export AS
-SELECT c.customer_id,
-       c.customer_name,
-       c.postal_code,
-       c.city,
-       c.tax_note,
-       a.account_id,
-       a.iban_like,
-       a.currency_code,
-       t.tx_id,
-       t.tx_ref_33,
-       t.product_code,
-       t.amount,
-       t.booking_ts,
-       t.memo_text
-FROM sd_customers c
-JOIN sd_accounts a     ON c.customer_id = a.customer_id
-JOIN sd_transactions t ON a.account_id  = t.account_id;
+SELECT c.customer_id
+     , c.customer_name
+     , c.postal_code
+     , c.city
+     , c.tax_note
+     , a.account_id
+     , a.iban_like
+     , a.currency_code
+     , t.tx_id
+     , t.tx_ref_33
+     , t.product_code
+     , t.amount
+     , t.booking_ts
+     , t.memo_text
+  FROM sd_customers c
+  JOIN sd_accounts a     ON c.customer_id = a.customer_id
+  JOIN sd_transactions t ON a.account_id  = t.account_id
+;
 
 -- Schnellcheck: Erwartet 65 Zeilen und exakt 33 Stellen bei tx_ref_33
-SELECT COUNT(*) AS row_cnt,
-       MIN(LENGTH(TO_CHAR(tx_ref_33))) AS min_len,
-       MAX(LENGTH(TO_CHAR(tx_ref_33))) AS max_len
-FROM sd_transactions;
+SELECT COUNT(*) AS row_cnt
+     , MIN(LENGTH(TO_CHAR(tx_ref_33))) AS min_len
+     , MAX(LENGTH(TO_CHAR(tx_ref_33))) AS max_len
+  FROM sd_transactions
+;

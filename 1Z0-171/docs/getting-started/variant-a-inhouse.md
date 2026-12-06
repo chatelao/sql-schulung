@@ -39,15 +39,12 @@ CREATE USER student_01 IDENTIFIED BY Welcome123!
   DEFAULT TABLESPACE users
   TEMPORARY TABLESPACE temp
   QUOTA UNLIMITED ON users;
-
 GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW,
       CREATE SEQUENCE, CREATE SYNONYM TO student_01;
-
 -- Zweiter Peer-Account für Phase 9 (DCL GRANT/REVOKE Kaskaden-Labs)
 CREATE USER student_01_peer IDENTIFIED BY Welcome123!
   DEFAULT TABLESPACE users
   QUOTA 10M ON users;
-
 GRANT CREATE SESSION TO student_01_peer;
 ```
 
@@ -64,7 +61,6 @@ CREATE USER scott IDENTIFIED BY tiger
   DEFAULT TABLESPACE users
   TEMPORARY TABLESPACE temp
   QUOTA UNLIMITED ON users;
-
 GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE, CREATE SYNONYM TO scott;
 ```
 
@@ -81,8 +77,8 @@ BEGIN
   FOR i IN 1..6 LOOP
     FOR t IN (SELECT column_value AS tbl FROM sys.odcivarchar2list('DEPT','EMP','SALGRADE','BONUS')) LOOP
       EXECUTE IMMEDIATE 'GRANT SELECT ON scott.' || t.tbl || ' TO student_0' || i;
-    END LOOP;
-  END LOOP;
+END LOOP;
+END LOOP;
 END;
 /
 ```
@@ -105,8 +101,8 @@ BEGIN
     FOR t IN (SELECT column_value AS tbl FROM sys.odcivarchar2list(
                 'EMPLOYEES','DEPARTMENTS','JOBS','JOB_HISTORY','LOCATIONS','COUNTRIES','REGIONS')) LOOP
       EXECUTE IMMEDIATE 'GRANT SELECT ON hr.' || t.tbl || ' TO student_0' || i;
-    END LOOP;
-  END LOOP;
+END LOOP;
+END LOOP;
 END;
 /
 ```
@@ -114,10 +110,12 @@ END;
 !!! tip "Setup überprüfen"
     Führe diesen kurzen Smoke-Test sowohl in VS Code als auch in `sqlcl`/`sqlplus` aus:
     ```sql
-    SELECT d.dname, COUNT(e.empno) AS headcount
-    FROM scott.dept d
-    LEFT JOIN scott.emp e ON d.deptno = e.deptno
-    GROUP BY d.dname
-    ORDER BY d.dname;
+    SELECT d.dname
+         , COUNT(e.empno) AS headcount
+      FROM scott.dept d
+      LEFT JOIN scott.emp e ON d.deptno = e.deptno
+     GROUP BY d.dname
+     ORDER BY d.dname
+    ;
     ```
     Du solltest 4 Zeilen sehen, darunter `OPERATIONS` mit `0` als `headcount`.

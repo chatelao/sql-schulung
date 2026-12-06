@@ -13,9 +13,11 @@
 - **Studio-Link**: [Tracker `L103`](https://chatelao.github.io/sql-schulung/#curriculum/L103) · [SQL Ref: Using Subqueries](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Using-Subqueries.html)
 - **Beispiel**:
   ```sql
-  SELECT ename, sal
-  FROM scott.emp
-  WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'JONES');
+  SELECT ename
+       , sal
+    FROM scott.emp
+   WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'JONES')
+  ;
   -- Erwartet: 3 Zeilen (SCOTT 3000, KING 5000, FORD 3000)
   ```
 
@@ -26,7 +28,11 @@ SELECT ename, sal FROM scott.emp WHERE sal > (SELECT ___ FROM scott.emp WHERE en
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, sal FROM scott.emp WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'JONES');
+    SELECT ename
+         , sal
+      FROM scott.emp
+     WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'JONES')
+    ;
     ```
     `JONES` verdient `2975`; die äussere Query liefert `KING`, `FORD`, `SCOTT` (`3 Zeilen`).
 
@@ -36,21 +42,32 @@ SELECT ename, sal FROM scott.emp WHERE sal > (SELECT ___ FROM scott.emp WHERE en
 - **Beispiel**:
   ```sql
   -- Abteilungen, deren Mindestgehalt über dem Mindestgehalt von Dept 30 (950) liegt:
-  SELECT deptno, MIN(sal) AS min_sal
-  FROM scott.emp
-  GROUP BY deptno
-  HAVING MIN(sal) > (SELECT MIN(sal) FROM scott.emp WHERE deptno = 30);
+  SELECT deptno
+       , MIN(sal) AS min_sal
+    FROM scott.emp
+   GROUP BY deptno
+  HAVING MIN(sal) > (SELECT MIN(sal) FROM scott.emp WHERE deptno = 30)
+  ;
   -- Erwartet: Dept 10 (1300)
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Zeige nur Abteilungen in `scott.emp`, deren Durchschnittsgehalt über dem Gesamtdurchschnitt liegt:
 ```sql
-SELECT deptno, AVG(sal) FROM scott.emp GROUP BY deptno ___ AVG(sal) > (SELECT AVG(sal) FROM scott.emp);
+SELECT deptno
+     , AVG(sal)
+  FROM scott.emp
+ GROUP BY deptno ___ AVG(sal) > (SELECT AVG(sal) FROM scott.emp)
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT deptno, AVG(sal) FROM scott.emp GROUP BY deptno HAVING AVG(sal) > (SELECT AVG(sal) FROM scott.emp);
+    SELECT deptno
+         , AVG(sal)
+      FROM scott.emp
+     GROUP BY deptno
+    HAVING AVG(sal) > (SELECT AVG(sal) FROM scott.emp)
+    ;
     ```
     Nur `DEPT 10` (`2916.67 > 2073.21`) bleibt übrig.
 
@@ -81,10 +98,13 @@ SELECT deptno, AVG(sal) FROM scott.emp GROUP BY deptno ___ AVG(sal) > (SELECT AV
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename, job, sal
-    FROM scott.emp
-    WHERE job = (SELECT job FROM scott.emp WHERE ename = 'SCOTT')
-      AND sal < (SELECT sal FROM scott.emp WHERE ename = 'KING');
+    SELECT ename
+         , job
+         , sal
+      FROM scott.emp
+     WHERE job = (SELECT job FROM scott.emp WHERE ename = 'SCOTT')
+       AND sal < (SELECT sal FROM scott.emp WHERE ename = 'KING')
+    ;
     ```
 
 ---
@@ -108,12 +128,15 @@ SELECT deptno, AVG(sal) FROM scott.emp GROUP BY deptno ___ AVG(sal) > (SELECT AV
 - **Beispiel**:
   ```sql
   -- FALLE: Liefert 0 Zeilen, weil KING mgr = NULL hat!
-  SELECT ename FROM scott.emp
-  WHERE empno NOT IN (SELECT mgr FROM scott.emp);
-
+  SELECT ename
+    FROM scott.emp
+   WHERE empno NOT IN (SELECT mgr FROM scott.emp)
+  ;
   -- FIX: NULLs in der Subquery ausschließen -> liefert 8 Nicht-Manager!
-  SELECT ename FROM scott.emp
-  WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE mgr IS NOT NULL);
+  SELECT ename
+    FROM scott.emp
+   WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE mgr IS NOT NULL)
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Finde alle Mitarbeitenden in `scott.emp`, die **keine** Manager sind — einmal fehlerhaft mit `NOT IN` und einmal `NULL`-sicher:
@@ -123,7 +146,10 @@ SELECT ename FROM scott.emp WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE 
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT ename FROM scott.emp WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE mgr IS NOT NULL);
+    SELECT ename
+      FROM scott.emp
+     WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE mgr IS NOT NULL)
+    ;
     ```
     Ohne `WHERE mgr IS NOT NULL` liefert `NOT IN` **0 Zeilen**, weil `KING` `mgr IS NULL` hat!
 
@@ -149,11 +175,18 @@ SELECT ename FROM scott.emp WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE 
 ??? success "Musterlösungen zu L111–L112"
     ```sql
     -- L111:
-    SELECT employee_id, last_name, salary FROM hr.employees
-    WHERE salary < ANY (SELECT salary FROM hr.employees WHERE job_id = 'IT_PROG');
+    SELECT employee_id
+         , last_name
+         , salary
+      FROM hr.employees
+     WHERE salary < ANY (SELECT salary FROM hr.employees WHERE job_id = 'IT_PROG')
+    ;
     -- L112:
-    SELECT employee_id, last_name FROM hr.employees
-    WHERE employee_id NOT IN (SELECT manager_id FROM hr.employees WHERE manager_id IS NOT NULL);
+    SELECT employee_id
+         , last_name
+      FROM hr.employees
+     WHERE employee_id NOT IN (SELECT manager_id FROM hr.employees WHERE manager_id IS NOT NULL)
+    ;
     ```
 
 ---
@@ -165,12 +198,13 @@ SELECT ename FROM scott.emp WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE 
 - **Studio-Link**: [Tracker `L113`](https://chatelao.github.io/sql-schulung/#curriculum/L113)
 - **Beispiel**:
   ```sql
-  SELECT e.ename, e.sal, d.avg_sal
-  FROM scott.emp e
-  JOIN (SELECT deptno, ROUND(AVG(sal), 2) AS avg_sal
-        FROM scott.emp GROUP BY deptno) d
-    ON e.deptno = d.deptno
-  WHERE e.sal > d.avg_sal;
+  SELECT e.ename
+       , e.sal
+       , d.avg_sal
+    FROM scott.emp e
+    JOIN (SELECT deptno, ROUND(AVG(sal), 2) AS avg_sal FROM scott.emp GROUP BY deptno) d ON e.deptno = d.deptno
+   WHERE e.sal > d.avg_sal
+  ;
   -- Erwartet: 6 Zeilen
   ```
 
@@ -193,8 +227,12 @@ SELECT * FROM dept_avg WHERE avg_sal > 2000;
 - **Beispiel**:
   ```sql
   -- Pairwise: exaktes Paar (job, deptno) aus der inneren Query
-  SELECT ename, job, deptno FROM scott.emp
-  WHERE (job, deptno) IN (SELECT job, deptno FROM scott.emp WHERE sal > 2900);
+  SELECT ename
+       , job
+       , deptno
+    FROM scott.emp
+   WHERE (job, deptno) IN (SELECT job, deptno FROM scott.emp WHERE sal > 2900)
+  ;
   ```
 
 - **Selbstlern-Aufgabe:** Worin unterscheidet sich `WHERE (mgr, deptno) IN (SELECT mgr, deptno FROM ...)` (Pairwise) von zwei getrennten `IN`-Prädikaten (Non-Pairwise)?
@@ -207,21 +245,33 @@ SELECT * FROM dept_avg WHERE avg_sal > 2000;
 - **Studio-Link**: [Tracker `L115`](https://chatelao.github.io/sql-schulung/#curriculum/L115)
 - **Beispiel**:
   ```sql
-  SELECT e.ename, e.sal, e.deptno FROM scott.emp e
-  WHERE e.sal > (SELECT AVG(sal) FROM scott.emp i WHERE i.deptno = e.deptno);
+  SELECT e.ename
+       , e.sal
+       , e.deptno
+    FROM scott.emp e
+   WHERE e.sal > (SELECT AVG(sal) FROM scott.emp i WHERE i.deptno = e.deptno)
+  ;
   -- Erwartet: 6 Zeilen (ALLEN, JONES, BLAKE, SCOTT, KING, FORD)
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Finde per korrelierter Subquery alle Mitarbeitenden in `scott.emp`, die mehr verdienen als der Durchschnitt ihrer eigenen Abteilung:
 ```sql
-SELECT e.ename, e.deptno, e.sal FROM scott.emp e
-WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = ___);
+SELECT e.ename
+     , e.deptno
+     , e.sal
+  FROM scott.emp e
+ WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = ___)
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT e.ename, e.deptno, e.sal FROM scott.emp e
-    WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = e.deptno);
+    SELECT e.ename
+         , e.deptno
+         , e.sal
+      FROM scott.emp e
+     WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = e.deptno)
+    ;
     ```
     Die innere Query referenziert `e.deptno` aus der äusseren Query (`6 Zeilen`).
 
@@ -230,8 +280,11 @@ WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = ___);
 - **Studio-Link**: [Tracker `L116`](https://chatelao.github.io/sql-schulung/#curriculum/L116) · [SQL Ref: EXISTS](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/EXISTS-Condition.html)
 - **Beispiel**:
   ```sql
-  SELECT d.deptno, d.dname FROM scott.dept d
-  WHERE NOT EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno);
+  SELECT d.deptno
+       , d.dname
+    FROM scott.dept d
+   WHERE NOT EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno)
+  ;
   -- Erwartet: 1 Zeile (40 OPERATIONS)
   ```
 
@@ -241,14 +294,20 @@ WHERE e.sal > (SELECT AVG(i.sal) FROM scott.emp i WHERE i.deptno = ___);
 
 - **Selbstlern-Aufgabe:** Lückentext: Finde per `NOT EXISTS` alle Abteilungen in `scott.dept` ohne Mitarbeitende:
 ```sql
-SELECT d.deptno, d.dname FROM scott.dept d
-WHERE ___ (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno);
+SELECT d.deptno
+     , d.dname
+  FROM scott.dept d
+ WHERE ___ (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno)
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT d.deptno, d.dname FROM scott.dept d
-    WHERE NOT EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno);
+    SELECT d.deptno
+         , d.dname
+      FROM scott.dept d
+     WHERE NOT EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno)
+    ;
     ```
     Liefert `40 OPERATIONS` — vollständig `NULL`-sicher!
 
@@ -267,23 +326,38 @@ WHERE ___ (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno);
 - **Beispiel**:
   ```sql
   -- Aktuelle Jobs in HR, die genau so auch in JOB_HISTORY stehen:
-  SELECT employee_id, job_id FROM hr.employees
+  SELECT employee_id
+       , job_id
+    FROM hr.employees
   INTERSECT
-  SELECT employee_id, job_id FROM hr.job_history; -- 2 Zeilen
+  SELECT employee_id
+       , job_id
+    FROM hr.job_history
+  ;
+  -- 2 Zeilen
   ```
 
 - **Selbstlern-Aufgabe:** Lückentext: Finde alle `job`-Bezeichnungen, die in `DEPT 10` **und** in `DEPT 30` vorkommen:
 ```sql
-SELECT job FROM scott.emp WHERE deptno = 10
-___
-SELECT job FROM scott.emp WHERE deptno = 30;
+SELECT job
+  FROM scott.emp
+ WHERE deptno = 10 ___
+SELECT job
+  FROM scott.emp
+ WHERE deptno = 30
+;
 ```
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT job FROM scott.emp WHERE deptno = 10
+    SELECT job
+      FROM scott.emp
+     WHERE deptno = 10
     INTERSECT
-    SELECT job FROM scott.emp WHERE deptno = 30;
+    SELECT job
+      FROM scott.emp
+     WHERE deptno = 30
+    ;
     ```
     Ergebnis: `CLERK` und `MANAGER`.
 
@@ -307,10 +381,13 @@ SELECT job FROM scott.emp WHERE deptno = 30;
 
 ??? success "Musterlösung & Erklärung"
     ```sql
-    SELECT employee_id FROM hr.employees
-    MINUS
-    SELECT employee_id FROM hr.job_history
-    ORDER BY employee_id;
+    SELECT employee_id
+      FROM hr.employees
+     MINUS
+    SELECT employee_id
+      FROM hr.job_history
+     ORDER BY employee_id
+    ;
     ```
 
 ---

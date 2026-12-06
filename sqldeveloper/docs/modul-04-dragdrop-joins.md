@@ -91,17 +91,17 @@ flowchart LR
 ??? success "Musterlösungen zu Modul 4"
     ```sql
     -- Bereinigtes Ziel-SQL (Aufgabe 3):
-    SELECT c.customer_name,
-           a.iban_like,
-           COUNT(t.tx_id)        AS tx_count,
-           NVL(SUM(t.amount), 0) AS total_amount
-    FROM sd_customers c
-    JOIN sd_accounts a
-      ON c.customer_id = a.customer_id
-    LEFT JOIN sd_transactions t
-      ON a.account_id = t.account_id
-    GROUP BY c.customer_name, a.iban_like
-    ORDER BY c.customer_name;
+    SELECT c.customer_name
+         , a.iban_like
+         , COUNT(t.tx_id) AS tx_count
+         , NVL(SUM(t.amount), 0) AS total_amount
+      FROM sd_customers c
+      JOIN sd_accounts a ON c.customer_id = a.customer_id
+      LEFT JOIN sd_transactions t ON a.account_id = t.account_id
+     GROUP BY c.customer_name
+         , a.iban_like
+     ORDER BY c.customer_name
+    ;
     ```
 
 ---

@@ -13,28 +13,50 @@ SELECT * FROM scott.emp;
 SELECT * FROM scott.salgrade;
 
 -- L012: Einstieg in HR.EMPLOYEES
-SELECT employee_id, first_name, last_name, salary
-FROM hr.employees
-FETCH FIRST 10 ROWS ONLY;
+SELECT employee_id
+     , first_name
+     , last_name
+     , salary
+  FROM hr.employees
+ FETCH FIRST 10 ROWS ONLY
+;
 
 -- L013-L015: Projections, Arithmetik und Operator Precedence
-SELECT ename,
-       sal,
-       sal * 12 AS annual_sal,
-       (sal + 200) * 12 AS adjusted_annual
-FROM scott.emp;
+SELECT ename
+     , sal
+     , sal * 12 AS annual_sal
+     , (sal + 200) * 12 AS adjusted_annual
+  FROM scott.emp
+;
 
 -- L016: Goldene Regel von NULL in der Arithmetik (Achte auf TURNER vs. SMITH!)
-SELECT ename, sal, comm, sal + comm AS total_pay
-FROM scott.emp;
+SELECT ename
+     , sal
+     , comm
+     , sal + comm AS total_pay
+  FROM scott.emp
+;
 
 -- L017-L019: Aliases, Concatenation (||), q'[...]' und DISTINCT
-SELECT ename AS employee_name, sal * 12 "Annual Salary" FROM scott.emp;
-SELECT q'[Department's Name: ]' || dname AS dept_label FROM scott.dept;
-SELECT DISTINCT deptno, job FROM scott.emp ORDER BY deptno, job;
+SELECT ename AS employee_name
+     , sal * 12 "Annual Salary"
+  FROM scott.emp
+;
+SELECT q'[Department's Name: ]' || dname AS dept_label
+  FROM scott.dept
+;
+SELECT DISTINCT deptno
+     , job
+  FROM scott.emp
+ ORDER BY deptno
+     , job
+;
 
 -- L020: DUAL-Tabelle
-SELECT 24 * 60 AS mins_per_day, SYSDATE AS today FROM dual;
+SELECT 24 * 60 AS mins_per_day
+     , SYSDATE AS today
+  FROM dual
+;
 
 -- ----------------------------------------------------------------------------
 -- TEIL 2: SELBSTSTÄNDIGE ÜBUNGSAUFGABEN (Lösungen in solutions/phase-01-foundations-solutions.sql)
