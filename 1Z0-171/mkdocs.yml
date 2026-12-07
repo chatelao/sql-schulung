@@ -49,17 +49,18 @@ markdown_extensions:
   - def_list
 
 nav:
-  - Start: index.md
-  - Einstieg & Setup:
-      - Selbststudium-Leitfaden: getting-started/self-study-guide.md
-      - "Lernstufen (Bloom-Taxonomie)": getting-started/bloom-taxonomy.md
-      - Variante A (In-House Oracle DB): getting-started/variant-a-inhouse.md
-      - Variante B (Kostenlose Online-Cloud): getting-started/variant-b-online.md
-      - FreeSQL Lab Pack & Live-Sandboxes: labs/freesql-upload-pack.md
-      - 200-Lektionen-Zeitplan & Pacing: getting-started/lesson-schedule.md
-  - Beispiel-Schemas:
-      - Klassisches SCOTT/TIGER Schema: schemas/scott-tiger.md
-      - Modernes HR Schema (Überblick): schemas/hr-schema.md
+  - Start & Einstieg:
+      - Start: index.md
+      - Einstieg & Setup:
+          - Selbststudium-Leitfaden: getting-started/self-study-guide.md
+          - "Lernstufen (Bloom-Taxonomie)": getting-started/bloom-taxonomy.md
+          - Variante A (In-House Oracle DB): getting-started/variant-a-inhouse.md
+          - Variante B (Kostenlose Online-Cloud): getting-started/variant-b-online.md
+          - FreeSQL Lab Pack & Live-Sandboxes: labs/freesql-upload-pack.md
+          - 200-Lektionen-Zeitplan & Pacing: getting-started/lesson-schedule.md
+      - Beispiel-Schemas:
+          - Klassisches SCOTT/TIGER Schema: schemas/scott-tiger.md
+          - Modernes HR Schema (Überblick): schemas/hr-schema.md
   - 200-Lektionen-Lehrbuch:
       - "Phase 1 (L001–L020): Grundlagen & SELECT": phases/phase-01-foundations.md
       - "Phase 2 (L021–L042): Filtern, Sortieren & Variables": phases/phase-02-filtering-sorting.md
