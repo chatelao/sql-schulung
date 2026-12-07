@@ -57,15 +57,6 @@ Jede der **200 Lektionen (`L001`–`L200`)** folgt demselben wiederkehrenden 45-
 | **[Phase 9](phases/phase-09-dict-tz-dcl.md)** | `L163`–`L178` | Data Dictionary, Time Zones & User Access (DCL) | 10 % | — |
 | **[Phase 10](phases/phase-10-exam-prep.md)** | `L179`–`L200` | „Human Compiler“-Drills, Mock Exams & Abschlussbereitschaft | 100 % | **CP-5** (`L199–L200`) |
 
-!!! tip "Design-Review: 5 Formatierungsvarianten für Phase 1 (`1a`–`1e`)"
-    Zum direkten Vergleich haben wir fünf unterschiedlich aufbereitete, besonders einladende Versionen von Phase 1 publiziert — inklusive Wechsel zwischen Lernbeispiel, leicht abgewandelter Übung und dezenter Gamification:
-
-    - **[Phase 1a: ☕ Kaffeetisch & Notizbuch](phases/phase-01a.md)** — Storytelling-Journal mit Stempelkarte & Kaffeepausen
-    - **[Phase 1b: 🛠️ SQL-Werkstatt](phases/phase-01b.md)** — 2-Spalten-Karten, 3er-Tabs (`Beispiel → Übung → Lösung`) & Werkzeugkasten
-    - **[Phase 1c: 🎮 SQL-Questbook](phases/phase-01c.md)** — 4 Quest-Welten mit XP, Rängen, Bonus-Sternen & `L020`-Bosskampf
-    - **[Phase 1d: 🧠 Predict–Run–Aha!](phases/phase-01d.md)** — Sokratischer Coach-Dialog mit Kopfkino & Aha-Karten-Zähler
-    - **[Phase 1e: 🔍 Detektei SCOTT & HR](phases/phase-01e.md)** — 20 Fallakten mit Spick-Postern & Detektiv-Pinnwand
-
 ---
 
 ## Optionale Tracks ausserhalb der `1Z0-171`-Zertifizierung
