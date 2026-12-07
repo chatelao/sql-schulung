@@ -11,7 +11,7 @@
 ### `L021` — Zeilen filtern mit `WHERE`
 - **Lernziel**: Du schränkst Abfrageergebnisse gezielt auf relevante Zeilen ein. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L021`](https://chatelao.github.io/sql-schulung/#curriculum/L021) · [SQL Ref: SELECT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -21,7 +21,7 @@
   ;
   ```
   **Erwartete Ausgabe**: 3 Zeilen (`CLARK`, `KING`, `MILLER`).
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, die mehr als `2500` verdienen (erwartet: 5 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, die mehr als `2500` verdienen (erwartet: 5 Zeilen):
   ```sql
   SELECT ename
        , job
@@ -46,7 +46,7 @@
 - **Lernziel**: Du verwendest Vergleichsoperatoren sicher und beachtest Case-Sensitivity bei Zeichenketten. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L022`](https://chatelao.github.io/sql-schulung/#curriculum/L022) · [SQL Ref: Comparison Conditions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Comparison-Conditions.html)
 - **Konzept**: SQL-Schlüsselwörter sind case-insensitive (`select` = `SELECT`), aber **Zeichenketten innerhalb von `'...'` sind case-sensitive** (`'CLERK'` ≠ `'clerk'`).
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -55,7 +55,7 @@
   ;
   ```
   Liefert alle 10 Mitarbeitenden, die *nicht* `'CLERK'` sind.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Die folgende Query mit `'clerk'` liefert **0 Zeilen**, obwohl es 4 Clerks gibt. Korrigiere `XXX` auf die exakte Schreibweise:
+- **Aufgabe (Ersetze `XXX`)**: Die folgende Query mit `'clerk'` liefert **0 Zeilen**, obwohl es 4 Clerks gibt. Korrigiere `XXX` auf die exakte Schreibweise:
   ```sql
   SELECT ename
     FROM scott.emp
@@ -75,7 +75,7 @@
 ### `L023` — Date Literals in `WHERE`
 - **Lernziel**: Du filterst Datumsspalten portabel mit dem ANSI-Date-Literal `DATE 'YYYY-MM-DD'`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L023`](https://chatelao.github.io/sql-schulung/#curriculum/L023) · [SQL Ref: Literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , hiredate
@@ -84,7 +84,7 @@
   ;
   ```
   **Erwartete Ausgabe**: 3 Zeilen (`SCOTT`, `ADAMS`, `MILLER`).
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeitenden in `scott.emp`, die nach dem `01.01.1982` eingestellt wurden (Format `YYYY-MM-DD`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeitenden in `scott.emp`, die nach dem `01.01.1982` eingestellt wurden (Format `YYYY-MM-DD`):
   ```sql
   SELECT ename
        , hiredate
@@ -107,7 +107,7 @@
 - **Lernziel**: Du verstehst die logische Verarbeitungsreihenfolge (`FROM` → `WHERE` → `SELECT` → `ORDER BY`). *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L024`](https://chatelao.github.io/sql-schulung/#curriculum/L024) · [SQL Syntax Cheat Sheet](../cheatsheets/sql-syntax.md)
 - **Exam Trap**: `SELECT ename, sal * 12 annual FROM scott.emp WHERE annual > 30000;` wirft **`ORA-00904: "ANNUAL": invalid identifier`**, weil Oracle `WHERE` *vor* `SELECT` auswertet.
-- **Beispiel (Fehlerhafte Referenz per Copy-Paste reproduzieren)**:
+- **Beispiel (Fehlerhafte Referenz reproduzieren)**:
   ```sql
   SELECT ename
        , sal * 12 AS annual
@@ -115,7 +115,7 @@
    WHERE annual > 30000
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Repariere die fehlerhafte Query für `XXX`, sodass sie alle Mitarbeiter mit Jahresgehalt > 30.000 liefert (erwartet: 5 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Repariere die fehlerhafte Query für `XXX`, sodass sie alle Mitarbeiter mit Jahresgehalt > 30.000 liefert (erwartet: 5 Zeilen):
   ```sql
   SELECT ename
        , sal * 12 AS annual
@@ -141,7 +141,7 @@
 ### `L025` — Inklusive Bereiche mit `BETWEEN ... AND ...`
 - **Lernziel**: Du filterst Wertebereiche inklusiv und vermeidest die Reihenfolge-Falle. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L025`](https://chatelao.github.io/sql-schulung/#curriculum/L025) · [SQL Ref: BETWEEN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/BETWEEN-Condition.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , sal
@@ -154,7 +154,7 @@
 !!! warning "1Z0-171 Exam Trap"
     Die Untergrenze muss **zuerst** stehen: `WHERE sal BETWEEN 2850 AND 1250` ist gültiges SQL, liefert aber **0 Zeilen**!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeitenden mit Gehalt zwischen `1250` und `1600` (inklusive Grenzen!) aus:
+- **Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeitenden mit Gehalt zwischen `1250` und `1600` (inklusive Grenzen!) aus:
   ```sql
   SELECT ename
        , sal
@@ -176,7 +176,7 @@
 ### `L026a` — Mengenzugehörigkeit mit `IN`
 - **Lernziel**: Du prüfst Zugehörigkeit zu Wertelisten kompakt mit `IN`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L026`](https://chatelao.github.io/sql-schulung/#curriculum/L026) · [SQL Ref: IN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/IN-Condition.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -185,7 +185,7 @@
   ;
   ```
   **Erwartete Ausgabe**: 5 Zeilen (`JONES`, `BLAKE`, `CLARK`, `SCOTT`, `FORD`).
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, deren `deptno` in der Liste `10` oder `30` liegt (erwartet: 9 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, deren `deptno` in der Liste `10` oder `30` liegt (erwartet: 9 Zeilen):
   ```sql
   SELECT ename
        , deptno
@@ -207,7 +207,7 @@
 ### `L026b` — Ausschluss mit `NOT IN` & die `NULL`-Falle
 - **Lernziel**: Du schließt Wertelisten mit `NOT IN` aus und weißt, warum ein `NULL` in der Liste alle Treffer zerstört. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L026`](https://chatelao.github.io/sql-schulung/#curriculum/L026) · [SQL Ref: IN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/IN-Condition.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -220,7 +220,7 @@
 !!! warning "1Z0-171 Exam Trap"
     Steht in einer `NOT IN (...)`-Liste auch nur ein einziges `NULL`, liefert die gesamte Abfrage **0 Zeilen**!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Teste die Falle selbst (`XXX` durch `NULL` ersetzen) und erkläre, warum **0 Zeilen** herauskommen:
+- **Aufgabe (Ersetze `XXX`)**: Teste die Falle selbst (`XXX` durch `NULL` ersetzen) und erkläre, warum **0 Zeilen** herauskommen:
   ```sql
   SELECT ename
     FROM scott.emp
@@ -254,7 +254,7 @@
    WHERE ename LIKE '___TH'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, deren Name an der **zweiten Stelle** ein `'L'` hat (erwartet: 3 Zeilen: `ALLEN`, `BLAKE`, `CLARK`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, deren Name an der **zweiten Stelle** ein `'L'` hat (erwartet: 3 Zeilen: `ALLEN`, `BLAKE`, `CLARK`):
   ```sql
   SELECT ename
     FROM scott.emp
@@ -274,14 +274,14 @@
 ### `L027b` — Wörtliche Platzhalter suchen mit `LIKE ... ESCAPE`
 - **Lernziel**: Du maskierst wörtliche `_`- oder `%`-Zeichen in Suchmustern über `ESCAPE`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L027`](https://chatelao.github.io/sql-schulung/#curriculum/L027) · [SQL Ref: LIKE Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Pattern-matching-Conditions.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `SA_MAN`, `SA_REP`)**:
+- **Beispiel (liefert `SA_MAN`, `SA_REP`)**:
   ```sql
   SELECT job_id
     FROM hr.jobs
    WHERE job_id LIKE 'SA\_%' ESCAPE '\'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde in `HR.JOBS` alle Job-IDs, die mit `'IT_'` beginnen (maskiere `_` mit `\` und `ESCAPE '\'`):
+- **Aufgabe (Ersetze `XXX`)**: Finde in `HR.JOBS` alle Job-IDs, die mit `'IT_'` beginnen (maskiere `_` mit `\` und `ESCAPE '\'`):
   ```sql
   SELECT job_id
     FROM hr.jobs
@@ -301,7 +301,7 @@
 ### `L028a` — Fehlende Werte finden mit `IS NULL`
 - **Lernziel**: Du filterst `NULL`-Werte korrekt mit `IS NULL` statt `= NULL`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L028`](https://chatelao.github.io/sql-schulung/#curriculum/L028) · [SQL Ref: Nulls](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html)
-- **Beispiel (Copy-Paste ausführbar — 10 Zeilen)**:
+- **Beispiel (10 Zeilen)**:
   ```sql
   SELECT ename
        , comm
@@ -313,7 +313,7 @@
 !!! warning "1Z0-171 Exam Trap"
     `WHERE comm = NULL` oder `WHERE comm <> NULL` wirft **keinen** Fehler – es liefert stillschweigend **0 Zeilen**, weil jeder Vergleich mit `NULL` zu `UNKNOWN` auswertet!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Die Query `WHERE mgr = NULL` liefert 0 Zeilen. Korrigiere `XXX`, um den Mitarbeiter ohne Vorgesetzten (`KING`) zu finden:
+- **Aufgabe (Ersetze `XXX`)**: Die Query `WHERE mgr = NULL` liefert 0 Zeilen. Korrigiere `XXX`, um den Mitarbeiter ohne Vorgesetzten (`KING`) zu finden:
   ```sql
   SELECT ename
        , mgr
@@ -335,7 +335,7 @@
 ### `L028b` — Vorhandene Werte finden mit `IS NOT NULL`
 - **Lernziel**: Du schließt `NULL`-Werte mit `IS NOT NULL` aus (und erkennst den Unterschied zu `0`). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L028`](https://chatelao.github.io/sql-schulung/#curriculum/L028) · [SQL Ref: Nulls](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html)
-- **Beispiel (Copy-Paste ausführbar — 4 Zeilen inkl. `TURNER` mit `0`!)**:
+- **Beispiel (4 Zeilen inkl. `TURNER` mit `0`!)**:
   ```sql
   SELECT ename
        , comm
@@ -343,7 +343,7 @@
    WHERE comm IS NOT NULL
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `HR.EMPLOYEES`, die eine Provision (`commission_pct`) besitzen (erwartet: 35 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `HR.EMPLOYEES`, die eine Provision (`commission_pct`) besitzen (erwartet: 35 Zeilen):
   ```sql
   SELECT employee_id
        , last_name
@@ -371,7 +371,7 @@
 ### `L029` — Bedingungen kombinieren mit `AND`
 - **Lernziel**: Du verknüpfst mehrere Pflichtbedingungen mit `AND`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L029`](https://chatelao.github.io/sql-schulung/#curriculum/L029)
-- **Beispiel (Copy-Paste ausführbar — 3 Zeilen: `ALLEN`, `BLAKE`, `TURNER`)**:
+- **Beispiel (3 Zeilen: `ALLEN`, `BLAKE`, `TURNER`)**:
   ```sql
   SELECT ename
        , job
@@ -381,7 +381,7 @@
      AND sal >= 1500
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle `CLERK`s in `scott.emp` mit einem Gehalt unter `1200`:
+- **Aufgabe (Ersetze `XXX`)**: Finde alle `CLERK`s in `scott.emp` mit einem Gehalt unter `1200`:
   ```sql
   SELECT ename
        , job
@@ -407,7 +407,7 @@
 ### `L030` — Bedingungen erweitern mit `OR`
 - **Lernziel**: Du lässt alternative Kriterien mit `OR` zu. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L030`](https://chatelao.github.io/sql-schulung/#curriculum/L030)
-- **Beispiel (Copy-Paste ausführbar — 6 Zeilen)**:
+- **Beispiel (6 Zeilen)**:
   ```sql
   SELECT ename
        , deptno
@@ -417,7 +417,7 @@
       OR job = 'CLERK'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeiter aus `SCOTT.EMP` aus, die entweder in Abteilung `20` arbeiten oder den Job `'PRESIDENT'` haben (erwartet: 6 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeiter aus `SCOTT.EMP` aus, die entweder in Abteilung `20` arbeiten oder den Job `'PRESIDENT'` haben (erwartet: 6 Zeilen):
   ```sql
   SELECT ename
        , deptno
@@ -450,7 +450,7 @@
 | `FALSE` | `UNKNOWN` | **`FALSE`** | **`UNKNOWN`** | `TRUE` |
 | `UNKNOWN` | `UNKNOWN` | `UNKNOWN` | `UNKNOWN` | **`UNKNOWN`** |
 
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -458,7 +458,7 @@
    WHERE NOT (job = 'CLERK')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde Mitarbeitende in `deptno` `10` oder `20`, die zusätzlich `sal >= 2500` verdienen:
+- **Aufgabe (Ersetze `XXX`)**: Finde Mitarbeitende in `deptno` `10` oder `20`, die zusätzlich `sal >= 2500` verdienen:
   ```sql
   SELECT ename
        , deptno
@@ -505,7 +505,7 @@
      AND sal > 1500
   ;
   ```
-- **Selbstlern-Aufgabe**: Welche Zeilen liefert die folgende Query? Erst im Kopf tippen, dann per Copy-Paste prüfen:
+- **Aufgabe**: Welche Zeilen liefert die folgende Query? Erst im Kopf tippen, dann per Copy-Paste prüfen:
   ```sql
   SELECT ename
        , comm
@@ -585,7 +585,7 @@
 ### `L034` — Sortieren mit `ORDER BY` (`ASC` / `DESC`)
 - **Lernziel**: Du sortierst Ergebnisse nach einer oder mehreren Spalten auf- und absteigend. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L034`](https://chatelao.github.io/sql-schulung/#curriculum/L034) · [SQL Ref: Sorting Query Results](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Sorting-Query-Results.html)
-- **Beispiel (Copy-Paste ausführbar — Standard ohne Angabe ist immer `ASC`)**:
+- **Beispiel (Standard ohne Angabe ist immer `ASC`)**:
   ```sql
   SELECT ename
        , deptno
@@ -595,7 +595,7 @@
        , sal DESC
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sortiere `scott.emp` aufsteigend nach `deptno` (`ASC`) und innerhalb der Abteilung absteigend nach `sal` (`DESC`):
+- **Aufgabe (Ersetze `XXX`)**: Sortiere `scott.emp` aufsteigend nach `deptno` (`ASC`) und innerhalb der Abteilung absteigend nach `sal` (`DESC`):
   ```sql
   SELECT deptno
        , ename
@@ -621,7 +621,7 @@
 ### `L035a` — Sortieren nach Column Alias & Spaltenposition
 - **Lernziel**: Du nutzt berechnete Column Aliases und numerische Spaltenpositionen in `ORDER BY`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L035`](https://chatelao.github.io/sql-schulung/#curriculum/L035)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , sal * 12 AS annual_sal
@@ -629,7 +629,7 @@
    ORDER BY annual_sal DESC
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sortiere in `scott.emp` absteigend über den Alias `annual_sal` (ersetze `XXX` durch `annual_sal` oder Position `2`):
+- **Aufgabe (Ersetze `XXX`)**: Sortiere in `scott.emp` absteigend über den Alias `annual_sal` (ersetze `XXX` durch `annual_sal` oder Position `2`):
   ```sql
   SELECT ename
        , sal * 12 AS annual_sal
@@ -655,7 +655,7 @@
 !!! warning "1Z0-171 Exam Trap"
     Standardmäßig behandelt Oracle `NULL` als den **größten Wert**: Bei `ASC` stehen `NULL`s **zuletzt (`NULLS LAST`)**, bei `DESC` stehen `NULL`s **zuerst (`NULLS FIRST`)**!
 
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , comm
@@ -663,7 +663,7 @@
    ORDER BY comm DESC NULLS LAST
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sortiere nach Provision aufsteigend (`ASC`), aber zeige `NULL`-Werte **zuerst**:
+- **Aufgabe (Ersetze `XXX`)**: Sortiere nach Provision aufsteigend (`ASC`), aber zeige `NULL`-Werte **zuerst**:
   ```sql
   SELECT ename
        , comm
@@ -694,7 +694,7 @@
    FETCH FIRST 3 ROWS ONLY
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib die **5** bestbezahlten Mitarbeitenden in `HR.EMPLOYEES` aus:
+- **Aufgabe (Ersetze `XXX`)**: Gib die **5** bestbezahlten Mitarbeitenden in `HR.EMPLOYEES` aus:
   ```sql
   SELECT last_name
        , salary
@@ -728,7 +728,7 @@
    FETCH NEXT 3 ROWS ONLY
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Überspringe die **3** höchsten Gehälter in `scott.emp` und gib die nächsten **3** (exakt `ONLY`) aus:
+- **Aufgabe (Ersetze `XXX`)**: Überspringe die **3** höchsten Gehälter in `scott.emp` und gib die nächsten **3** (exakt `ONLY`) aus:
   ```sql
   SELECT ename
        , sal
@@ -763,7 +763,7 @@
    FETCH FIRST 2 ROWS WITH TIES
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze das fehlende `ORDER BY`, damit `FETCH FIRST 2 ROWS WITH TIES` ohne Fehler funktioniert (`WITH TIES` erfordert zwingend `ORDER BY`):
+- **Aufgabe (Ersetze `XXX`)**: Ergänze das fehlende `ORDER BY`, damit `FETCH FIRST 2 ROWS WITH TIES` ohne Fehler funktioniert (`WITH TIES` erfordert zwingend `ORDER BY`):
   ```sql
   SELECT ename
        , sal
@@ -796,7 +796,7 @@
    FETCH FIRST 25 PERCENT ROWS ONLY
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige die Top **10 Prozent** der bestbezahlten Mitarbeitenden in `HR.EMPLOYEES` (erwartet: 11 Zeilen von 107):
+- **Aufgabe (Ersetze `XXX`)**: Zeige die Top **10 Prozent** der bestbezahlten Mitarbeitenden in `HR.EMPLOYEES` (erwartet: 11 Zeilen von 107):
   ```sql
   SELECT last_name
        , salary
@@ -824,7 +824,7 @@
 ### `L038a` — Einmalige Substitution mit Single Ampersand (`&`)
 - **Lernziel**: Du verwendest `&var` für benutzergeführte Eingaben pro Abfrage-Ausführung. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L038`](https://chatelao.github.io/sql-schulung/#curriculum/L038) · [Spool-Transkripte](../cheatsheets/sqlplus-transcripts.md)
-- **Beispiel (Copy-Paste ausführbar — fragt bei jeder Ausführung neu nach `dept_num`)**:
+- **Beispiel (fragt bei jeder Ausführung neu nach `dept_num`)**:
   ```sql
   SELECT empno
        , ename
@@ -833,7 +833,7 @@
    WHERE deptno = &dept_num
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Frage per `&target_job` dynamisch nach einem Job (z. B. `CLERK`) — vergiss nicht die `'...'` um Zeichenketten-Variablen:
+- **Aufgabe (Ersetze `XXX`)**: Frage per `&target_job` dynamisch nach einem Job (z. B. `CLERK`) — vergiss nicht die `'...'` um Zeichenketten-Variablen:
   ```sql
   SELECT ename
        , job
@@ -857,7 +857,7 @@
 ### `L038b` — Session-weite Substitution mit Double Ampersand (`&&`)
 - **Lernziel**: Du speicherst Benutzereingaben mit `&&var` für die laufende Session und nutzt sie mehrfach ohne erneute Abfrage. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L038`](https://chatelao.github.io/sql-schulung/#curriculum/L038) · [Spool-Transkripte](../cheatsheets/sqlplus-transcripts.md)
-- **Beispiel (Copy-Paste ausführbar — fragt genau einmal nach `col_name`, z. B. `sal`, und nutzt den Wert auch bei `ORDER BY &col_name`)**:
+- **Beispiel (fragt genau einmal nach `col_name`, z. B. `sal`, und nutzt den Wert auch bei `ORDER BY &col_name`)**:
   ```sql
   SELECT empno
        , ename
@@ -866,7 +866,7 @@
    ORDER BY &col_name
   ;
   ```
-- **Selbstlern-Aufgabe**: Was passiert, wenn du nach dem Beispiel oben direkt ein zweites Statement mit `&col_name` ausführst — und wann fragt SQL\*Plus / SQLcl wieder neu?
+- **Aufgabe**: Was passiert, wenn du nach dem Beispiel oben direkt ein zweites Statement mit `&col_name` ausführst — und wann fragt SQL\*Plus / SQLcl wieder neu?
 
 ??? success "Musterlösung & Erklärung"
     Beim zweiten `SELECT` mit `&col_name` wird **ohne** erneute Rückfrage derselbe Wert verwendet, weil `&&col_name` die Variable dauerhaft in der Session definiert hat. Erst nach `UNDEFINE col_name` fragt der Client erneut.
@@ -886,7 +886,7 @@
    WHERE deptno = &target_dept
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze eine Variable `v_job` auf `'CLERK'`:
+- **Aufgabe (Ersetze `XXX`)**: Setze eine Variable `v_job` auf `'CLERK'`:
   ```sql
   DEFINE v_job = 'XXX'
   ```
@@ -900,11 +900,11 @@
 ### `L039b` — Variablen löschen mit `UNDEFINE`
 - **Lernziel**: Du entfernst definierte Session-Variablen wieder sauber mit `UNDEFINE`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L039`](https://chatelao.github.io/sql-schulung/#curriculum/L039)
-- **Beispiel (Copy-Paste in SQL\*Plus / SQLcl / Simulator)**:
+- **Beispiel (Client-Befehl in SQL\*Plus / SQLcl / Simulator)**:
   ```sql
   UNDEFINE target_dept
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Lösche die zuvor angelegte Variable `v_job` aus der Session:
+- **Aufgabe (Ersetze `XXX`)**: Lösche die zuvor angelegte Variable `v_job` aus der Session:
   ```sql
   UNDEFINE XXX
   ```
@@ -922,7 +922,7 @@
   ```sql
   SET VERIFY ON
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Schalte die `old:`/`new:`-Ausgabe für saubere Berichte im Spool aus:
+- **Aufgabe (Ersetze `XXX`)**: Schalte die `old:`/`new:`-Ausgabe für saubere Berichte im Spool aus:
   ```sql
   SET VERIFY XXX
   ```
@@ -936,7 +936,7 @@
 ### `L040` — Variante A CLI-Lab vs. Variante B Simulator
 - **Lernziel**: Du trainierst Substitution Variables praktisch in deiner gewählten Umgebung. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L040`](https://chatelao.github.io/sql-schulung/#curriculum/L040) · [SQL\*Plus Simulator öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/sqlplus)
-- **Selbstlern-Aufgabe**: Teste im **[SQL\*Plus Simulator](https://chatelao.github.io/sql-schulung/#labs/sqlplus)** (Variante B) bzw. in `sqlcl`/`sqlplus` (Variante A) nacheinander `&&dno`, ein zweites `SELECT` mit `&dno` und anschließendes `UNDEFINE dno`, und vergleiche die Ausgabe mit den [Spool-Transkripten](../cheatsheets/sqlplus-transcripts.md).
+- **Aufgabe**: Teste im **[SQL\*Plus Simulator](https://chatelao.github.io/sql-schulung/#labs/sqlplus)** (Variante B) bzw. in `sqlcl`/`sqlplus` (Variante A) nacheinander `&&dno`, ein zweites `SELECT` mit `&dno` und anschließendes `UNDEFINE dno`, und vergleiche die Ausgabe mit den [Spool-Transkripten](../cheatsheets/sqlplus-transcripts.md).
 
 ??? success "Musterlösung & Erklärung"
     Beim zweiten `SELECT` mit `&dno` wird ohne erneute Eingabe der gespeicherte Wert verwendet; erst nach `UNDEFINE dno` fragt SQL\*Plus erneut.
@@ -949,7 +949,7 @@
 - **Lernziel**: Du misst deinen objektiven Fortschritt nach Phase 1 & 2. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L041`](https://chatelao.github.io/sql-schulung/#curriculum/L041) · [Checkpoint `CP-1` starten ↗](https://chatelao.github.io/sql-schulung/#checkpoints/CP-1)
 - **Erwartetes Niveau**: **30–40 %** gesamt (Domains 1 & 2 sollten deutlich gestiegen sein).
-- **Selbstlern-Aufgabe:** Starte [CP-1 im Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-1) und absolviere alle 22 Fragen + Part B + Part C.
+- **Aufgabe:** Starte [CP-1 im Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-1) und absolviere alle 22 Fragen + Part B + Part C.
 
 ??? success "Musterlösung & Erklärung"
     Ziel nach Phase 2: **30–40 %** Gesamtscore, mit deutlichem Anstieg in Domains 1 & 2 gegenüber `CP-0`.
@@ -958,7 +958,7 @@
 - **Lernziel**: Du erkennst Blind Spots und setzt dein Lernziel für Phase 3 (25 % Exam-Gewicht!). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L042`](https://chatelao.github.io/sql-schulung/#curriculum/L042) · [`CP-1` Reflexion](https://chatelao.github.io/sql-schulung/#checkpoints/CP-1)
 - **Pflicht-Check**: Exportiere nach `CP-1` dein wöchentliches Lernstand-Backup (`.json`).
-- **Selbstlern-Aufgabe:** Vergleiche deinen `CP-1`-Score mit `CP-0` und notiere mindestens 1 Domain, in der deine Confidence zu hoch war (Blind Spot).
+- **Aufgabe:** Vergleiche deinen `CP-1`-Score mit `CP-0` und notiere mindestens 1 Domain, in der deine Confidence zu hoch war (Blind Spot).
 
 ??? success "Musterlösung & Erklärung"
     Typisch nach Phase 2: `NULLS FIRST/LAST` oder `FETCH ... WITH TIES` werden oft überschätzt, wenn man sie selten tippt.

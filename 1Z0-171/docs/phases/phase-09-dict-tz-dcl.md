@@ -17,7 +17,7 @@
 | `ALL_*` | Eigene Objekte **plus** für den aktuellen User freigegebene Objekte (mit `OWNER`) | Jeder User |
 | `DBA_*` | **Alle** Objekte in der gesamten Datenbank | DBA / `SELECT_CATALOG_ROLE` |
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um im Data Dictionary nach allen Views zu suchen, die das Wort `'CONSTRAINT'` im Namen enthalten:
+- **Aufgabe:** Ersetze `XXX`, um im Data Dictionary nach allen Views zu suchen, die das Wort `'CONSTRAINT'` im Namen enthalten:
 ```sql
 SELECT table_name
   FROM XXX
@@ -57,7 +57,7 @@ SELECT table_name
   ```
 - **Hinweis**: Tabellennamen stehen im Data Dictionary standardmäßig in **GROSSBUCHSTABEN** (`'MY_EMP'`, nicht `'my_emp'`).
 
-- **Selbstlern-Aufgabe:** Worin unterscheiden sich `USER_TABLES` und `ALL_TABLES`?
+- **Aufgabe:** Worin unterscheiden sich `USER_TABLES` und `ALL_TABLES`?
 
 ??? success "Musterlösung & Erklärung"
     `USER_TABLES` zeigt nur Tabellen, die **dir selbst** gehören (`OWNER = USER`). `ALL_TABLES` zeigt zusätzlich fremde Tabellen, auf die du Leserechte hast (z. B. `SCOTT.EMP`).
@@ -77,7 +77,7 @@ SELECT table_name
   ```
 - **Constraint-Typen**: `P` (Primary Key), `R` (Referential / FK), `U` (Unique), `C` (Check **oder** `NOT NULL`!).
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den Typ (`P`, `R`, `U`, `C`) aller Constraints deiner Tabelle `MY_EMP` zu prüfen:
+- **Aufgabe:** Ersetze `XXX`, um den Typ (`P`, `R`, `U`, `C`) aller Constraints deiner Tabelle `MY_EMP` zu prüfen:
 ```sql
 SELECT constraint_name
      , constraint_type
@@ -111,7 +111,7 @@ SELECT constraint_name
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um einen Tabellenkommentar für `my_emp` zu hinterlegen:
+- **Aufgabe:** Ersetze `XXX`, um einen Tabellenkommentar für `my_emp` zu hinterlegen:
 ```sql
 XXX TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
 ```
@@ -149,7 +149,7 @@ XXX TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
   );
   ```
 
-- **Selbstlern-Aufgabe:** Welcher Unterschied besteht zwischen `TIMESTAMP WITH TIME ZONE` und `TIMESTAMP WITH LOCAL TIME ZONE`?
+- **Aufgabe:** Welcher Unterschied besteht zwischen `TIMESTAMP WITH TIME ZONE` und `TIMESTAMP WITH LOCAL TIME ZONE`?
 
 ??? success "Musterlösung & Erklärung"
     `WITH TIME ZONE` speichert die übergebene Zeitzone mit ab. `WITH LOCAL TIME ZONE` normalisiert auf die DB-Zeitzone und zeigt beim `SELECT` immer die Zeitzone der abfragenden Session.
@@ -174,7 +174,7 @@ XXX TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Warum unterscheiden sich `SYSDATE` und `CURRENT_DATE` manchmal um mehrere Stunden?
+- **Aufgabe:** Warum unterscheiden sich `SYSDATE` und `CURRENT_DATE` manchmal um mehrere Stunden?
 
 ??? success "Musterlösung & Erklärung"
     `SYSDATE` liefert Datum/Uhrzeit des **Datenbank-Servers**; `CURRENT_DATE` liefert Datum/Uhrzeit als `DATE` in der **`SESSIONTIMEZONE`** des Clients.
@@ -189,7 +189,7 @@ XXX TABLE my_emp IS 'Uebungstabelle fuer DML-Labs';
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die aktuelle Zeit der Client-Session inklusive Zeitzonen-Offset und Sekundenbruchteilen auszugeben:
+- **Aufgabe:** Ersetze `XXX`, um die aktuelle Zeit der Client-Session inklusive Zeitzonen-Offset und Sekundenbruchteilen auszugeben:
 ```sql
 SELECT XXX
   FROM dual
@@ -213,7 +213,7 @@ SELECT XXX
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um das aktuelle Session-Datum als `TIMESTAMP` **ohne** Zeitzonen-Information abzurufen:
+- **Aufgabe:** Ersetze `XXX`, um das aktuelle Session-Datum als `TIMESTAMP` **ohne** Zeitzonen-Information abzurufen:
 ```sql
 SELECT XXX
   FROM dual
@@ -238,7 +238,7 @@ SELECT XXX
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die Zeitzone der Datenbank auszugeben:
+- **Aufgabe:** Ersetze `XXX`, um die Zeitzone der Datenbank auszugeben:
 ```sql
 SELECT XXX
   FROM dual
@@ -266,7 +266,7 @@ SELECT XXX
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um deine Session-Zeitzone auf `'Europe/Zurich'` umzustellen (danach kannst du `SELECT CURRENT_TIMESTAMP FROM dual;` ausführen):
+- **Aufgabe:** Ersetze `XXX`, um deine Session-Zeitzone auf `'Europe/Zurich'` umzustellen (danach kannst du `SELECT CURRENT_TIMESTAMP FROM dual;` ausführen):
 ```sql
 ALTER SESSION SET XXX = 'Europe/Zurich';
 ```
@@ -293,7 +293,7 @@ ALTER SESSION SET XXX = 'Europe/Zurich';
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den Offset der Zeitzone `'Europe/Berlin'` (oder einer Region deiner Wahl) zu ermitteln:
+- **Aufgabe:** Ersetze `XXX`, um den Offset der Zeitzone `'Europe/Berlin'` (oder einer Region deiner Wahl) zu ermitteln:
 ```sql
 SELECT TZ_OFFSET('XXX') AS offset_wert
   FROM dual
@@ -317,7 +317,7 @@ SELECT TZ_OFFSET('XXX') AS offset_wert
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um den `TIMESTAMP '2026-11-19 09:00:00'` mit der Zeitzone `'Europe/Berlin'` zu versehen:
+- **Aufgabe:** Ersetze `XXX`, um den `TIMESTAMP '2026-11-19 09:00:00'` mit der Zeitzone `'Europe/Berlin'` zu versehen:
 ```sql
 SELECT XXX(TIMESTAMP '2026-11-19 09:00:00', 'Europe/Berlin') AS ts_berlin
   FROM dual
@@ -341,7 +341,7 @@ SELECT XXX(TIMESTAMP '2026-11-19 09:00:00', 'Europe/Berlin') AS ts_berlin
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um genau **1 Jahr und 6 Monate** zu `SYSDATE` zu addieren:
+- **Aufgabe:** Ersetze `XXX`, um genau **1 Jahr und 6 Monate** zu `SYSDATE` zu addieren:
 ```sql
 SELECT SYSDATE + INTERVAL '1-6' XXX
   FROM dual
@@ -365,7 +365,7 @@ SELECT SYSDATE + INTERVAL '1-6' XXX
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um genau **2 Tage und 5 Stunden** zu `SYSTIMESTAMP` zu addieren:
+- **Aufgabe:** Ersetze `XXX`, um genau **2 Tage und 5 Stunden** zu `SYSTIMESTAMP` zu addieren:
 ```sql
 SELECT SYSTIMESTAMP + INTERVAL '2 05:00:00' XXX
   FROM dual
@@ -391,7 +391,7 @@ SELECT SYSTIMESTAMP + INTERVAL '2 05:00:00' XXX
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um nur das Jahr aus `SYSDATE` per ANSI-Funktion zu extrahieren:
+- **Aufgabe:** Ersetze `XXX`, um nur das Jahr aus `SYSDATE` per ANSI-Funktion zu extrahieren:
 ```sql
 SELECT XXX(YEAR FROM SYSDATE)
   FROM dual
@@ -416,7 +416,7 @@ SELECT XXX(YEAR FROM SYSDATE)
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `'19.11.2026 09:15:00'` in einen `TIMESTAMP` umzuwandeln:
+- **Aufgabe:** Ersetze `XXX`, um `'19.11.2026 09:15:00'` in einen `TIMESTAMP` umzuwandeln:
 ```sql
 SELECT XXX('19.11.2026 09:15:00', 'DD.MM.YYYY HH24:MI:SS') AS ergebnis
   FROM dual
@@ -440,7 +440,7 @@ SELECT XXX('19.11.2026 09:15:00', 'DD.MM.YYYY HH24:MI:SS') AS ergebnis
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um auf `DATE '2026-01-15'` dynamisch 1 Jahr und 6 Monate aufzuschlagen:
+- **Aufgabe:** Ersetze `XXX`, um auf `DATE '2026-01-15'` dynamisch 1 Jahr und 6 Monate aufzuschlagen:
 ```sql
 SELECT DATE '2026-01-15' + XXX('01-06') AS ziel_datum
   FROM dual
@@ -465,7 +465,7 @@ SELECT DATE '2026-01-15' + XXX('01-06') AS ziel_datum
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um zu `TIMESTAMP '2026-11-19 08:00:00'` per Funktion **3 Tage und 2 Stunden** zu addieren:
+- **Aufgabe:** Ersetze `XXX`, um zu `TIMESTAMP '2026-11-19 08:00:00'` per Funktion **3 Tage und 2 Stunden** zu addieren:
 ```sql
 SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
   FROM dual
@@ -482,7 +482,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
 ### `L172` — Global Flight Schedule Time-Zone Lab
 - **Lernziel**: Du berechnest internationale Abflug- und Ankunftszeiten über Zeitzonen hinweg. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L172`](https://chatelao.github.io/sql-schulung/#curriculum/L172)
-- **Selbstlern-Aufgabe**: Ein Flug startet am `2026-11-19 10:00:00` in `'Europe/Berlin'` und dauert `9 Stunden 15 Minuten` (`TO_DSINTERVAL('0 09:15:00')`). Berechne die Ankunftszeit in `'America/New_York'` mittels `FROM_TZ`, `+ TO_DSINTERVAL(...)` und `AT TIME ZONE`.
+- **Aufgabe**: Ein Flug startet am `2026-11-19 10:00:00` in `'Europe/Berlin'` und dauert `9 Stunden 15 Minuten` (`TO_DSINTERVAL('0 09:15:00')`). Berechne die Ankunftszeit in `'America/New_York'` mittels `FROM_TZ`, `+ TO_DSINTERVAL(...)` und `AT TIME ZONE`.
 
 ??? success "Musterlösung & Erklärung"
     ```sql
@@ -500,7 +500,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
 - **Lernziel**: Du unterscheidest Datenbank-Fähigkeiten (`CREATE SESSION`, `CREATE TABLE`) von Objekt-Rechten (`SELECT`, `UPDATE (sal)`). *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L173`](https://chatelao.github.io/sql-schulung/#curriculum/L173) · [SQL Ref: GRANT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/GRANT.html)
 
-- **Selbstlern-Aufgabe:** Ordne zu: Ist `CREATE VIEW` ein System- oder ein Objektprivileg? Und `SELECT ON scott.emp`?
+- **Aufgabe:** Ordne zu: Ist `CREATE VIEW` ein System- oder ein Objektprivileg? Und `SELECT ON scott.emp`?
 
 ??? success "Musterlösung & Erklärung"
     - `CREATE VIEW` → **Systemprivileg** (Fähigkeit, ein Objekt zu erstellen)
@@ -531,7 +531,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
   ALTER USER alice IDENTIFIED BY "NewSecret456!";
   ```
 
-- **Selbstlern-Aufgabe:** Was fehlt nach `CREATE USER u1 IDENTIFIED BY secret;` noch, damit `u1` sich einloggen kann?
+- **Aufgabe:** Was fehlt nach `CREATE USER u1 IDENTIFIED BY secret;` noch, damit `u1` sich einloggen kann?
 
 ??? success "Musterlösung & Erklärung"
     Das Systemprivileg **`GRANT CREATE SESSION TO u1;`** (oder eine Role wie `CONNECT`, die `CREATE SESSION` enthält).
@@ -548,7 +548,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
   GRANT CREATE TABLE TO alice WITH ADMIN OPTION;
   ```
 
-- **Selbstlern-Aufgabe:** Welche Option gehört zu Systemprivilegien und welche zu Objektprivilegien?
+- **Aufgabe:** Welche Option gehört zu Systemprivilegien und welche zu Objektprivilegien?
 
 ??? success "Musterlösung & Erklärung"
     - Systemprivilegien: **`WITH ADMIN OPTION`**
@@ -562,7 +562,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
     - **Object Privilege (`WITH GRANT OPTION`)**: Bei `SYS → Alice → Bob` **KASKADIERT** `REVOKE SELECT ON ... FROM alice` und entzieht das Recht automatisch auch **Bob**!
     - **System Privilege (`WITH ADMIN OPTION`)**: Bei `SYS → Alice → Bob` **KASKADIERT** `REVOKE CREATE TABLE FROM alice` **NICHT** – **Bob behält `CREATE TABLE`**!
 
-- **Selbstlern-Aufgabe:** User A gibt `SELECT ON t` `WITH GRANT OPTION` an B; B gibt `SELECT ON t` an C. Was passiert nach `REVOKE SELECT ON t FROM B`?
+- **Aufgabe:** User A gibt `SELECT ON t` `WITH GRANT OPTION` an B; B gibt `SELECT ON t` an C. Was passiert nach `REVOKE SELECT ON t FROM B`?
 
 ??? success "Musterlösung & Erklärung"
     **Kaskade:** Sowohl **B als auch C** verlieren `SELECT ON t` sofort! (Bei einem Systemprivileg mit `WITH ADMIN OPTION` würde C sein Recht hingegen behalten.)
@@ -580,7 +580,7 @@ SELECT TIMESTAMP '2026-11-19 08:00:00' + XXX('3 02:00:00') AS ende
 | **5** | `alice` | `GRANT SELECT ON scott.emp TO bob;` | `bob` darf `scott.emp` abfragen |
 | **6** | `ADMIN` / `SYS` | `REVOKE SELECT ON scott.emp FROM alice;` | **Sowohl `alice` als auch `bob` verlieren `SELECT`!** |
 
-- **Selbstlern-Aufgabe:** Spiele das 3-User-DCL-Drehbuch in `docs/labs/phase-09-dict-tz-dcl.sql` durch (oder mit `student_0X_peer`) und prüfe `USER_TAB_PRIVS`.
+- **Aufgabe:** Spiele das 3-User-DCL-Drehbuch in `docs/labs/phase-09-dict-tz-dcl.sql` durch (oder mit `student_0X_peer`) und prüfe `USER_TAB_PRIVS`.
 
 ??? success "Musterlösung & Erklärung"
     Nach dem `REVOKE` bei Objektprivilegien verschwindet der Eintrag von User C ebenfalls aus den Privileg-Views.

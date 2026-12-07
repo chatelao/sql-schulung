@@ -11,14 +11,14 @@
 ### `L043a` — Zeichenketten in Kleinbuchstaben wandeln (`LOWER`)
 - **Lernziel**: Du wandelst Textausgaben mit `LOWER` in Kleinbuchstaben um und nutzt sie für case-insensitive Suchfilter. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L043`](https://chatelao.github.io/sql-schulung/#curriculum/L043) · [SQL Ref: LOWER](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LOWER.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , LOWER(job) AS job_low
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeiter aus `HR.EMPLOYEES` aus, deren `last_name` kleingeschrieben `'king'` lautet (erwartet: 2 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Gib alle Mitarbeiter aus `HR.EMPLOYEES` aus, deren `last_name` kleingeschrieben `'king'` lautet (erwartet: 2 Zeilen):
   ```sql
   SELECT employee_id
        , first_name
@@ -50,7 +50,7 @@
    WHERE UPPER(ename) = 'SMITH'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib `first_name` und `last_name` in Großbuchstaben für `HR.EMPLOYEES` aus (`FETCH FIRST 5 ROWS ONLY`):
+- **Aufgabe (Ersetze `XXX`)**: Gib `first_name` und `last_name` in Großbuchstaben für `HR.EMPLOYEES` aus (`FETCH FIRST 5 ROWS ONLY`):
   ```sql
   SELECT XXX(first_name) AS first_up
        , XXX(last_name) AS last_up
@@ -71,14 +71,14 @@
 ### `L043c` — Wortanfänge großschreiben mit `INITCAP`
 - **Lernziel**: Du formatierst Großbuchstaben-Texte mit `INITCAP` in saubere Titelschreibweise. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L043`](https://chatelao.github.io/sql-schulung/#curriculum/L043) · [SQL Ref: INITCAP](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INITCAP.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `'Smith'`, `'Allen'`, ...)**:
+- **Beispiel (liefert `'Smith'`, `'Allen'`, ...)**:
   ```sql
   SELECT ename
        , INITCAP(ename) AS proper_name
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Wandle die Jobtitel (`job`) in `scott.emp` so um, dass jeweils nur der erste Buchstabe groß ist (`Clerk`, `Salesman`, ...):
+- **Aufgabe (Ersetze `XXX`)**: Wandle die Jobtitel (`job`) in `scott.emp` so um, dass jeweils nur der erste Buchstabe groß ist (`Clerk`, `Salesman`, ...):
   ```sql
   SELECT ename
        , XXX(job) AS proper_job
@@ -102,13 +102,13 @@
 !!! warning "1Z0-171 Exam Trap"
     `CONCAT('A', 'B', 'C')` wirft **`ORA-00909: invalid number of arguments`**, weil `CONCAT` **strikt 2 Argumente** akzeptiert! Für 3+ Teile musst du `CONCAT` verschachteln (`CONCAT(CONCAT('A','B'),'C')`) oder besser `||` verwenden.
 
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT CONCAT(ename, job) AS combined
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Verbinde Vor- und Nachname aus `hr.employees` mit einem Leerzeichen dazwischen über verschachteltes `CONCAT`:
+- **Aufgabe (Ersetze `XXX`)**: Verbinde Vor- und Nachname aus `hr.employees` mit einem Leerzeichen dazwischen über verschachteltes `CONCAT`:
   ```sql
   SELECT XXX(first_name, XXX(' ', last_name)) AS full_name
     FROM hr.employees
@@ -128,14 +128,14 @@
 ### `L044b` — Zeichenlänge messen mit `LENGTH`
 - **Lernziel**: Du ermittelst die Anzahl Zeichen einer Zeichenkette mit `LENGTH`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L044`](https://chatelao.github.io/sql-schulung/#curriculum/L044) · [SQL Ref: LENGTH](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LENGTH.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , LENGTH(ename) AS name_len
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ermittle die Zeichenlänge aller Nachnamen (`last_name`) in `hr.employees`:
+- **Aufgabe (Ersetze `XXX`)**: Ermittle die Zeichenlänge aller Nachnamen (`last_name`) in `hr.employees`:
   ```sql
   SELECT last_name
        , XXX(last_name) AS len
@@ -173,7 +173,7 @@
 !!! warning "1Z0-171 Exam Trap"
     `TRIM(char FROM str)` erlaubt als Trim-Zeichen **nur ein einzelnes Zeichen** (`TRIM('AB' FROM 'ABSMITH')` wirft **`ORA-30001`**)!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Entferne alle führenden und nachfolgenden `'x'` aus `'xxSQLxx'` (`'SQL'` erwartet):
+- **Aufgabe (Ersetze `XXX`)**: Entferne alle führenden und nachfolgenden `'x'` aus `'xxSQLxx'` (`'SQL'` erwartet):
   ```sql
   SELECT XXX('x' FROM 'xxSQLxx') AS result_str
     FROM dual
@@ -197,7 +197,7 @@
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Entferne alle führenden Zeichen `'0'` und `'-'` vom String `'00--4711'`:
+- **Aufgabe (Ersetze `XXX`)**: Entferne alle führenden Zeichen `'0'` und `'-'` vom String `'00--4711'`:
   ```sql
   SELECT XXX('00--4711', '0-') AS clean_num
     FROM dual
@@ -215,13 +215,13 @@
 ### `L045c` — Rechts trimmen mit `RTRIM`
 - **Lernziel**: Du entfernst gezielt Zeichen vom String-Ende mit `RTRIM`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L045`](https://chatelao.github.io/sql-schulung/#curriculum/L045) · [SQL Ref: RTRIM](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/RTRIM.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `'ORACLE'`)**:
+- **Beispiel (liefert `'ORACLE'`)**:
   ```sql
   SELECT RTRIM('ORACLE___', '_') AS clean_text
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Entferne alle nachgestellten Ausrufezeichen und Punkte am Ende von `'SQL!!.'`:
+- **Aufgabe (Ersetze `XXX`)**: Entferne alle nachgestellten Ausrufezeichen und Punkte am Ende von `'SQL!!.'`:
   ```sql
   SELECT XXX('SQL!!.', '!.') AS clean_text
     FROM dual
@@ -251,7 +251,7 @@
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ersetze in `'ORACLE 26ai/23ai'` die Zeichenfolge `'26ai/23ai'` durch `'26ai'`:
+- **Aufgabe (Ersetze `XXX`)**: Ersetze in `'ORACLE 26ai/23ai'` die Zeichenfolge `'26ai/23ai'` durch `'26ai'`:
   ```sql
   SELECT XXX('ORACLE 26ai/23ai', '26ai/23ai', '26ai') AS clean_ver
     FROM dual
@@ -280,14 +280,14 @@
 | **Positiv** | `1` | `2` | `3` | `4` | `5` | `6` | `7` | `8` |
 | **Negativ** | `-8` | `-7` | `-6` | `-5` | `-4` | `-3` | `-2` | `-1` |
 
-- **Beispiel (Copy-Paste ausführbar — liefert `'SALES'` und `'MAN'`; Start `0` wird wie `1` behandelt!)**:
+- **Beispiel (liefert `'SALES'` und `'MAN'`; Start `0` wird wie `1` behandelt!)**:
   ```sql
   SELECT SUBSTR('SALESMAN', 1, 5) AS part1
        , SUBSTR('SALESMAN', 6) AS part2
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Schneide aus `'ORACLE'` genau `'RAC'` aus (ab Position `2`, Länge `3`):
+- **Aufgabe (Ersetze `XXX`)**: Schneide aus `'ORACLE'` genau `'RAC'` aus (ab Position `2`, Länge `3`):
   ```sql
   SELECT SUBSTR('ORACLE', XXX, XXX) AS slice
     FROM dual
@@ -305,13 +305,13 @@
 ### `L048` — `SUBSTR` mit negativen Startpositionen
 - **Lernziel**: Du zählst Startpositionen sicher vom String-Ende rückwärts. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L048`](https://chatelao.github.io/sql-schulung/#curriculum/L048) · [String Slicer öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/slicer)
-- **Beispiel (Copy-Paste ausführbar — liefert `'MA'`, denn Start `-3` ist `'M'`, dann 2 Zeichen von links nach rechts)**:
+- **Beispiel (liefert `'MA'`, denn Start `-3` ist `'M'`, dann 2 Zeichen von links nach rechts)**:
   ```sql
   SELECT SUBSTR('SALESMAN', -3, 2) AS neg_slice
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sage das Ergebnis von `SUBSTR('ORACLE23AI', -4, 3)` voraus (`'23A'`) und prüfe es durch Einsetzen von `-4` und `3`:
+- **Aufgabe (Ersetze `XXX`)**: Sage das Ergebnis von `SUBSTR('ORACLE23AI', -4, 3)` voraus (`'23A'`) und prüfe es durch Einsetzen von `-4` und `3`:
   ```sql
   SELECT SUBSTR('ORACLE23AI', XXX, XXX) AS neg_slice
     FROM dual
@@ -329,13 +329,13 @@
 ### `L049` — `INSTR` (Suchen & n-tes Vorkommen)
 - **Lernziel**: Du bestimmst die exakte Position des 1., 2. oder n-ten Vorkommens eines Substrings. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L049`](https://chatelao.github.io/sql-schulung/#curriculum/L049) · [SQL Ref: INSTR](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INSTR.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `14`: ab Pos. 3 ist das 1. `'OR'` an Pos. 5, das 2. `'OR'` an Pos. 14)**:
+- **Beispiel (liefert `14`: ab Pos. 3 ist das 1. `'OR'` an Pos. 5, das 2. `'OR'` an Pos. 14)**:
   ```sql
   SELECT INSTR('CORPORATE FLOOR', 'OR', 3, 2) AS pos
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde die Position des **zweiten** `'A'` in `'BANANA'`:
+- **Aufgabe (Ersetze `XXX`)**: Finde die Position des **zweiten** `'A'` in `'BANANA'`:
   ```sql
   SELECT XXX('BANANA', 'A', 1, XXX) AS second_a
     FROM dual
@@ -353,13 +353,13 @@
 ### `L050a` — Links auffüllen mit `LPAD`
 - **Lernziel**: Du füllst Zeichenketten oder Zahlen links auf eine feste Zielbreite mit `LPAD` auf. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L050`](https://chatelao.github.io/sql-schulung/#curriculum/L050) · [SQL Ref: LPAD](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LPAD.html)
-- **Beispiel (Copy-Paste ausführbar — z. B. `'***800'`)**:
+- **Beispiel (z. B. `'***800'`)**:
   ```sql
   SELECT LPAD(sal, 6, '*') AS sal_padded
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Fülle `deptno` in `scott.dept` links mit `'0'` auf genau **4 Zeichen** auf (`'0010'`, `'0020'`, ...):
+- **Aufgabe (Ersetze `XXX`)**: Fülle `deptno` in `scott.dept` links mit `'0'` auf genau **4 Zeichen** auf (`'0010'`, `'0020'`, ...):
   ```sql
   SELECT XXX(deptno, 4, '0') AS dept_code
     FROM scott.dept
@@ -376,13 +376,13 @@
 ### `L050b` — Rechts auffüllen mit `RPAD`
 - **Lernziel**: Du füllst Zeichenketten rechts auf eine feste Zielbreite mit `RPAD` auf. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L050`](https://chatelao.github.io/sql-schulung/#curriculum/L050) · [SQL Ref: RPAD](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/RPAD.html)
-- **Beispiel (Copy-Paste ausführbar — z. B. `'SMITH.....'`)**:
+- **Beispiel (z. B. `'SMITH.....'`)**:
   ```sql
   SELECT RPAD(ename, 10, '.') AS name_padded
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Fülle `dname` in `scott.dept` rechts mit `'-'` auf **15 Zeichen** auf:
+- **Aufgabe (Ersetze `XXX`)**: Fülle `dname` in `scott.dept` rechts mit `'-'` auf **15 Zeichen** auf:
   ```sql
   SELECT XXX(dname, 15, '-') AS dept_padded
     FROM scott.dept
@@ -405,7 +405,7 @@
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Schneide aus `'anna.meier@firma.ch'` nur die Domain **nach** dem `'@'` aus:
+- **Aufgabe (Ersetze `XXX`)**: Schneide aus `'anna.meier@firma.ch'` nur die Domain **nach** dem `'@'` aus:
   ```sql
   SELECT SUBSTR('anna.meier@firma.ch', XXX('anna.meier@firma.ch', '@') + 1) AS domain_part
     FROM dual
@@ -427,7 +427,7 @@
 ### `L051` — `ROUND(number, decimals)`
 - **Lernziel**: Du rundest Zahlen kaufmännisch auf Nachkomma- und Zehner-/Hunderterstellen. *(Bloom: Erschaffen)*
 - **Studio-Link**: [Tracker `L051`](https://chatelao.github.io/sql-schulung/#curriculum/L051) · [SQL Ref: ROUND (number)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/ROUND-number.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `45.93 | 46 | 50`)**:
+- **Beispiel (liefert `45.93 | 46 | 50`)**:
   ```sql
   SELECT ROUND(45.926, 2) AS dec2
        , ROUND(45.926, 0) AS dec0
@@ -435,7 +435,7 @@
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Runde `156.78` auf volle Hunderter (`200` erwartet — setze `-2` ein):
+- **Aufgabe (Ersetze `XXX`)**: Runde `156.78` auf volle Hunderter (`200` erwartet — setze `-2` ein):
   ```sql
   SELECT ROUND(156.78, XXX) AS rounded_hundreds
     FROM dual
@@ -453,7 +453,7 @@
 ### `L052` — `TRUNC(number, decimals)`
 - **Lernziel**: Du schneidest Ziffern ohne Rundung Richtung Null ab. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L052`](https://chatelao.github.io/sql-schulung/#curriculum/L052) · [SQL Ref: TRUNC (number)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TRUNC-number.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `45.92 | 45 | 40`)**:
+- **Beispiel (liefert `45.92 | 45 | 40`)**:
   ```sql
   SELECT TRUNC(45.926, 2) AS dec2
        , TRUNC(45.926, 0) AS dec0
@@ -461,7 +461,7 @@
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Schneide `45.926` auf `1` Nachkommastelle (`45.9`) und auf volle Zehner (`40`) ab:
+- **Aufgabe (Ersetze `XXX`)**: Schneide `45.926` auf `1` Nachkommastelle (`45.9`) und auf volle Zehner (`40`) ab:
   ```sql
   SELECT TRUNC(45.926, XXX) AS one_dec
        , TRUNC(45.926, XXX) AS tens
@@ -481,13 +481,13 @@
 ### `L053a` — Divisionsrest berechnen mit `MOD`
 - **Lernziel**: Du berechnest ganzzahlige Divisionsreste mit `MOD(m, n)` (z. B. für Gerade/Ungerade-Prüfungen). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L053`](https://chatelao.github.io/sql-schulung/#curriculum/L053) · [SQL Ref: MOD](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/MOD.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `2`)**:
+- **Beispiel (liefert `2`)**:
   ```sql
   SELECT MOD(17, 5) AS rest
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe per `MOD`, ob `7369` (`SMITH`s `empno`) ungerade ist (`1` erwartet):
+- **Aufgabe (Ersetze `XXX`)**: Prüfe per `MOD`, ob `7369` (`SMITH`s `empno`) ungerade ist (`1` erwartet):
   ```sql
   SELECT XXX(7369, 2) AS is_odd
     FROM dual
@@ -505,13 +505,13 @@
 ### `L053b` — Aufrunden zur nächsten Ganzzahl (`CEIL`)
 - **Lernziel**: Du rundest Zahlen mit `CEIL` strikt auf die nächstgrößere Ganzzahl auf (auch bei negativen Zahlen). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L053`](https://chatelao.github.io/sql-schulung/#curriculum/L053) · [SQL Ref: CEIL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CEIL.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `-4`, denn `-4 >= -4.2`!)**:
+- **Beispiel (liefert `-4`, denn `-4 >= -4.2`!)**:
   ```sql
   SELECT CEIL(-4.2) AS ceil_neg
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bestimme die kleinste Ganzzahl `>= 4.1` (`5` erwartet):
+- **Aufgabe (Ersetze `XXX`)**: Bestimme die kleinste Ganzzahl `>= 4.1` (`5` erwartet):
   ```sql
   SELECT XXX(4.1) AS ceil_pos
     FROM dual
@@ -529,13 +529,13 @@
 ### `L053c` — Abrunden zur nächsten Ganzzahl (`FLOOR`)
 - **Lernziel**: Du rundest Zahlen mit `FLOOR` strikt auf die nächstkleinere Ganzzahl ab (auch bei negativen Zahlen). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L053`](https://chatelao.github.io/sql-schulung/#curriculum/L053) · [SQL Ref: FLOOR](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/FLOOR.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `-5`, denn `-5 <= -4.2`!)**:
+- **Beispiel (liefert `-5`, denn `-5 <= -4.2`!)**:
   ```sql
   SELECT FLOOR(-4.2) AS floor_neg
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bestimme die größte Ganzzahl `<= 4.9` (`4` erwartet):
+- **Aufgabe (Ersetze `XXX`)**: Bestimme die größte Ganzzahl `<= 4.9` (`4` erwartet):
   ```sql
   SELECT XXX(4.9) AS floor_pos
     FROM dual
@@ -553,14 +553,14 @@
 ### `L054` — Numeric Practice Clinic auf `SCOTT.EMP`
 - **Lernziel**: Du wendest alle numerischen Funktionen in praxisnahen Berechnungen an. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L054`](https://chatelao.github.io/sql-schulung/#curriculum/L054)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ROUND(156.78, -2) AS rounded
        , TRUNC(156.78, -2) AS truncated
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne für `SCOTT.EMP` das auf volle Hunderter abgeschnittene Gehalt (`TRUNC`) und den Restbetrag (`MOD`):
+- **Aufgabe (Ersetze `XXX`)**: Berechne für `SCOTT.EMP` das auf volle Hunderter abgeschnittene Gehalt (`TRUNC`) und den Restbetrag (`MOD`):
   ```sql
   SELECT ename
        , sal
@@ -587,14 +587,14 @@
 ### `L055` — Wie Oracle `DATE` & `SYSDATE` speichert
 - **Lernziel**: Du weißt, dass `DATE` in Oracle immer auch Uhrzeit (Stunde, Minute, Sekunde) enthält. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L055`](https://chatelao.github.io/sql-schulung/#curriculum/L055) · [SQL Ref: SYSDATE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SYSDATE.html)
-- **Beispiel (Copy-Paste ausführbar — macht auch Stunde/Minute/Sekunde sichtbar)**:
+- **Beispiel (macht auch Stunde/Minute/Sekunde sichtbar)**:
   ```sql
   SELECT ename
        , TO_CHAR(hiredate, 'YYYY-MM-DD HH24:MI:SS') AS full_hiredate
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige das aktuelle Systemdatum inklusive Uhrzeit an, um zu beweisen, dass `SYSDATE` eine Uhrzeit enthält:
+- **Aufgabe (Ersetze `XXX`)**: Zeige das aktuelle Systemdatum inklusive Uhrzeit an, um zu beweisen, dass `SYSDATE` eine Uhrzeit enthält:
   ```sql
   SELECT TO_CHAR(XXX, 'YYYY-MM-DD HH24:MI:SS') AS now_full
     FROM dual
@@ -612,7 +612,7 @@
 ### `L056` — Date Arithmetic (`+` / `-` Tage)
 - **Lernziel**: Du addierst Tage zu einem Datum und berechnest Tagesdifferenzen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L056`](https://chatelao.github.io/sql-schulung/#curriculum/L056)
-- **Beispiel (Copy-Paste ausführbar — liefert Datum in 7 Tagen & Diensttage)**:
+- **Beispiel (liefert Datum in 7 Tagen & Diensttage)**:
   ```sql
   SELECT ename
        , hiredate + 7 AS week_later
@@ -621,7 +621,7 @@
   ;
   ```
   *(Hinweis: Zwei Daten addieren `d1 + d2` ist verboten → `ORA-00975`!)*
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Addiere genau **12 Stunden** (`0.5` oder `12/24`) zu `SYSDATE`:
+- **Aufgabe (Ersetze `XXX`)**: Addiere genau **12 Stunden** (`0.5` oder `12/24`) zu `SYSDATE`:
   ```sql
   SELECT TO_CHAR(SYSDATE + XXX, 'YYYY-MM-DD HH24:MI') AS plus_12h
     FROM dual
@@ -639,13 +639,13 @@
 ### `L057a` — Monatsabstände berechnen mit `MONTHS_BETWEEN`
 - **Lernziel**: Du berechnest exakte Monatsabstände zwischen zwei Daten mit `MONTHS_BETWEEN(neu, alt)`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L057`](https://chatelao.github.io/sql-schulung/#curriculum/L057) · [SQL Ref: MONTHS_BETWEEN](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/MONTHS_BETWEEN.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `11`)**:
+- **Beispiel (liefert `11`)**:
   ```sql
   SELECT MONTHS_BETWEEN(DATE '1981-11-17', DATE '1980-12-17') AS months_diff
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne die vollen Monate zwischen `SYSDATE` und `hiredate` in `scott.emp`:
+- **Aufgabe (Ersetze `XXX`)**: Berechne die vollen Monate zwischen `SYSDATE` und `hiredate` in `scott.emp`:
   ```sql
   SELECT ename
        , TRUNC(XXX(SYSDATE, hiredate)) AS full_months
@@ -665,13 +665,13 @@
 ### `L057b` — Kalendermonate addieren mit `ADD_MONTHS`
 - **Lernziel**: Du addierst oder subtrahierst Kalendermonate inklusive Monatsende-Anpassung mit `ADD_MONTHS`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L057`](https://chatelao.github.io/sql-schulung/#curriculum/L057) · [SQL Ref: ADD_MONTHS](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/ADD_MONTHS.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `2024-02-29` im Schaltjahr!)**:
+- **Beispiel (liefert `2024-02-29` im Schaltjahr!)**:
   ```sql
   SELECT ADD_MONTHS(DATE '2024-01-31', 1) AS next_month_end
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Addiere genau **6 Monate** Probezeit auf `hiredate` in `scott.emp`:
+- **Aufgabe (Ersetze `XXX`)**: Addiere genau **6 Monate** Probezeit auf `hiredate` in `scott.emp`:
   ```sql
   SELECT ename
        , hiredate
@@ -692,13 +692,13 @@
 ### `L058a` — Nächsten Wochentag finden mit `NEXT_DAY`
 - **Lernziel**: Du ermittelst das Datum des nächsten angegebenen Wochentags mit `NEXT_DAY`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L058`](https://chatelao.github.io/sql-schulung/#curriculum/L058) · [SQL Ref: NEXT_DAY](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NEXT_DAY.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `2026-11-20`, sprachabhängig nach `NLS_DATE_LANGUAGE`)**:
+- **Beispiel (liefert `2026-11-20`, sprachabhängig nach `NLS_DATE_LANGUAGE`)**:
   ```sql
   SELECT NEXT_DAY(DATE '2026-11-19', 'FRIDAY') AS next_fri
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bestimme den nächsten Montag (`'MONDAY'`) nach `SYSDATE`:
+- **Aufgabe (Ersetze `XXX`)**: Bestimme den nächsten Montag (`'MONDAY'`) nach `SYSDATE`:
   ```sql
   SELECT XXX(SYSDATE, 'MONDAY') AS next_mon
     FROM dual
@@ -716,13 +716,13 @@
 ### `L058b` — Monatsende bestimmen mit `LAST_DAY`
 - **Lernziel**: Du ermittelst den letzten Kalendertag eines Monats mit `LAST_DAY`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L058`](https://chatelao.github.io/sql-schulung/#curriculum/L058) · [SQL Ref: LAST_DAY](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/LAST_DAY.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `2026-02-28`)**:
+- **Beispiel (liefert `2026-02-28`)**:
   ```sql
   SELECT LAST_DAY(DATE '2026-02-10') AS month_end
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bestimme den letzten Tag des aktuellen Monats:
+- **Aufgabe (Ersetze `XXX`)**: Bestimme den letzten Tag des aktuellen Monats:
   ```sql
   SELECT XXX(SYSDATE) AS curr_month_end
     FROM dual
@@ -739,14 +739,14 @@
 ### `L059a` — Datumsangaben runden mit `ROUND(date, fmt)`
 - **Lernziel**: Du rundest Datumsangaben mit `ROUND(date, 'MONTH')` / `'YEAR'` auf den nächstgelegenen Monats- oder Jahresanfang. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L059`](https://chatelao.github.io/sql-schulung/#curriculum/L059) · [SQL Ref: ROUND (date)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/ROUND-date.html)
-- **Beispiel (Copy-Paste ausführbar — ab Tag 16 / Monat 7 wird aufgerundet → `1981-08-01` & `1982-01-01`)**:
+- **Beispiel (ab Tag 16 / Monat 7 wird aufgerundet → `1981-08-01` & `1982-01-01`)**:
   ```sql
   SELECT ROUND(DATE '1981-07-16', 'MONTH') AS r_mon
        , ROUND(DATE '1981-07-01', 'YEAR') AS r_year
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Runde `DATE '2026-05-19'` auf Monatsanfang (`'MM'` → `2026-06-01`, da der 19. in der zweiten Monatshälfte liegt):
+- **Aufgabe (Ersetze `XXX`)**: Runde `DATE '2026-05-19'` auf Monatsanfang (`'MM'` → `2026-06-01`, da der 19. in der zweiten Monatshälfte liegt):
   ```sql
   SELECT XXX(DATE '2026-05-19', 'MM') AS rounded_month
     FROM dual
@@ -764,14 +764,14 @@
 ### `L059b` — Datumsangaben kappen mit `TRUNC(date, fmt)`
 - **Lernziel**: Du setzt Datumsangaben mit `TRUNC(date, fmt)` immer auf den Beginn von Monat, Jahr oder Tag zurück (ohne aufzurunden). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L059`](https://chatelao.github.io/sql-schulung/#curriculum/L059) · [SQL Ref: TRUNC (date)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TRUNC-date.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `2026-05-01` und `2026-01-01`)**:
+- **Beispiel (liefert `2026-05-01` und `2026-01-01`)**:
   ```sql
   SELECT TRUNC(DATE '2026-05-19', 'MM') AS month_start
        , TRUNC(DATE '2026-05-19', 'YYYY') AS year_start
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Kapp die Uhrzeit von `SYSDATE` sauber auf Mitternacht (`00:00:00`) ab (Format `'DD'` oder ohne 2. Argument):
+- **Aufgabe (Ersetze `XXX`)**: Kapp die Uhrzeit von `SYSDATE` sauber auf Mitternacht (`00:00:00`) ab (Format `'DD'` oder ohne 2. Argument):
   ```sql
   SELECT TO_CHAR(XXX(SYSDATE, 'DD'), 'YYYY-MM-DD HH24:MI:SS') AS midnight
     FROM dual
@@ -789,7 +789,7 @@
 ### `L060` — Date-Calculations-Lab auf `SCOTT.EMP` & `HR.EMPLOYEES`
 - **Lernziel**: Du kombinierst Datumsfunktionen für reale HR-Fragestellungen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L060`](https://chatelao.github.io/sql-schulung/#curriculum/L060)
-- **Beispiel (Copy-Paste ausführbar — Probezeitende & erster Zahltag in `SCOTT.EMP`)**:
+- **Beispiel (Probezeitende & erster Zahltag in `SCOTT.EMP`)**:
   ```sql
   SELECT ename
        , hiredate
@@ -798,7 +798,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Liste alle Mitarbeiter in `HR.EMPLOYEES` auf, die exakt am `1.` eines Monats eingestellt wurden (`TRUNC(hire_date, 'MONTH') = hire_date`):
+- **Aufgabe (Ersetze `XXX`)**: Liste alle Mitarbeiter in `HR.EMPLOYEES` auf, die exakt am `1.` eines Monats eingestellt wurden (`TRUNC(hire_date, 'MONTH') = hire_date`):
   ```sql
   SELECT employee_id
        , last_name
@@ -833,7 +833,7 @@
    WHERE hiredate = DATE '1980-12-17'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ersetze den fragilen String `'17-DEC-80'` durch ein portables `TO_DATE(..., 'DD-MON-YYYY', 'NLS_DATE_LANGUAGE=ENGLISH')` oder ANSI `DATE 'YYYY-MM-DD'`:
+- **Aufgabe (Ersetze `XXX`)**: Ersetze den fragilen String `'17-DEC-80'` durch ein portables `TO_DATE(..., 'DD-MON-YYYY', 'NLS_DATE_LANGUAGE=ENGLISH')` oder ANSI `DATE 'YYYY-MM-DD'`:
   ```sql
   SELECT ename
        , hiredate
@@ -855,14 +855,14 @@
 ### `L062` — `TO_CHAR` mit Dates & `fm` Fill Mode
 - **Lernziel**: Du formatierst Datumsangaben lesbar und entfernst überflüssige Leerzeichen mit `fm`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L062`](https://chatelao.github.io/sql-schulung/#curriculum/L062) · [SQL Ref: TO_CHAR (datetime)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_CHAR-datetime.html)
-- **Beispiel (Copy-Paste ausführbar — ohne `fm`: `'17 December  1980'`, mit `fm`: `'17 December 1980'`)**:
+- **Beispiel (ohne `fm`: `'17 December  1980'`, mit `fm`: `'17 December 1980'`)**:
   ```sql
   SELECT ename
        , TO_CHAR(hiredate, 'fmDD Month YYYY') AS hired
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze das Fill-Mode-Präfix `fm` in das Formatmodell ein, damit überflüssige Leerzeichen und führende Nullen entfernt werden:
+- **Aufgabe (Ersetze `XXX`)**: Setze das Fill-Mode-Präfix `fm` in das Formatmodell ein, damit überflüssige Leerzeichen und führende Nullen entfernt werden:
   ```sql
   SELECT TO_CHAR(SYSDATE, 'XXXDay, DD. Month YYYY') AS formatted_today
     FROM dual
@@ -880,7 +880,7 @@
 ### `L063a` — Zahlen formatieren mit `TO_CHAR(number, fmt)`
 - **Lernziel**: Du formatierst Währungsbeträge und Dezimalstellen mit `TO_CHAR` und kennst den Überlauf `#######`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L063`](https://chatelao.github.io/sql-schulung/#curriculum/L063) · [SQL Ref: TO_CHAR (number)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_CHAR-number.html)
-- **Beispiel (Copy-Paste ausführbar — liefert z. B. `'$1,600.00'`)**:
+- **Beispiel (liefert z. B. `'$1,600.00'`)**:
   ```sql
   SELECT ename
        , TO_CHAR(sal, '$99,999.00') AS sal_fmt
@@ -891,7 +891,7 @@
 !!! warning "1Z0-171 Exam Trap"
     Ist die Zahl größer als die Maske (`TO_CHAR(12500, '$9,999')`), gibt Oracle **`#######`** aus!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Formatiere `sal` aus `scott.emp` mit Tausendertrennzeichen und zwei Nachkommastellen:
+- **Aufgabe (Ersetze `XXX`)**: Formatiere `sal` aus `scott.emp` mit Tausendertrennzeichen und zwei Nachkommastellen:
   ```sql
   SELECT ename
        , XXX(sal, '99,990.00') AS sal_fmt
@@ -911,13 +911,13 @@
 ### `L063b` — Formatierte Strings in Zahlen wandeln (`TO_NUMBER`)
 - **Lernziel**: Du wandelst formatierte Währungs- oder Zahlenstrings mithilfe einer Formatmaske über `TO_NUMBER` zurück in rechenbare Zahlen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L063`](https://chatelao.github.io/sql-schulung/#curriculum/L063) · [SQL Ref: TO_NUMBER](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/TO_NUMBER.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `1600`)**:
+- **Beispiel (liefert `1600`)**:
   ```sql
   SELECT TO_NUMBER('$1,600.00', '$99,999.00') AS num_val
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Wandle `'$2,500.50'` mit der passenden Maske in eine echte Zahl um und addiere `100`:
+- **Aufgabe (Ersetze `XXX`)**: Wandle `'$2,500.50'` mit der passenden Maske in eine echte Zahl um und addiere `100`:
   ```sql
   SELECT XXX('$2,500.50', '$99,999.00') + 100 AS total_num
     FROM dual
@@ -941,14 +941,14 @@
 | `2026` (`00–49`) | `15` (`00–49`) | `2015` | `2015` |
 | `2026` (`00–49`) | `85` (`50–99`) | **`2085`** | **`1985`** |
 
-- **Beispiel (Copy-Paste ausführbar — zeigt `1995` vs. `2095`!)**:
+- **Beispiel (zeigt `1995` vs. `2095`!)**:
   ```sql
   SELECT TO_CHAR(TO_DATE('15-JAN-95', 'DD-MON-RR', 'NLS_DATE_LANGUAGE=ENGLISH'), 'YYYY-MM-DD') AS with_rr
        , TO_CHAR(TO_DATE('15-JAN-95', 'DD-MON-YY', 'NLS_DATE_LANGUAGE=ENGLISH'), 'YYYY-MM-DD') AS with_yy
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Wandle `'2026-12-06'` exakt mit dem `fx`-Modifier um (`fxYYYY-MM-DD`):
+- **Aufgabe (Ersetze `XXX`)**: Wandle `'2026-12-06'` exakt mit dem `fx`-Modifier um (`fxYYYY-MM-DD`):
   ```sql
   SELECT TO_DATE('2026-12-06', 'XXX') AS exact_date
     FROM dual
@@ -970,7 +970,7 @@
 ### `L065a` — `NULL` ersetzen mit `NVL` (inkl. Datentyp-Falle!)
 - **Lernziel**: Du ersetzt `NULL`-Werte typsicher mit `NVL(expr1, expr2)` und vermeidest `ORA-01722`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L065`](https://chatelao.github.io/sql-schulung/#curriculum/L065) · [SQL Ref: NVL](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL.html)
-- **Beispiel 1 (Numerisch — Copy-Paste ausführbar)**:
+- **Beispiel 1 (Numerisch)**:
   ```sql
   SELECT ename
        , sal + NVL(comm, 0) AS total_pay
@@ -984,7 +984,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Repariere den Fehler `NVL(comm, 'keine')` (`ORA-01722: invalid number`), indem du `comm` vorab mit `TO_CHAR` umwandelst:
+- **Aufgabe (Ersetze `XXX`)**: Repariere den Fehler `NVL(comm, 'keine')` (`ORA-01722: invalid number`), indem du `comm` vorab mit `TO_CHAR` umwandelst:
   ```sql
   SELECT ename
        , NVL(XXX(comm), 'keine') AS comm_text
@@ -1004,14 +1004,14 @@
 ### `L065b` — `NULL` vs. Nicht-`NULL` verzweigen mit `NVL2`
 - **Lernziel**: Du unterscheidest Werte und `NULL` mit der 3-Argument-Funktion `NVL2(expr1, wenn_nicht_null, wenn_null)`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L065`](https://chatelao.github.io/sql-schulung/#curriculum/L065) · [SQL Ref: NVL2](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NVL2.html)
-- **Beispiel (Copy-Paste ausführbar — im Gegensatz zu `NVL` muss Arg 1 *nicht* denselben Typ wie Arg 2 & 3 haben!)**:
+- **Beispiel (im Gegensatz zu `NVL` muss Arg 1 *nicht* denselben Typ wie Arg 2 & 3 haben!)**:
   ```sql
   SELECT ename
        , NVL2(comm, 'Has Comm', 'No Comm') AS comm_status
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne mit `NVL2` auf `scott.emp` das Gesamtpaket (`sal + comm`, falls `comm` vorhanden ist, sonst nur `sal`):
+- **Aufgabe (Ersetze `XXX`)**: Berechne mit `NVL2` auf `scott.emp` das Gesamtpaket (`sal + comm`, falls `comm` vorhanden ist, sonst nur `sal`):
   ```sql
   SELECT ename
        , XXX(comm, sal + comm, sal) AS einkommen
@@ -1031,14 +1031,14 @@
 ### `L066a` — Gleichheit in `NULL` verwandeln mit `NULLIF`
 - **Lernziel**: Du nutzt `NULLIF(expr1, expr2)`, um identische Werte gezielt auf `NULL` zu setzen (z. B. Schutz vor Division durch Null). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L066`](https://chatelao.github.io/sql-schulung/#curriculum/L066) · [SQL Ref: NULLIF](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/NULLIF.html)
-- **Beispiel (Copy-Paste ausführbar — liefert `NULL` bei Gleichheit, sonst `expr1`)**:
+- **Beispiel (liefert `NULL` bei Gleichheit, sonst `expr1`)**:
   ```sql
   SELECT NULLIF(100, 100) AS equal_to_null
        , NULLIF(100, 200) AS diff_keeps_first
     FROM dual
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe in `hr.employees`, ob `LENGTH(first_name)` und `LENGTH(last_name)` gleich lang sind (`NULL`, wenn gleich, sonst Länge des Vornamens):
+- **Aufgabe (Ersetze `XXX`)**: Prüfe in `hr.employees`, ob `LENGTH(first_name)` und `LENGTH(last_name)` gleich lang sind (`NULL`, wenn gleich, sonst Länge des Vornamens):
   ```sql
   SELECT first_name
        , last_name
@@ -1061,14 +1061,14 @@
 ### `L066b` — Ersten Nicht-`NULL`-Wert finden mit `COALESCE`
 - **Lernziel**: Du nutzt `COALESCE(e1, e2, ..., en)` als ANSI-Short-Circuit-Kette. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L066`](https://chatelao.github.io/sql-schulung/#curriculum/L066) · [SQL Ref: COALESCE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/COALESCE.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , COALESCE(comm, sal, 0) AS first_non_null
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Liefere in `hr.employees` als Bonus-Basis den ersten Nicht-`NULL`-Wert aus `commission_pct * salary`, `salary` oder `0`:
+- **Aufgabe (Ersetze `XXX`)**: Liefere in `hr.employees` als Bonus-Basis den ersten Nicht-`NULL`-Wert aus `commission_pct * salary`, `salary` oder `0`:
   ```sql
   SELECT last_name
        , XXX(commission_pct * salary, salary, 0) AS fallback_val
@@ -1090,7 +1090,7 @@
 ### `L067` — `CASE` Expressions (Simple vs. Searched)
 - **Lernziel**: Du formulierst bedingte Logik mit ANSI-`CASE` lesbar und typsicher. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L067`](https://chatelao.github.io/sql-schulung/#curriculum/L067) · [SQL Ref: CASE Expressions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CASE-Expressions.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -1099,7 +1099,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Klassifiziere Gehälter in `scott.emp` als `'Hoch'` (`>= 3000`), `'Mittel'` (`>= 1500`) oder `'Basis'`:
+- **Aufgabe (Ersetze `XXX`)**: Klassifiziere Gehälter in `scott.emp` als `'Hoch'` (`>= 3000`), `'Mittel'` (`>= 1500`) oder `'Basis'`:
   ```sql
   SELECT ename
        , CASE XXX sal >= 3000 XXX 'Hoch' WHEN sal >= 1500 THEN 'Mittel' XXX 'Basis' END AS sal_tier
@@ -1119,7 +1119,7 @@
 ### `L068` — `DECODE` & der `NULL = NULL`-Unterschied
 - **Lernziel**: Du erkennst den Unterschied zwischen `DECODE` und `CASE` beim Prüfen auf `NULL`. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L068`](https://chatelao.github.io/sql-schulung/#curriculum/L068) · [SQL Ref: DECODE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/DECODE.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , DECODE(comm, NULL, 'None', 0, 'Zero', 'Paid') AS comm_type
@@ -1130,7 +1130,7 @@
 !!! warning "1Z0-171 Exam Trap"
     `DECODE` wertet `NULL` gleich `NULL` als **Treffer**! Ein einfaches `CASE comm WHEN NULL THEN ...` greift dagegen **niemals** (nur `CASE WHEN comm IS NULL THEN ...` funktioniert).
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Vergleiche `DECODE` und Simple `CASE`: Ersetze `XXX` durch `DECODE`, damit für `comm = NULL` tatsächlich `'Leer'` zurückgegeben wird:
+- **Aufgabe (Ersetze `XXX`)**: Vergleiche `DECODE` und Simple `CASE`: Ersetze `XXX` durch `DECODE`, damit für `comm = NULL` tatsächlich `'Leer'` zurückgegeben wird:
   ```sql
   SELECT ename
        , XXX(comm, NULL, 'Leer', 'Vorhanden') AS decode_check

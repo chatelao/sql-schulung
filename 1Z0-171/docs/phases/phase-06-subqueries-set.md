@@ -11,7 +11,7 @@
 ### `L103` — Was ist eine Subquery? („Wer verdient mehr als `JONES`?“)
 - **Lernziel**: Du verwendest verschachtelte `SELECT`-Abfragen in `WHERE`, wenn ein Vergleichswert zuerst aus der Datenbank ermittelt werden muss. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L103`](https://chatelao.github.io/sql-schulung/#curriculum/L103) · [SQL Ref: Using Subqueries](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Using-Subqueries.html)
-- **Beispiel (Copy-Paste ausführbar — 3 Zeilen: `SCOTT 3000`, `KING 5000`, `FORD 3000`)**:
+- **Beispiel (3 Zeilen: `SCOTT 3000`, `KING 5000`, `FORD 3000`)**:
   ```sql
   SELECT ename
        , sal
@@ -19,7 +19,7 @@
    WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'JONES')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeitenden in `scott.emp`, die mehr verdienen als `JONES`:
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeitenden in `scott.emp`, die mehr verdienen als `JONES`:
   ```sql
   SELECT ename
        , sal
@@ -50,7 +50,7 @@
   HAVING MIN(sal) > (SELECT MIN(sal) FROM scott.emp WHERE deptno = 30)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige nur Abteilungen in `scott.emp`, deren Durchschnittsgehalt über dem Gesamtdurchschnitt liegt:
+- **Aufgabe (Ersetze `XXX`)**: Zeige nur Abteilungen in `scott.emp`, deren Durchschnittsgehalt über dem Gesamtdurchschnitt liegt:
   ```sql
   SELECT deptno
        , ROUND(AVG(sal), 2) AS avg_sal
@@ -81,7 +81,7 @@
    WHERE deptno = (SELECT deptno FROM scott.dept WHERE loc IN ('DALLAS', 'CHICAGO'))
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Korrigiere den `ORA-01427`-Fehler, indem du den Single-Row-Operator `=` durch einen Multi-Row-Operator (`IN`) ersetzt:
+- **Aufgabe (Ersetze `XXX`)**: Korrigiere den `ORA-01427`-Fehler, indem du den Single-Row-Operator `=` durch einen Multi-Row-Operator (`IN`) ersetzt:
   ```sql
   SELECT ename
     FROM scott.emp
@@ -101,14 +101,14 @@
 ### `L106` — Verhalten leerer Subqueries (liefert `NULL`)
 - **Lernziel**: Du sagst das Verhalten einer Subquery mit 0 Ergebniszeilen korrekt voraus. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L106`](https://chatelao.github.io/sql-schulung/#curriculum/L106)
-- **Beispiel (Copy-Paste ausführbar — innere Query liefert 0 Zeilen → `NULL`, äußere Query liefert **0 Zeilen, keinen Fehler!**)**:
+- **Beispiel (innere Query liefert 0 Zeilen → `NULL`, äußere Query liefert **0 Zeilen, keinen Fehler!**)**:
   ```sql
   SELECT ename
     FROM scott.emp
    WHERE sal > (SELECT sal FROM scott.emp WHERE ename = 'NOBODY')
   ;
   ```
-- **Selbstlern-Aufgabe**: Was passiert, wenn du bei einem `SELECT` eine Scalar Subquery in der `SELECT`-Liste verwendest, die 0 Zeilen zurückgibt (`SELECT ename, (SELECT dname FROM scott.dept WHERE deptno = 99) AS abt FROM scott.emp;`)?
+- **Aufgabe**: Was passiert, wenn du bei einem `SELECT` eine Scalar Subquery in der `SELECT`-Liste verwendest, die 0 Zeilen zurückgibt (`SELECT ename, (SELECT dname FROM scott.dept WHERE deptno = 99) AS abt FROM scott.emp;`)?
 
 ??? success "Musterlösung & Erklärung"
     **Kein Fehler!** Die leere Scalar Subquery gibt für jede Zeile einfach `NULL` zurück (`14 Zeilen` mit `abt = NULL`).
@@ -116,7 +116,7 @@
 ### `L107` — Single-Row Subquery Practice Lab
 - **Lernziel**: Du kombinierst mehrere Single-Row Subqueries in einer Abfrage. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L107`](https://chatelao.github.io/sql-schulung/#curriculum/L107)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   SELECT ename
        , job
@@ -124,7 +124,7 @@
    WHERE job = (SELECT job FROM scott.emp WHERE ename = 'SCOTT')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, die denselben `job` wie `SCOTT` haben, aber weniger verdienen als `KING` (erwartet: 2 Zeilen — `SCOTT` und `FORD`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `SCOTT.EMP`, die denselben `job` wie `SCOTT` haben, aber weniger verdienen als `KING` (erwartet: 2 Zeilen — `SCOTT` und `FORD`):
   ```sql
   SELECT ename
        , job
@@ -153,7 +153,7 @@
 ### `L108a` — Mengenzugehörigkeit mit Subquery (`IN`)
 - **Lernziel**: Du vergleichst Werte gegen eine mehrzeilige Subquery-Menge mit `IN`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L108`](https://chatelao.github.io/sql-schulung/#curriculum/L108) · [SQL Ref: IN Condition](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/IN-Condition.html)
-- **Beispiel (Copy-Paste ausführbar — alle Mitarbeiter an den Standorten `NEW YORK` oder `DALLAS`)**:
+- **Beispiel (alle Mitarbeiter an den Standorten `NEW YORK` oder `DALLAS`)**:
   ```sql
   SELECT ename
        , deptno
@@ -161,7 +161,7 @@
    WHERE deptno IN (SELECT deptno FROM scott.dept WHERE loc IN ('NEW YORK', 'DALLAS'))
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `HR.EMPLOYEES`, die in einer Abteilung arbeiten, deren `location_id = 1700` ist:
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `HR.EMPLOYEES`, die in einer Abteilung arbeiten, deren `location_id = 1700` ist:
   ```sql
   SELECT last_name
        , department_id
@@ -184,7 +184,7 @@
 - **Lernziel**: Du wendest `ANY` (`> ANY` = größer als das Minimum, `< ANY` = kleiner als das Maximum) sicher an. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L108`](https://chatelao.github.io/sql-schulung/#curriculum/L108) · [SQL Ref: Comparison Conditions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Comparison-Conditions.html)
 - **Merksatz**: `> ANY` = größer als das **Minimum**; `< ANY` = kleiner als das **Maximum**.
-- **Beispiel (Copy-Paste ausführbar — verdient mehr als *mindestens ein* Salesman, also `> 1250` → 10 Zeilen)**:
+- **Beispiel (verdient mehr als *mindestens ein* Salesman, also `> 1250` → 10 Zeilen)**:
   ```sql
   SELECT ename
        , sal
@@ -192,7 +192,7 @@
    WHERE sal > ANY (SELECT sal FROM scott.emp WHERE job = 'SALESMAN')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `scott.emp`, die *weniger* verdienen als irgendein `ANALYST` (`< 3000`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `scott.emp`, die *weniger* verdienen als irgendein `ANALYST` (`< 3000`):
   ```sql
   SELECT ename
        , sal
@@ -215,7 +215,7 @@
 - **Lernziel**: Du wendest `ALL` (`> ALL` = größer als das Maximum, `< ALL` = kleiner als das Minimum) sicher an. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L108`](https://chatelao.github.io/sql-schulung/#curriculum/L108) · [SQL Ref: Comparison Conditions](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Comparison-Conditions.html)
 - **Merksatz**: `> ALL` = größer als das **Maximum**; `< ALL` = kleiner als das **Minimum**.
-- **Beispiel (Copy-Paste ausführbar — verdient mehr als *alle* Salesmen, also `> 1600` → 5 Zeilen)**:
+- **Beispiel (verdient mehr als *alle* Salesmen, also `> 1600` → 5 Zeilen)**:
   ```sql
   SELECT ename
        , sal
@@ -223,7 +223,7 @@
    WHERE sal > ALL (SELECT sal FROM scott.emp WHERE job = 'SALESMAN')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `scott.emp`, die weniger verdienen als *jeder* Salesman (`< 1250` → `SMITH`, `ADAMS`, `JAMES`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle Mitarbeiter in `scott.emp`, die weniger verdienen als *jeder* Salesman (`< 1250` → `SMITH`, `ADAMS`, `JAMES`):
   ```sql
   SELECT ename
        , sal
@@ -259,7 +259,7 @@
    WHERE empno NOT IN (SELECT mgr FROM scott.emp WHERE mgr IS NOT NULL)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze den `NULL`-Schutz in der Subquery, um alle 8 Nicht-Manager in `scott.emp` zu erhalten:
+- **Aufgabe (Ersetze `XXX`)**: Ergänze den `NULL`-Schutz in der Subquery, um alle 8 Nicht-Manager in `scott.emp` zu erhalten:
   ```sql
   SELECT ename
     FROM scott.emp
@@ -282,14 +282,14 @@
 - **Herleitung**:
   - `x IN (7839, NULL)` ≡ `(x = 7839) OR (x = NULL)` → `TRUE OR UNKNOWN` = **`TRUE`** (für Treffer).
   - `x NOT IN (7839, NULL)` ≡ `(x <> 7839) AND (x <> NULL)` → `TRUE AND UNKNOWN` = **`UNKNOWN`** (für *alle* Zeilen → 0 Treffer!).
-- **Beispiel (Copy-Paste ausführbar — liefert `KING`, obwohl `NULL` in der Liste steht!)**:
+- **Beispiel (liefert `KING`, obwohl `NULL` in der Liste steht!)**:
   ```sql
   SELECT ename
     FROM scott.emp
    WHERE empno IN (7839, NULL)
   ;
   ```
-- **Selbstlern-Aufgabe**: Erkläre kurz: Warum funktioniert `WHERE empno IN (7839, NULL)`, während `NOT IN (7839, NULL)` scheitert?
+- **Aufgabe**: Erkläre kurz: Warum funktioniert `WHERE empno IN (7839, NULL)`, während `NOT IN (7839, NULL)` scheitert?
 
 ??? success "Musterlösung & Erklärung"
     `IN` nutzt `OR` (`= 7839 OR = NULL` → `TRUE OR UNKNOWN` = `TRUE`). `NOT IN` nutzt `AND` (`!= 7839 AND != NULL` → `TRUE AND UNKNOWN` = `UNKNOWN`).
@@ -297,7 +297,7 @@
 ### `L111`–`L112` — Multi-Row Subquery Drills (`HR.EMPLOYEES`)
 - **Lernziel**: Du wendest `< ANY`, `> ALL` und Null-sicheres `NOT IN` sicher auf `HR.EMPLOYEES` an. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L111`](https://chatelao.github.io/sql-schulung/#curriculum/L111) · [Tracker `L112`](https://chatelao.github.io/sql-schulung/#curriculum/L112)
-- **Selbstlern-Aufgaben (Ersetze `XXX`)**:
+- **Aufgaben (Ersetze `XXX`)**:
   1. (`L111`) Finde alle `HR.EMPLOYEES`, die weniger verdienen als *irgendein* `IT_PROG` (`< ANY`, erwartet: 47 Zeilen):
      ```sql
      SELECT employee_id
@@ -335,7 +335,7 @@
 ### `L113a` — Inline Views (Subqueries in `FROM`)
 - **Lernziel**: Du berechnest Vor-Aggregationen in einer Inline View in der `FROM`-Klausel und joinst sie in der Hauptabfrage. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L113`](https://chatelao.github.io/sql-schulung/#curriculum/L113)
-- **Beispiel (Copy-Paste ausführbar — 6 Zeilen)**:
+- **Beispiel (6 Zeilen)**:
   ```sql
   SELECT e.ename
        , e.sal
@@ -345,7 +345,7 @@
    WHERE e.sal > d.avg_sal
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige über eine Inline View jede Abteilung mit der Anzahl Mitarbeitender und dem Namen der Abteilung aus `scott.dept`:
+- **Aufgabe (Ersetze `XXX`)**: Zeige über eine Inline View jede Abteilung mit der Anzahl Mitarbeitender und dem Namen der Abteilung aus `scott.dept`:
   ```sql
   SELECT d.dname
        , agg.cnt
@@ -367,7 +367,7 @@
 ### `L113b` — Subquery Factoring mit `WITH` (CTE)
 - **Lernziel**: Du strukturierst komplexe Vor-Abfragen lesbar als Common Table Expression mit `WITH`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L113`](https://chatelao.github.io/sql-schulung/#curriculum/L113) · [SQL Ref: SELECT (WITH Clause)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   WITH dept_totals AS (
       SELECT deptno
@@ -380,7 +380,7 @@
    WHERE total_sal > 9000
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne mit einer `WITH`-CTE das Durchschnittsgehalt je Abteilung und filtere in der Hauptabfrage auf `avg_sal > 2000`:
+- **Aufgabe (Ersetze `XXX`)**: Berechne mit einer `WITH`-CTE das Durchschnittsgehalt je Abteilung und filtere in der Hauptabfrage auf `avg_sal > 2000`:
   ```sql
   XXX dept_avg AS (
       SELECT deptno
@@ -421,7 +421,7 @@
    WHERE (job, deptno) IN (SELECT job, deptno FROM scott.emp WHERE sal > 2900)
   ;
   ```
-- **Selbstlern-Aufgabe**: Worin unterscheidet sich `WHERE (mgr, deptno) IN (SELECT mgr, deptno FROM ...)` (Pairwise) von zwei getrennten `IN`-Prädikaten (Non-Pairwise)?
+- **Aufgabe**: Worin unterscheidet sich `WHERE (mgr, deptno) IN (SELECT mgr, deptno FROM ...)` (Pairwise) von zwei getrennten `IN`-Prädikaten (Non-Pairwise)?
 
 ??? success "Musterlösung & Erklärung"
     **Pairwise** verlangt, dass `mgr` und `deptno` aus **derselben** Subquery-Zeile stammen. **Non-Pairwise** kombiniert alle `mgr`-Werte unabhängig mit allen `deptno`-Werten (Kreuzkombinationen möglich).
@@ -429,7 +429,7 @@
 ### `L115` — Correlated Subqueries
 - **Lernziel**: Du schreibst korrelierte Subqueries, die auf Spalten der äußeren Query verweisen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L115`](https://chatelao.github.io/sql-schulung/#curriculum/L115)
-- **Beispiel (Copy-Paste ausführbar — 6 Zeilen: `ALLEN`, `JONES`, `BLAKE`, `SCOTT`, `KING`, `FORD`)**:
+- **Beispiel (6 Zeilen: `ALLEN`, `JONES`, `BLAKE`, `SCOTT`, `KING`, `FORD`)**:
   ```sql
   SELECT e.ename
        , e.sal
@@ -438,7 +438,7 @@
    WHERE e.sal > (SELECT AVG(sal) FROM scott.emp i WHERE i.deptno = e.deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Verbinde die innere Subquery mit der äußeren Zeile (`e.deptno`), um alle Mitarbeitenden über dem Durchschnitt ihrer eigenen Abteilung zu finden:
+- **Aufgabe (Ersetze `XXX`)**: Verbinde die innere Subquery mit der äußeren Zeile (`e.deptno`), um alle Mitarbeitenden über dem Durchschnitt ihrer eigenen Abteilung zu finden:
   ```sql
   SELECT e.ename
        , e.deptno
@@ -462,7 +462,7 @@
 ### `L116a` — Existenz prüfen mit `EXISTS`
 - **Lernziel**: Du prüfst mit `EXISTS (SELECT 1 FROM ...)` effizient und `NULL`-sicher, ob mindestens ein passender Datensatz existiert. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L116`](https://chatelao.github.io/sql-schulung/#curriculum/L116) · [SQL Ref: EXISTS](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/EXISTS-Condition.html)
-- **Beispiel (Copy-Paste ausführbar — alle 3 Abteilungen mit mindestens 1 Mitarbeiter: `10`, `20`, `30`)**:
+- **Beispiel (alle 3 Abteilungen mit mindestens 1 Mitarbeiter: `10`, `20`, `30`)**:
   ```sql
   SELECT d.deptno
        , d.dname
@@ -470,7 +470,7 @@
    WHERE EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde per `EXISTS` alle `SCOTT.EMP`-Mitarbeitenden, die mindestens einen direkt Unterstellten haben (die 6 Manager):
+- **Aufgabe (Ersetze `XXX`)**: Finde per `EXISTS` alle `SCOTT.EMP`-Mitarbeitenden, die mindestens einen direkt Unterstellten haben (die 6 Manager):
   ```sql
   SELECT m.empno
        , m.ename
@@ -492,7 +492,7 @@
 ### `L116b` — Fehlende Treffer sicher finden mit `NOT EXISTS`
 - **Lernziel**: Du ersetzt fehleranfälliges `NOT IN` durch die `NULL`-sichere Prüfung `NOT EXISTS`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L116`](https://chatelao.github.io/sql-schulung/#curriculum/L116) · [SQL Ref: EXISTS](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/EXISTS-Condition.html)
-- **Beispiel (Copy-Paste ausführbar — liefert 1 Zeile: `40 OPERATIONS`)**:
+- **Beispiel (liefert 1 Zeile: `40 OPERATIONS`)**:
   ```sql
   SELECT d.deptno
        , d.dname
@@ -500,7 +500,7 @@
    WHERE NOT EXISTS (SELECT 1 FROM scott.emp e WHERE e.deptno = d.deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde per `NOT EXISTS` alle 8 Nicht-Manager in `scott.emp` — ohne jede `NULL`-Falle (`KING`s `mgr IS NULL` schadet hier nicht!):
+- **Aufgabe (Ersetze `XXX`)**: Finde per `NOT EXISTS` alle 8 Nicht-Manager in `scott.emp` — ohne jede `NULL`-Falle (`KING`s `mgr IS NULL` schadet hier nicht!):
   ```sql
   SELECT m.ename
     FROM scott.emp m
@@ -524,7 +524,7 @@
 ### `L117a` — Vereinigungsmenge ohne Duplikate (`UNION`)
 - **Lernziel**: Du kombinierst Ergebnismengen vertikal mit `UNION` und weißt, dass `UNION` sortiert und Duplikate entfernt. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L117`](https://chatelao.github.io/sql-schulung/#curriculum/L117) · [SET Visualizer: UNION ↗](https://chatelao.github.io/sql-schulung/#labs/joins/UNION)
-- **Beispiel (Copy-Paste ausführbar — eindeutige Jobs aus Dept 10 und Dept 30 = 4 Zeilen)**:
+- **Beispiel (eindeutige Jobs aus Dept 10 und Dept 30 = 4 Zeilen)**:
   ```sql
   SELECT job
     FROM scott.emp
@@ -535,7 +535,7 @@
    WHERE deptno = 30
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Kombiniere alle eindeutigen `(employee_id, job_id)`-Paare aus `hr.employees` und `hr.job_history` ohne Duplikate:
+- **Aufgabe (Ersetze `XXX`)**: Kombiniere alle eindeutigen `(employee_id, job_id)`-Paare aus `hr.employees` und `hr.job_history` ohne Duplikate:
   ```sql
   SELECT employee_id
        , job_id
@@ -563,7 +563,7 @@
 ### `L117b` — Schnelle Verkettung inklusive Duplikate (`UNION ALL`)
 - **Lernziel**: Du hängst Ergebnismengen mit `UNION ALL` ohne teuren Sortier- und Deduplizier-Schritt direkt aneinander. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L117`](https://chatelao.github.io/sql-schulung/#curriculum/L117) · [SET Visualizer: UNION ALL ↗](https://chatelao.github.io/sql-schulung/#labs/joins/UNION_ALL)
-- **Beispiel (Copy-Paste ausführbar — alle 9 Job-Nennungen aus Dept 10 und Dept 30 inklusive Doppelter)**:
+- **Beispiel (alle 9 Job-Nennungen aus Dept 10 und Dept 30 inklusive Doppelter)**:
   ```sql
   SELECT job
     FROM scott.emp
@@ -574,7 +574,7 @@
    WHERE deptno = 30
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Hänge alle 107 Zeilen aus `hr.employees` und alle 10 Zeilen aus `hr.job_history` verlustfrei aneinander (`117 Zeilen`):
+- **Aufgabe (Ersetze `XXX`)**: Hänge alle 107 Zeilen aus `hr.employees` und alle 10 Zeilen aus `hr.job_history` verlustfrei aneinander (`117 Zeilen`):
   ```sql
   SELECT employee_id
        , job_id
@@ -613,7 +613,7 @@
     FROM hr.job_history
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle `job`-Bezeichnungen, die sowohl in `DEPT 10` **als auch** in `DEPT 30` vorkommen (`CLERK`, `MANAGER`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle `job`-Bezeichnungen, die sowohl in `DEPT 10` **als auch** in `DEPT 30` vorkommen (`CLERK`, `MANAGER`):
   ```sql
   SELECT job
     FROM scott.emp
@@ -641,7 +641,7 @@
 ### `L118b` — Differenzmengen bilden mit `MINUS` (`EXCEPT` in 26ai/23ai)
 - **Lernziel**: Du ermittelst mit `MINUS` (bzw. ANSI `EXCEPT`) alle Zeilen der ersten Abfrage, die in der zweiten fehlen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L118`](https://chatelao.github.io/sql-schulung/#curriculum/L118) · [SET Visualizer: MINUS ↗](https://chatelao.github.io/sql-schulung/#labs/joins/MINUS)
-- **Beispiel (Copy-Paste ausführbar — Abteilungsnummern in `SCOTT.DEPT`, die in `SCOTT.EMP` fehlen → `40`)**:
+- **Beispiel (Abteilungsnummern in `SCOTT.DEPT`, die in `SCOTT.EMP` fehlen → `40`)**:
   ```sql
   SELECT deptno
     FROM scott.dept
@@ -650,7 +650,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Finde alle `job`-Bezeichnungen, die in `DEPT 10` vorkommen, aber **nicht** in `DEPT 30` (`PRESIDENT`):
+- **Aufgabe (Ersetze `XXX`)**: Finde alle `job`-Bezeichnungen, die in `DEPT 10` vorkommen, aber **nicht** in `DEPT 30` (`PRESIDENT`):
   ```sql
   SELECT job
     FROM scott.emp
@@ -682,7 +682,7 @@
   1. Gleiche **Spaltenanzahl** in jedem `SELECT` (fehlende Spalten über `TO_CHAR(NULL)`, `TO_NUMBER(NULL)` ergänzen).
   2. Kompatible **Datentyp-Gruppen** je Spaltenposition.
   3. Spaltenüberschriften stammen vom **1. `SELECT`**; `ORDER BY` darf **nur einmal ganz am Ende** stehen (`ORA-00933` sonst).
-- **Beispiel (Dummy Column `TO_CHAR(NULL)` + abschließendes `ORDER BY` — Copy-Paste ausführbar)**:
+- **Beispiel (Dummy Column `TO_CHAR(NULL)` + abschließendes `ORDER BY`)**:
   ```sql
   SELECT ename AS name_or_dept
        , job AS role_info
@@ -696,7 +696,7 @@
    ORDER BY name_or_dept
   ;
   ```
-- **Selbstlern-Aufgabe**: Wo darf `ORDER BY` bei einer Compound Query stehen und welche Spaltennamen gelten?
+- **Aufgabe**: Wo darf `ORDER BY` bei einer Compound Query stehen und welche Spaltennamen gelten?
 
 ??? success "Musterlösung & Erklärung"
     `ORDER BY` darf **nur ganz am Ende** nach der letzten Query stehen; es gelten ausschließlich die Spaltennamen/Aliase der **ersten** `SELECT`-Liste.
@@ -704,14 +704,14 @@
 ### `L120` — Compound Query Lab (`HR.EMPLOYEES` + `HR.JOB_HISTORY`)
 - **Lernziel**: Du kombinierst reale Historien- und Stammdaten mit `UNION ALL` und `MINUS`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L120`](https://chatelao.github.io/sql-schulung/#curriculum/L120)
-- **Beispiel (Copy-Paste ausführbar — zeigt `employee_id` mit Job-Historie)**:
+- **Beispiel (zeigt `employee_id` mit Job-Historie)**:
   ```sql
   SELECT employee_id
     FROM hr.job_history
    ORDER BY employee_id
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Liste alle `employee_id` aus `HR.EMPLOYEES` auf, die **keinen** Eintrag in `HR.JOB_HISTORY` haben (`MINUS`, erwartet: 100 Zeilen), sortiert nach `employee_id`:
+- **Aufgabe (Ersetze `XXX`)**: Liste alle `employee_id` aus `HR.EMPLOYEES` auf, die **keinen** Eintrag in `HR.JOB_HISTORY` haben (`MINUS`, erwartet: 100 Zeilen), sortiert nach `employee_id`:
   ```sql
   SELECT employee_id
     FROM hr.employees
@@ -741,7 +741,7 @@
 - **Lernziel**: Du erreichst erstmals die Bestehensgrenze von **65 %**! *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L121`](https://chatelao.github.io/sql-schulung/#curriculum/L121) · [Checkpoint `CP-3` starten ↗](https://chatelao.github.io/sql-schulung/#checkpoints/CP-3)
 - **Erwartetes Niveau**: **65–72 %** gesamt.
-- **Selbstlern-Aufgabe:** Absolviere [CP-3 im Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-3) (22 Fragen + Part B + Part C).
+- **Aufgabe:** Absolviere [CP-3 im Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-3) (22 Fragen + Part B + Part C).
 
 ??? success "Musterlösung & Erklärung"
     Meilenstein nach Phase 6: Erstmaliges Überschreiten der **65–72-%**-Prüfungsschwelle.
@@ -749,7 +749,7 @@
 ### `L122` — Fortschrittsvergleich & Reflexion (`CP-3` vs. `CP-0..2`)
 - **Lernziel**: Du prüfst deine Wachstumskurve auf GitHub Pages und dokumentierst den Fokus für DML/DDL (Phasen 7–8). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L122`](https://chatelao.github.io/sql-schulung/#curriculum/L122) · [`CP-3` Reflexion](https://chatelao.github.io/sql-schulung/#checkpoints/CP-3)
-- **Selbstlern-Aufgabe:** Prüfe nach `CP-3`, ob Joins (`Domain 4`) und Subqueries (`Domain 5`) über 65 % liegen; falls nicht, wiederhole `L096` und `L109`.
+- **Aufgabe:** Prüfe nach `CP-3`, ob Joins (`Domain 4`) und Subqueries (`Domain 5`) über 65 % liegen; falls nicht, wiederhole `L096` und `L109`.
 
 ??? success "Musterlösung & Erklärung"
     Notiere die 2 wichtigsten Erkenntnisse im Reflexions-Log und exportiere ein Backup (`.json`).

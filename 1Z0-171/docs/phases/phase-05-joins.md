@@ -11,7 +11,7 @@
 ### `L083` — Warum Joins existieren & Row-Matching-Intuition
 - **Lernziel**: Du verstehst visuell, wie jede Zeile der linken Tabelle über einen Schlüsselwert ihre passende(n) Zeile(n) in der rechten Tabelle findet. *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L083`](https://chatelao.github.io/sql-schulung/#curriculum/L083) · [Join Visualizer öffnen ↗](https://chatelao.github.io/sql-schulung/#labs/joins/INNER)
-- **Beispiel (Copy-Paste ausführbar — Mitarbeitername mit Abteilungsnamen aus `DEPT` kombiniert = 14 Zeilen)**:
+- **Beispiel (Mitarbeitername mit Abteilungsnamen aus `DEPT` kombiniert = 14 Zeilen)**:
   ```sql
   SELECT e.ename
        , e.deptno
@@ -20,7 +20,7 @@
     JOIN scott.dept d ON e.deptno = d.deptno
   ;
   ```
-- **Selbstlern-Aufgabe:** Wie viele Spalten und wie viele Zeilen entstehen theoretisch, wenn `SCOTT.EMP` (14×8) und `SCOTT.DEPT` (4×3) gejoint werden — einmal ohne Join-Bedingung (`CROSS JOIN`) und einmal über `e.deptno = d.deptno`?
+- **Aufgabe:** Wie viele Spalten und wie viele Zeilen entstehen theoretisch, wenn `SCOTT.EMP` (14×8) und `SCOTT.DEPT` (4×3) gejoint werden — einmal ohne Join-Bedingung (`CROSS JOIN`) und einmal über `e.deptno = d.deptno`?
 
 ??? success "Musterlösung & Erklärung"
     `8 + 3 = 11` Spalten; ohne Join-Bedingung `14 × 4 = 56` Zeilen (`CROSS JOIN`), mit `e.deptno = d.deptno` genau **14 Zeilen**.
@@ -28,7 +28,7 @@
 ### `L084` — Cartesian Products (`CROSS JOIN`)
 - **Lernziel**: Du erkennst, wann ein Kreuzprodukt (`N × M` Zeilen) entsteht und wie du es mit `CROSS JOIN` explizit schreibst. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L084`](https://chatelao.github.io/sql-schulung/#curriculum/L084) · [Join Visualizer: CROSS ↗](https://chatelao.github.io/sql-schulung/#labs/joins/CROSS)
-- **Beispiel (Copy-Paste ausführbar — liefert `14 × 4 = 56` Zeilen)**:
+- **Beispiel (liefert `14 × 4 = 56` Zeilen)**:
   ```sql
   SELECT e.ename
        , d.dname
@@ -36,7 +36,7 @@
    CROSS JOIN scott.dept d
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Erzeuge explizit das kartesische Produkt aus `scott.emp` und `scott.salgrade` (`14 × 5 = 70` Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Erzeuge explizit das kartesische Produkt aus `scott.emp` und `scott.salgrade` (`14 × 5 = 70` Zeilen):
   ```sql
   SELECT e.ename
        , s.grade
@@ -58,7 +58,7 @@
 ### `L085` — Mehrdeutige Spalten auflösen (`ORA-00918`)
 - **Lernziel**: Du qualifizierst gleichnamige Spalten konsequent mit Table Aliases. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L085`](https://chatelao.github.io/sql-schulung/#curriculum/L085)
-- **Beispiel (`ORA-00918` provozieren — Copy-Paste ausführbar)**:
+- **Beispiel (`ORA-00918` provozieren)**:
   ```sql
   SELECT ename
        , deptno
@@ -68,7 +68,7 @@
   ;
   ```
   Wirft **`ORA-00918: column ambiguously defined`**, weil `deptno` in beiden Tabellen existiert.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Löse die Mehrdeutigkeit auf, indem du `deptno` mit dem Tabellen-Alias `e.` qualifizierst:
+- **Aufgabe (Ersetze `XXX`)**: Löse die Mehrdeutigkeit auf, indem du `deptno` mit dem Tabellen-Alias `e.` qualifizierst:
   ```sql
   SELECT e.ename
        , XXX.deptno
@@ -96,7 +96,7 @@
 ### `L086` — Standard `INNER JOIN ... ON`
 - **Lernziel**: Du verknüpfst zwei Tabellen über `INNER JOIN ... ON` und weißt, dass ungematchte Zeilen wegfallen. *(Bloom: Analysieren)*
 - **Studio-Link**: [Tracker `L086`](https://chatelao.github.io/sql-schulung/#curriculum/L086)
-- **Beispiel (Copy-Paste ausführbar — 14 Zeilen, `DEPT 40` fehlt!)**:
+- **Beispiel (14 Zeilen, `DEPT 40` fehlt!)**:
   ```sql
   SELECT e.empno
        , e.ename
@@ -107,7 +107,7 @@
    INNER JOIN scott.dept d ON e.deptno = d.deptno
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Verbinde `scott.emp` und `scott.dept` per `INNER JOIN`, inklusive Abteilungsstandort `loc`:
+- **Aufgabe (Ersetze `XXX`)**: Verbinde `scott.emp` und `scott.dept` per `INNER JOIN`, inklusive Abteilungsstandort `loc`:
   ```sql
   SELECT e.ename
        , d.dname
@@ -131,7 +131,7 @@
 ### `L087` — Drei oder mehr Tabellen joinen (`HR`)
 - **Lernziel**: Du verkettest 3–4 Tabellen über `JOIN ... ON` entlang des ERD. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L087`](https://chatelao.github.io/sql-schulung/#curriculum/L087)
-- **Beispiel (Copy-Paste ausführbar — 106 Zeilen; Kimberely Grant fehlt wegen `department_id IS NULL`)**:
+- **Beispiel (106 Zeilen; Kimberely Grant fehlt wegen `department_id IS NULL`)**:
   ```sql
   SELECT e.last_name
        , d.department_name
@@ -143,7 +143,7 @@
     JOIN hr.countries c ON l.country_id = c.country_id
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze in derselben Kette den Join auf `hr.regions r`, um zusätzlich den Regionsnamen (`Europe`, `Americas`, ...) anzuzeigen:
+- **Aufgabe (Ersetze `XXX`)**: Ergänze in derselben Kette den Join auf `hr.regions r`, um zusätzlich den Regionsnamen (`Europe`, `Americas`, ...) anzuzeigen:
   ```sql
   SELECT e.last_name
        , c.country_name
@@ -173,7 +173,7 @@
 ### `L088` — `WHERE` & `GROUP BY` mit Joins kombinieren
 - **Lernziel**: Du filterst und aggregierst über gejointe Tabellen hinweg. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L088`](https://chatelao.github.io/sql-schulung/#curriculum/L088)
-- **Beispiel (Copy-Paste ausführbar — Mitarbeiterzahl je `d.dname`)**:
+- **Beispiel (Mitarbeiterzahl je `d.dname`)**:
   ```sql
   SELECT d.dname
        , COUNT(*) AS cnt
@@ -182,7 +182,7 @@
    GROUP BY d.dname
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne je `d.dname` und `d.loc` in `SCOTT` die Mitarbeiteranzahl und Gehaltssumme nur für Mitarbeiter mit `e.sal >= 1000` (erwartet: 3 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Berechne je `d.dname` und `d.loc` in `SCOTT` die Mitarbeiteranzahl und Gehaltssumme nur für Mitarbeiter mit `e.sal >= 1000` (erwartet: 3 Zeilen):
   ```sql
   SELECT d.dname
        , d.loc
@@ -231,7 +231,7 @@
   NATURAL JOIN hr.departments
   ;
   ```
-- **Selbstlern-Aufgabe:** Welche versteckte Gefahr birgt `SELECT * FROM hr.employees NATURAL JOIN hr.departments;` — und warum verschwinden dort 75 Mitarbeitende?
+- **Aufgabe:** Welche versteckte Gefahr birgt `SELECT * FROM hr.employees NATURAL JOIN hr.departments;` — und warum verschwinden dort 75 Mitarbeitende?
 
 ??? success "Musterlösung & Erklärung"
     `NATURAL JOIN` joint automatisch über **alle** gleichnamigen Spalten — hier sowohl `department_id` als auch `manager_id`! Dadurch werden nur Mitarbeitende gezeigt, deren direkter Vorgesetzter zugleich Leiter der Abteilung ist (**32 statt 106 Zeilen**).
@@ -239,7 +239,7 @@
 ### `L090` — `JOIN ... USING (col)`
 - **Lernziel**: Du verknüpfst explizit benannte gleichnamige Spalten mit `USING`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L090`](https://chatelao.github.io/sql-schulung/#curriculum/L090)
-- **Beispiel (Copy-Paste ausführbar — 14 Zeilen)**:
+- **Beispiel (14 Zeilen)**:
   ```sql
   SELECT e.ename
        , deptno
@@ -248,7 +248,7 @@
     JOIN scott.dept d USING (deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Verbinde `hr.employees` und `hr.departments` kontrolliert über `USING (department_id)` (106 Zeilen statt 32 bei `NATURAL JOIN`!):
+- **Aufgabe (Ersetze `XXX`)**: Verbinde `hr.employees` und `hr.departments` kontrolliert über `USING (department_id)` (106 Zeilen statt 32 bei `NATURAL JOIN`!):
   ```sql
   SELECT e.last_name
        , department_id
@@ -284,7 +284,7 @@
     JOIN scott.dept d USING (deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Korrigiere den `ORA-25154`-Fehler, indem du die Join-Spalte `deptno` **ohne** Qualifier schreibst:
+- **Aufgabe (Ersetze `XXX`)**: Korrigiere den `ORA-25154`-Fehler, indem du die Join-Spalte `deptno` **ohne** Qualifier schreibst:
   ```sql
   SELECT e.ename
        , XXX
@@ -313,7 +313,7 @@
 | `JOIN ... USING (c)` | Explizit benannte Spalte `c` | **Nein** (`ORA-25154`) | Nein |
 | `NATURAL JOIN` | *Alle* gleichnamigen Spalten | **Nein** (`ORA-25155`) | Nein |
 
-- **Beispiel (`JOIN ... ON` für ungleiche Spaltennamen — Copy-Paste ausführbar)**:
+- **Beispiel (`JOIN ... ON` für ungleiche Spaltennamen)**:
   ```sql
   SELECT e.ename
        , d.dname
@@ -321,7 +321,7 @@
     JOIN scott.dept d ON e.deptno = d.deptno
   ;
   ```
-- **Selbstlern-Aufgabe**: Wann musst du zwingend `JOIN ... ON` statt `USING` oder `NATURAL JOIN` verwenden?
+- **Aufgabe**: Wann musst du zwingend `JOIN ... ON` statt `USING` oder `NATURAL JOIN` verwenden?
 
 ??? success "Musterlösung & Erklärung"
     Immer dann, wenn die Join-Spalten **unterschiedlich heißen** (z. B. `e.mgr = m.empno`), bei **Non-Equijoins** (`BETWEEN`), oder wenn man mehrere gleichnamige Spalten kontrolliert auseinanderhalten will.
@@ -333,7 +333,7 @@
 ### `L093` — `LEFT OUTER JOIN` (`HR` Unassigned Employees)
 - **Lernziel**: Du bewahrst alle Zeilen der linken Tabelle, auch ohne Treffer rechts. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L093`](https://chatelao.github.io/sql-schulung/#curriculum/L093) · [Join Visualizer: LEFT ↗](https://chatelao.github.io/sql-schulung/#labs/joins/LEFT)
-- **Beispiel (Copy-Paste ausführbar — alle 14 Employees inkl. Zuordnung)**:
+- **Beispiel (alle 14 Employees inkl. Zuordnung)**:
   ```sql
   SELECT e.ename
        , d.dname
@@ -341,7 +341,7 @@
     LEFT OUTER JOIN scott.dept d ON e.deptno = d.deptno
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige alle 107 `hr.employees` inklusive `Kimberely Grant` (ohne Abteilung):
+- **Aufgabe (Ersetze `XXX`)**: Zeige alle 107 `hr.employees` inklusive `Kimberely Grant` (ohne Abteilung):
   ```sql
   SELECT e.last_name
        , d.department_name
@@ -363,7 +363,7 @@
 ### `L094` — `RIGHT OUTER JOIN` (`SCOTT.DEPT` #40 `OPERATIONS` erhalten)
 - **Lernziel**: Du bewahrst alle Zeilen der rechten Tabelle. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L094`](https://chatelao.github.io/sql-schulung/#curriculum/L094) · [Join Visualizer: RIGHT ↗](https://chatelao.github.io/sql-schulung/#labs/joins/RIGHT)
-- **Beispiel (Copy-Paste ausführbar — 15 Zeilen: 14 Employees + `40 OPERATIONS`)**:
+- **Beispiel (15 Zeilen: 14 Employees + `40 OPERATIONS`)**:
   ```sql
   SELECT e.ename
        , d.deptno
@@ -372,7 +372,7 @@
    RIGHT OUTER JOIN scott.dept d ON e.deptno = d.deptno
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Zeige alle 27 Abteilungen aus `hr.departments` inklusive der Abteilungen ohne Mitarbeitende über `RIGHT OUTER JOIN`:
+- **Aufgabe (Ersetze `XXX`)**: Zeige alle 27 Abteilungen aus `hr.departments` inklusive der Abteilungen ohne Mitarbeitende über `RIGHT OUTER JOIN`:
   ```sql
   SELECT d.department_name
        , e.last_name
@@ -394,7 +394,7 @@
 ### `L095` — `FULL OUTER JOIN`
 - **Lernziel**: Du bewahrst ungematchte Zeilen von **beiden** Seiten. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L095`](https://chatelao.github.io/sql-schulung/#curriculum/L095) · [Join Visualizer: FULL ↗](https://chatelao.github.io/sql-schulung/#labs/joins/FULL)
-- **Beispiel (Copy-Paste ausführbar — bewahrt sowohl `Kimberely Grant` als auch alle leeren `HR`-Abteilungen)**:
+- **Beispiel (bewahrt sowohl `Kimberely Grant` als auch alle leeren `HR`-Abteilungen)**:
   ```sql
   SELECT e.last_name
        , d.department_name
@@ -402,7 +402,7 @@
     FULL OUTER JOIN hr.departments d ON e.department_id = d.department_id
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze das Join-Schlüsselwort für einen vollständigen zweiseitigen Outer Join zwischen `scott.emp` und `scott.dept`:
+- **Aufgabe (Ersetze `XXX`)**: Ergänze das Join-Schlüsselwort für einen vollständigen zweiseitigen Outer Join zwischen `scott.emp` und `scott.dept`:
   ```sql
   SELECT e.ename
        , d.dname
@@ -432,7 +432,7 @@
     LEFT JOIN scott.emp e ON d.deptno = e.deptno AND e.job = 'CLERK'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze den Filter `e.job = 'SALESMAN'` an die richtige Stelle in der `ON`-Klausel (nicht `WHERE`!), damit alle 4 Abteilungen inklusive `40 OPERATIONS` erhalten bleiben:
+- **Aufgabe (Ersetze `XXX`)**: Setze den Filter `e.job = 'SALESMAN'` an die richtige Stelle in der `ON`-Klausel (nicht `WHERE`!), damit alle 4 Abteilungen inklusive `40 OPERATIONS` erhalten bleiben:
   ```sql
   SELECT d.dname
        , e.ename
@@ -458,7 +458,7 @@
 ### `L097` — Self-Join (`EMP` → `MGR`)
 - **Lernziel**: Du verknüpfst eine Tabelle mit sich selbst über zwei verschiedene Table Aliases. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L097`](https://chatelao.github.io/sql-schulung/#curriculum/L097) · [Join Visualizer: SELF ↗](https://chatelao.github.io/sql-schulung/#labs/joins/SELF)
-- **Beispiel (Copy-Paste ausführbar — 14 Zeilen: `KING` hat `manager = NULL`)**:
+- **Beispiel (14 Zeilen: `KING` hat `manager = NULL`)**:
   ```sql
   SELECT e.ename AS employee
        , m.ename AS manager
@@ -466,7 +466,7 @@
     LEFT JOIN scott.emp m ON e.mgr = m.empno
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib jeden Mitarbeiter aus `scott.emp` mit seinem Vorgesetzten (inkl. `KING` als `'TOP'`) aus:
+- **Aufgabe (Ersetze `XXX`)**: Gib jeden Mitarbeiter aus `scott.emp` mit seinem Vorgesetzten (inkl. `KING` als `'TOP'`) aus:
   ```sql
   SELECT e.ename AS mitarbeiter
        , NVL(m.ename, 'TOP') AS chef
@@ -488,7 +488,7 @@
 ### `L098` — Non-Equijoin (`SCOTT.EMP` + `SCOTT.SALGRADE`)
 - **Lernziel**: Du joinst Tabellen über Wertebereiche (`BETWEEN`, `<`, `>`) statt `=`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L098`](https://chatelao.github.io/sql-schulung/#curriculum/L098) · [Join Visualizer: NONEQUI ↗](https://chatelao.github.io/sql-schulung/#labs/joins/NONEQUI)
-- **Beispiel (Copy-Paste ausführbar — 14 Zeilen)**:
+- **Beispiel (14 Zeilen)**:
   ```sql
   SELECT e.ename
        , e.sal
@@ -497,7 +497,7 @@
     JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ordne jedem Mitarbeiter in `scott.emp` seine Gehaltsstufe aus `scott.salgrade` zu:
+- **Aufgabe (Ersetze `XXX`)**: Ordne jedem Mitarbeiter in `scott.emp` seine Gehaltsstufe aus `scott.salgrade` zu:
   ```sql
   SELECT e.ename
        , e.sal
@@ -522,7 +522,7 @@
 - **Lernziel**: Du liest die ältere Oracle-`(+)`-Syntax sicher und übersetzt sie in ANSI-Outer-Joins. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L099`](https://chatelao.github.io/sql-schulung/#curriculum/L099)
 - **Merkregel**: Das `(+)` steht immer auf der **optionalen/fehlenden** Seite (`WHERE e.deptno(+) = d.deptno` → alle `DEPT`-Zeilen bleiben erhalten = `RIGHT OUTER JOIN`). Ein `FULL OUTER JOIN` ist mit `(+)` **nicht** direkt möglich.
-- **Beispiel (Legacy Oracle-Syntax — Copy-Paste ausführbar)**:
+- **Beispiel (Legacy Oracle-Syntax)**:
   ```sql
   SELECT e.ename
        , d.dname
@@ -531,7 +531,7 @@
    WHERE e.deptno = d.deptno(+)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Übersetze das Beispiel in moderne ANSI-Syntax (`LEFT OUTER JOIN`):
+- **Aufgabe (Ersetze `XXX`)**: Übersetze das Beispiel in moderne ANSI-Syntax (`LEFT OUTER JOIN`):
   ```sql
   SELECT e.ename
        , d.dname
@@ -553,7 +553,7 @@
 ### `L100` — Multi-Way Join aus `EMP`, `DEPT`, `MGR` & `SALGRADE`
 - **Lernziel**: Du kombinierst Equi-Join, Self-Join und Non-Equijoin in einer einzigen Query. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L100`](https://chatelao.github.io/sql-schulung/#curriculum/L100)
-- **Beispiel (Copy-Paste ausführbar — kombiniert `EMP`, `DEPT` und `SALGRADE`)**:
+- **Beispiel (kombiniert `EMP`, `DEPT` und `SALGRADE`)**:
   ```sql
   SELECT e.ename
        , d.dname
@@ -563,7 +563,7 @@
     JOIN scott.salgrade s ON e.sal BETWEEN s.losal AND s.hisal
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze zusätzlich den Self-Join auf den Vorgesetzten (`LEFT JOIN`), sodass auch `KING` erhalten bleibt (14 Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Ergänze zusätzlich den Self-Join auf den Vorgesetzten (`LEFT JOIN`), sodass auch `KING` erhalten bleibt (14 Zeilen):
   ```sql
   SELECT e.ename
        , d.dname
@@ -598,7 +598,7 @@
 ### `L101`–`L102` — Multi-Table Reporting Lab (`SCOTT` & `HR`)
 - **Lernziel**: Du erstellst vollständige Fachberichte mit Joins, Aggregation und Outer-Join-Vollständigkeit. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L101`](https://chatelao.github.io/sql-schulung/#curriculum/L101) · [Tracker `L102`](https://chatelao.github.io/sql-schulung/#curriculum/L102)
-- **Selbstlern-Aufgaben (Ersetze `XXX`)**:
+- **Aufgaben (Ersetze `XXX`)**:
   1. (`L101`) Liste **alle 4** `SCOTT.DEPT`-Abteilungen mit Mitarbeiteranzahl (inkl. `OPERATIONS = 0`) und Durchschnittsgehalt auf:
      ```sql
      SELECT d.dname

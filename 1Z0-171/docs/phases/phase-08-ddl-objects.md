@@ -18,7 +18,7 @@
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Welche zwei Aussagen über Oracle-Objektnamen und `VARCHAR2` vs. `CHAR` sind richtig?
+- **Aufgabe:** Welche zwei Aussagen über Oracle-Objektnamen und `VARCHAR2` vs. `CHAR` sind richtig?
 
 ??? success "Musterlösung & Erklärung"
     1. Standard-Bezeichner beginnen mit einem Buchstaben und sind (ab 12.2+) bis **128 Bytes** lang.
@@ -37,7 +37,7 @@
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um für `erstellt_am` den Standardwert `SYSDATE` festzulegen:
+- **Aufgabe:** Ersetze `XXX`, um für `erstellt_am` den Standardwert `SYSDATE` festzulegen:
 ```sql
 CREATE TABLE projekte (
     id          NUMBER(6)
@@ -72,7 +72,7 @@ CREATE TABLE projekte (
 !!! warning "1Z0-171 Exam Trap"
     `CTAS` kopiert Spaltennamen, Datentypen, Zeilen und **nur explizite `NOT NULL`-Constraints**. Es kopiert **keine** `PRIMARY KEY`-, `FOREIGN KEY`-, `UNIQUE`-, `CHECK`- oder `DEFAULT`-Definitionen!
 
-- **Selbstlern-Aufgabe:** Welche Constraints übernimmt `CREATE TABLE emp_copy AS SELECT * FROM hr.employees;` **nicht**?
+- **Aufgabe:** Welche Constraints übernimmt `CREATE TABLE emp_copy AS SELECT * FROM hr.employees;` **nicht**?
 
 ??? success "Musterlösung & Erklärung"
     `CTAS` übernimmt **nur `NOT NULL`**-Constraints (und Datentypen), aber **keine** `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE` oder `CHECK` Constraints!
@@ -87,7 +87,7 @@ CREATE TABLE projekte (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um der Tabelle `projekte` die Spalte `budget NUMBER(10, 2)` hinzuzufügen:
+- **Aufgabe:** Ersetze `XXX`, um der Tabelle `projekte` die Spalte `budget NUMBER(10, 2)` hinzuzufügen:
 ```sql
 ALTER TABLE projekte XXX (
     budget NUMBER(10, 2)
@@ -112,7 +112,7 @@ ALTER TABLE projekte XXX (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um in `projekte` die Spalte `name` auf `VARCHAR2(100)` zu vergrößern:
+- **Aufgabe:** Ersetze `XXX`, um in `projekte` die Spalte `name` auf `VARCHAR2(100)` zu vergrößern:
 ```sql
 ALTER TABLE projekte XXX (
     name VARCHAR2(100)
@@ -134,7 +134,7 @@ ALTER TABLE projekte XXX (
   ALTER TABLE projects RENAME COLUMN budget TO max_budget;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um in `projekte` die Spalte `budget` in `max_budget` umzubenennen:
+- **Aufgabe:** Ersetze `XXX`, um in `projekte` die Spalte `budget` in `max_budget` umzubenennen:
 ```sql
 ALTER TABLE projekte XXX COLUMN budget TO max_budget;
 ```
@@ -152,7 +152,7 @@ ALTER TABLE projekte XXX COLUMN budget TO max_budget;
   ALTER TABLE projects DROP COLUMN max_budget;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die Spalte `max_budget` aus `projekte` zu löschen:
+- **Aufgabe:** Ersetze `XXX`, um die Spalte `max_budget` aus `projekte` zu löschen:
 ```sql
 ALTER TABLE projekte XXX COLUMN max_budget;
 ```
@@ -170,7 +170,7 @@ ALTER TABLE projekte XXX COLUMN max_budget;
   ALTER TABLE projects SET UNUSED (start_date);
   ```
 
-- **Selbstlern-Aufgabe:** Warum nutzt man auf grossen Produktivtabellen `ALTER TABLE ... SET UNUSED (col)` statt sofort `DROP COLUMN`?
+- **Aufgabe:** Warum nutzt man auf grossen Produktivtabellen `ALTER TABLE ... SET UNUSED (col)` statt sofort `DROP COLUMN`?
 
 ??? success "Musterlösung & Erklärung"
     `SET UNUSED` markiert die Spalte logisch sofort als entfernt (ohne teure I/O-Sperre). Einmal als `UNUSED` markiert, kann sie jedoch nicht wiederhergestellt werden.
@@ -183,7 +183,7 @@ ALTER TABLE projekte XXX COLUMN max_budget;
   ALTER TABLE projects DROP UNUSED COLUMNS;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um alle als unbenutzt markierten Spalten in `projekte` physisch zu entfernen:
+- **Aufgabe:** Ersetze `XXX`, um alle als unbenutzt markierten Spalten in `projekte` physisch zu entfernen:
 ```sql
 ALTER TABLE projekte XXX UNUSED COLUMNS;
 ```
@@ -208,7 +208,7 @@ ALTER TABLE projekte XXX UNUSED COLUMNS;
 | `TRUNCATE TABLE t;` | DDL | Nein (Auto-Commit) | **Ja** (setzt HWM zurück) |
 | `DROP TABLE t PURGE;` | DDL | Nein (umgeht Recycle Bin) | Nein |
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `emp_copy` sofort per DDL zu leeren, und vergleiche das Rollback-Verhalten mit `DELETE FROM emp_copy`:
+- **Aufgabe:** Ersetze `XXX`, um `emp_copy` sofort per DDL zu leeren, und vergleiche das Rollback-Verhalten mit `DELETE FROM emp_copy`:
 ```sql
 XXX TABLE emp_copy;
 ```
@@ -227,7 +227,7 @@ XXX TABLE emp_copy;
   DROP TABLE emp_copy PURGE;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die Tabelle `projekte` endgültig ohne Recycle Bin zu löschen:
+- **Aufgabe:** Ersetze `XXX`, um die Tabelle `projekte` endgültig ohne Recycle Bin zu löschen:
 ```sql
 DROP TABLE projekte XXX;
 ```
@@ -253,7 +253,7 @@ DROP TABLE projekte XXX;
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `titel` in der Tabelle `kurse_nn` zum Pflichtfeld zu machen:
+- **Aufgabe:** Ersetze `XXX`, um `titel` in der Tabelle `kurse_nn` zum Pflichtfeld zu machen:
 ```sql
 CREATE TABLE kurse_nn (
     kurs_id NUMBER(6)
@@ -281,7 +281,7 @@ CREATE TABLE kurse_nn (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `code` eindeutig zu machen, und überlege: Wie viele `NULL`-Werte darf eine `UNIQUE`-Spalte in Oracle enthalten?
+- **Aufgabe:** Ersetze `XXX`, um `code` eindeutig zu machen, und überlege: Wie viele `NULL`-Werte darf eine `UNIQUE`-Spalte in Oracle enthalten?
 ```sql
 CREATE TABLE gutscheine (
     id   NUMBER(6)
@@ -310,7 +310,7 @@ CREATE TABLE gutscheine (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um `abteilung_id` als Primärschlüssel zu definieren:
+- **Aufgabe:** Ersetze `XXX`, um `abteilung_id` als Primärschlüssel zu definieren:
 ```sql
 CREATE TABLE abteilungen_pk (
     abteilung_id NUMBER(4) CONSTRAINT pk_abteilungen XXX
@@ -338,7 +338,7 @@ CREATE TABLE abteilungen_pk (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze beide `XXX`, um einen Foreign Key auf `kunden_pk(kunden_id)` anzulegen, der beim Löschen des Kunden das Feld auf `NULL` setzt:
+- **Aufgabe:** Ersetze beide `XXX`, um einen Foreign Key auf `kunden_pk(kunden_id)` anzulegen, der beim Löschen des Kunden das Feld auf `NULL` setzt:
 ```sql
 CREATE TABLE kontakte_fk (
     kontakt_id NUMBER(6) CONSTRAINT pk_kontakte PRIMARY KEY
@@ -370,7 +370,7 @@ CREATE TABLE kontakte_fk (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Wann **musst** du ein Constraint Out-of-Line (auf Tabellenebene) definieren statt Inline?
+- **Aufgabe:** Wann **musst** du ein Constraint Out-of-Line (auf Tabellenebene) definieren statt Inline?
 
 ??? success "Musterlösung & Erklärung"
     Immer bei **zusammengesetzten Constraints** über mehrere Spalten (z. B. `PRIMARY KEY (order_id, line_id)` oder `CHECK (end_date >= start_date)`).
@@ -387,7 +387,7 @@ CREATE TABLE kontakte_fk (
   );
   ```
 
-- **Selbstlern-Aufgabe:** Warum scheitert `CHECK (hiredate <= SYSDATE)` beim `CREATE TABLE`?
+- **Aufgabe:** Warum scheitert `CHECK (hiredate <= SYSDATE)` beim `CREATE TABLE`?
 
 ??? success "Musterlösung & Erklärung"
     `ORA-02436`: Funktionen wie `SYSDATE`, `USER` oder Subqueries sind in `CHECK`-Constraints verboten, weil ihr Ergebnis nicht deterministisch von der Zeile allein abhängt.
@@ -404,7 +404,7 @@ CREATE TABLE kontakte_fk (
   ```
   Doppelte IDs werden durch `INITIALLY DEFERRED` erst beim `COMMIT` geprüft (nicht sofort beim `INSERT`)!
 
-- **Selbstlern-Aufgabe:** Was bewirkt `ALTER TABLE my_emp ENABLE NOVALIDATE CONSTRAINT chk_sal;`?
+- **Aufgabe:** Was bewirkt `ALTER TABLE my_emp ENABLE NOVALIDATE CONSTRAINT chk_sal;`?
 
 ??? success "Musterlösung & Erklärung"
     Bestehende (ggf. fehlerhafte) Altdaten werden **nicht** geprüft, aber alle **neuen** `INSERT`/`UPDATE`-Operationen müssen das Constraint erfüllen.
@@ -412,7 +412,7 @@ CREATE TABLE kontakte_fk (
 ### `L150` — `DROP TABLE ... CASCADE CONSTRAINTS` & Schema-Build-Lab
 - **Lernziel**: Du baust verknüpfte Tabellen inklusive Constraints auf und räumst Parent Tables sauber ab. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L150`](https://chatelao.github.io/sql-schulung/#curriculum/L150)
-- **Selbstlern-Aufgabe**: Erstelle `lab_depts (deptno PK, dname NOT NULL UNIQUE)` und `lab_staff (empno PK, deptno FK ON DELETE SET NULL, sal CHECK (sal > 0))`. Füge 1 Dept + 1 Staff ein, lösche das Dept und prüfe, dass `lab_staff.deptno` zu `NULL` wird. Räume mit `DROP TABLE lab_depts CASCADE CONSTRAINTS PURGE;` auf.
+- **Aufgabe**: Erstelle `lab_depts (deptno PK, dname NOT NULL UNIQUE)` und `lab_staff (empno PK, deptno FK ON DELETE SET NULL, sal CHECK (sal > 0))`. Füge 1 Dept + 1 Staff ein, lösche das Dept und prüfe, dass `lab_staff.deptno` zu `NULL` wird. Räume mit `DROP TABLE lab_depts CASCADE CONSTRAINTS PURGE;` auf.
 
 ??? success "Musterlösung & Erklärung"
     1. Elterntabelle erstellen:
@@ -475,7 +475,7 @@ CREATE TABLE kontakte_fk (
   ```
   Der Standard ohne Angabe ist `ON COMMIT DELETE ROWS`.
 
-- **Selbstlern-Aufgabe:** Worin unterscheidet sich `ON COMMIT DELETE ROWS` von `ON COMMIT PRESERVE ROWS` bei einer Global Temporary Table?
+- **Aufgabe:** Worin unterscheidet sich `ON COMMIT DELETE ROWS` von `ON COMMIT PRESERVE ROWS` bei einer Global Temporary Table?
 
 ??? success "Musterlösung & Erklärung"
     `DELETE ROWS` (Standard) leert die Session-Daten bei jedem `COMMIT`; `PRESERVE ROWS` behält sie für die gesamte Session bis zum Logout.
@@ -491,7 +491,7 @@ CREATE TABLE kontakte_fk (
   ) ON COMMIT DROP DEFINITION;
   ```
 
-- **Selbstlern-Aufgabe:** Welche feste Namenskonvention gilt für Private Temporary Tables in Oracle (seit 18c/23ai/26ai)?
+- **Aufgabe:** Welche feste Namenskonvention gilt für Private Temporary Tables in Oracle (seit 18c/23ai/26ai)?
 
 ??? success "Musterlösung & Erklärung"
     Der Tabellenname **muss** mit `ORA$PTT_` beginnen (z. B. `CREATE PRIVATE TEMPORARY TABLE ora$ptt_tmp (...)`).
@@ -511,7 +511,7 @@ CREATE TABLE kontakte_fk (
   ```
 - **Regel**: Read-only über `ORACLE_LOADER` (unterstützt `SELECT`, **kein** `INSERT`/`UPDATE`/`DELETE` und **keine** Indexes). *(Variante B: reine Syntax- & Exam-Fragen-Übung, da Cloud-Sandboxes keinen OS-Dateizugriff bieten.)*
 
-- **Selbstlern-Aufgabe:** Können Daten in einer External Table (`ORGANIZATION EXTERNAL`) per `INSERT` oder `UPDATE` geändert werden?
+- **Aufgabe:** Können Daten in einer External Table (`ORGANIZATION EXTERNAL`) per `INSERT` oder `UPDATE` geändert werden?
 
 ??? success "Musterlösung & Erklärung"
     **Nein** (standardmässig Read-Only über `SELECT`; DML auf External Tables ist nicht unterstützt).
@@ -535,7 +535,7 @@ CREATE TABLE kontakte_fk (
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um die View `v_dept10` zu erstellen bzw. zu überschreiben, sodass sie nur Mitarbeitende aus `deptno = 10` zeigt:
+- **Aufgabe:** Ersetze `XXX`, um die View `v_dept10` zu erstellen bzw. zu überschreiben, sodass sie nur Mitarbeitende aus `deptno = 10` zeigt:
 ```sql
 CREATE XXX VIEW v_dept10
     AS
@@ -573,7 +573,7 @@ SELECT empno
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Warum erlaubt eine View mit `GROUP BY` oder `DISTINCT` kein `UPDATE` oder `DELETE`?
+- **Aufgabe:** Warum erlaubt eine View mit `GROUP BY` oder `DISTINCT` kein `UPDATE` oder `DELETE`?
 
 ??? success "Musterlösung & Erklärung"
     Oracle kann eine aggregierte oder deduplizierte View-Zeile nicht eindeutig einer einzelnen Basis-Tabellenzeile zuordnen (`ORA-01732`).
@@ -596,7 +596,7 @@ SELECT empno
   ```
   Ein `INSERT INTO dept20_emps VALUES (9001, 'TEST', 2000, 30);` schlägt sofort mit **`ORA-01402`** fehl!
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, damit keine Zeile über `v_dept10_chk` eingefügt oder in eine andere Abteilung verschoben werden kann:
+- **Aufgabe:** Ersetze `XXX`, damit keine Zeile über `v_dept10_chk` eingefügt oder in eine andere Abteilung verschoben werden kann:
 ```sql
 CREATE OR REPLACE VIEW v_dept10_chk
     AS
@@ -640,7 +640,7 @@ XXX CHECK OPTION
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, um sämtliche DML-Operationen auf `v_dept30_ro` vollständig zu verbieten:
+- **Aufgabe:** Ersetze `XXX`, um sämtliche DML-Operationen auf `v_dept30_ro` vollständig zu verbieten:
 ```sql
 CREATE OR REPLACE VIEW v_dept30_ro
     AS
@@ -670,7 +670,7 @@ WITH XXX ONLY
 ### `L157` — View Management & `DROP VIEW` Lab
 - **Lernziel**: Du testest `WITH READ ONLY` und entfernst Views wieder sauber per `DROP VIEW`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L157`](https://chatelao.github.io/sql-schulung/#curriculum/L157)
-- **Selbstlern-Aufgabe**: Lege `v_ro_emp` mit `WITH READ ONLY` auf `my_emp` an, teste `SELECT COUNT(*) FROM v_ro_emp;` und lösche die View anschließend mit `DROP VIEW v_ro_emp;`. *(Optionaler Error-Test: `DELETE FROM v_ro_emp;` liefert `ORA-42399`.)*
+- **Aufgabe**: Lege `v_ro_emp` mit `WITH READ ONLY` auf `my_emp` an, teste `SELECT COUNT(*) FROM v_ro_emp;` und lösche die View anschließend mit `DROP VIEW v_ro_emp;`. *(Optionaler Error-Test: `DELETE FROM v_ro_emp;` liefert `ORA-42399`.)*
 
 ??? success "Musterlösung & Erklärung"
     1. Read-Only-View anlegen:
@@ -720,7 +720,7 @@ WITH XXX ONLY
   ;
   ```
 
-- **Selbstlern-Aufgabe:** Warum entstehen bei einer `SEQUENCE` manchmal Lücken (z. B. `1, 2, 21`)?
+- **Aufgabe:** Warum entstehen bei einer `SEQUENCE` manchmal Lücken (z. B. `1, 2, 21`)?
 
 ??? success "Musterlösung & Erklärung"
     1. Nach einem `ROLLBACK` wird ein bereits bezogener `NEXTVAL` **nicht** zurückgerollt.
@@ -738,7 +738,7 @@ WITH XXX ONLY
   );
   ```
 
-- **Selbstlern-Aufgabe:** Ersetze `XXX`, sodass eigene IDs beim `INSERT` verboten sind und Oracle immer automatisch hochzählt:
+- **Aufgabe:** Ersetze `XXX`, sodass eigene IDs beim `INSERT` verboten sind und Oracle immer automatisch hochzählt:
 ```sql
 CREATE TABLE belege_id (
     beleg_id NUMBER GENERATED XXX AS IDENTITY CONSTRAINT pk_belege PRIMARY KEY
@@ -763,7 +763,7 @@ CREATE TABLE belege_id (
   CREATE INDEX idx_upper_ename ON my_emp(UPPER(ename)) INVISIBLE;
   ```
 
-- **Selbstlern-Aufgabe:** Welche Auswirkung hat `CREATE INDEX idx_emp_upper ON my_emp(UPPER(ename));`?
+- **Aufgabe:** Welche Auswirkung hat `CREATE INDEX idx_emp_upper ON my_emp(UPPER(ename));`?
 
 ??? success "Musterlösung & Erklärung"
     Es ist ein **Function-Based Index**, der Queries mit `WHERE UPPER(ename) = 'SMITH'` beschleunigt (während ein normaler Index auf `ename` durch `UPPER(...)` umgangen würde).
@@ -780,7 +780,7 @@ CREATE TABLE belege_id (
   CREATE PUBLIC SYNONYM dept FOR scott.dept;
   ```
 
-- **Selbstlern-Aufgabe:** Worin unterscheidet sich ein `PRIVATE SYNONYM` von einem `PUBLIC SYNONYM`?
+- **Aufgabe:** Worin unterscheidet sich ein `PRIVATE SYNONYM` von einem `PUBLIC SYNONYM`?
 
 ??? success "Musterlösung & Erklärung"
     Ein `PRIVATE SYNONYM` gehört nur dem eigenen Schema (`CREATE SYNONYM`); ein `PUBLIC SYNONYM` gilt datenbankweit für alle User (erfordert das Systemprivileg `CREATE PUBLIC SYNONYM`).
@@ -794,7 +794,7 @@ CREATE TABLE belege_id (
 - **Studio-Link**: [Tracker `L161`](https://chatelao.github.io/sql-schulung/#curriculum/L161) · [Checkpoint `CP-4` starten ↗](https://chatelao.github.io/sql-schulung/#checkpoints/CP-4)
 - **Erwartetes Niveau**: **75–85 %** gesamt.
 
-- **Selbstlern-Aufgabe:** Absolviere [CP-4 im Interactive Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-4) (22 Fragen + Part B + Part C).
+- **Aufgabe:** Absolviere [CP-4 im Interactive Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-4) (22 Fragen + Part B + Part C).
 
 ??? success "Musterlösung & Erklärung"
     Ziel nach Phase 8: **75–85 %** Gesamtscore über alle 11 Domains.
@@ -803,7 +803,7 @@ CREATE TABLE belege_id (
 - **Lernziel**: Du prüfst dein Verlaufsdiagramm auf GitHub Pages und planst den Endspurt (Phase 9 & 10). *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L162`](https://chatelao.github.io/sql-schulung/#curriculum/L162) · [`CP-4` Reflexion](https://chatelao.github.io/sql-schulung/#checkpoints/CP-4)
 
-- **Selbstlern-Aufgabe:** Prüfe nach `CP-4` insbesondere deine Ergebnisse in den DDL-/DML-Domains (7–9) und bearbeite Part B (Schema Task).
+- **Aufgabe:** Prüfe nach `CP-4` insbesondere deine Ergebnisse in den DDL-/DML-Domains (7–9) und bearbeite Part B (Schema Task).
 
 ??? success "Musterlösung & Erklärung"
     Achte bei Part B auf die korrekte `ON DELETE SET NULL`-Syntax und benannte Constraints.

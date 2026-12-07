@@ -19,7 +19,7 @@
 !!! tip "Anfänger-Regel"
     Schlage während `CP-0` **nichts** nach. Raten ist ausdrücklich erwünscht (erwarteter Score: 10–25 %). So siehst du bis `CP-5` deinen echten Wissenszuwachs.
 
-- **Selbstlern-Aufgabe:** Öffne [CP-0 im Interactive Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0), bearbeite alle 22 Fragen **ohne Nachschlagen** und bewerte in Part C deine Sicherheit (1–5).
+- **Aufgabe:** Öffne [CP-0 im Interactive Studio](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0), bearbeite alle 22 Fragen **ohne Nachschlagen** und bewerte in Part C deine Sicherheit (1–5).
 
 ??? success "Musterlösung & Erklärung"
     Erwartet ist ein ehrlicher Ausgangswert von **10–25 %**. Alle Antworten bleiben bis `CP-5` bewusst gesperrt, damit echte Lernfortschritte messbar bleiben.
@@ -27,7 +27,7 @@
 ### `L002` — Baseline-Reflexion & Zielsetzung
 - **Lernziel**: Du wertest deine Start-Prozentsätze aus und legst dein persönliches Wochenpensum fest. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L002`](https://chatelao.github.io/sql-schulung/#curriculum/L002) · [`CP-0` Reflexion](https://chatelao.github.io/sql-schulung/#checkpoints/CP-0)
-- **Selbstlern-Aufgabe**:
+- **Aufgabe**:
   1. Fülle die 4 Reflexionsfragen direkt unter `CP-0` aus und exportiere deinen Snapshot (`.json`).
   2. Notiere die **2 Domains** mit der größten Differenz zwischen Confidence und Score und wähle im [200-Lektionen-Zeitplan](../getting-started/lesson-schedule.md) `6`, `10` oder `40` Lektionen pro Woche.
 
@@ -49,7 +49,7 @@
 | Zwei Kopien einer Datei laufen auseinander | **Single Source of Truth** für alle Benutzer |
 | Formeln & Daten sind vermischt | Daten liegen getrennt von Abfragen (`SELECT`) |
 
-- **Selbstlern-Aufgabe**: Nenne 2 Probleme, die entstehen, wenn du in einer einzigen Excel-Tabelle zusätzlich den letzten Mitarbeiter der Abteilung `OPERATIONS` löschst.
+- **Aufgabe**: Nenne 2 Probleme, die entstehen, wenn du in einer einzigen Excel-Tabelle zusätzlich den letzten Mitarbeiter der Abteilung `OPERATIONS` löschst.
 
 ??? success "Musterlösung & Erklärung"
     1. **Lösch-Anomalie**: Mit dem letzten Mitarbeiter gehen auch die Abteilungsnummer `40`, der Name `OPERATIONS` und der Standort `BOSTON` verloren. In `SCOTT.DEPT` bleibt `DEPT 40` dagegen erhalten!
@@ -67,7 +67,7 @@
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe**: Prüfe die Datentabelle in [`SCOTT/TIGER`](../schemas/scott-tiger.md): Warum taugt `ENAME` in `SCOTT.EMP` **nicht** als Primary Key, auch wenn aktuell alle 14 Namen verschieden sind?
+- **Aufgabe**: Prüfe die Datentabelle in [`SCOTT/TIGER`](../schemas/scott-tiger.md): Warum taugt `ENAME` in `SCOTT.EMP` **nicht** als Primary Key, auch wenn aktuell alle 14 Namen verschieden sind?
 
 ??? success "Musterlösung & Erklärung"
     Zwei Mitarbeiter können denselben Nachnamen haben (z. B. ein zweiter `SMITH`). Ein Primary Key muss fachlich und technisch dauerhaft eindeutig sein — daher nutzt man eine künstliche Nummer wie `EMPNO`.
@@ -83,7 +83,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe**: Schau in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows): Welche zweite Spalte in `EMP` verweist ebenfalls auf einen Mitarbeiter in derselben Tabelle (`EMPNO`)?
+- **Aufgabe**: Schau in [`SCOTT.EMP`](../schemas/scott-tiger.md#emp-14-rows): Welche zweite Spalte in `EMP` verweist ebenfalls auf einen Mitarbeiter in derselben Tabelle (`EMPNO`)?
 
 ??? success "Musterlösung & Erklärung"
     `MGR` (Manager-ID) verweist auf `EMPNO` des Vorgesetzten (z. B. hat `SMITH` `MGR = 7902`, das ist `FORD`). Nur `KING` hat `MGR = NULL`.
@@ -101,7 +101,7 @@ erDiagram
 
   - `||` (links bei `DEPT`): **genau ein** Department.
   - `o{` (rechts bei `EMP`, der „Krähenfuß“ / Crow's Foot): **null, ein oder viele** Employees.
-- **Selbstlern-Aufgabe**: Im [`HR`-ERD](../schemas/hr-schema.md#entity-relationship-diagram-erd) steht `LOCATIONS ||--o{ DEPARTMENTS`. Was bedeutet das fachlich?
+- **Aufgabe**: Im [`HR`-ERD](../schemas/hr-schema.md#entity-relationship-diagram-erd) steht `LOCATIONS ||--o{ DEPARTMENTS`. Was bedeutet das fachlich?
 
 ??? success "Musterlösung & Erklärung"
     An einem Standort (`LOCATION`) können 0, 1 oder viele Abteilungen (`DEPARTMENTS`) sitzen; jede Abteilung gehört zu einem Standort.
@@ -124,7 +124,7 @@ erDiagram
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die Name (`ename`) und Abteilungsnummer (`deptno`) aller Angestellten in `emp` zeigt:
+- **Aufgabe (Ersetze `XXX`)**: Bilde das ERD `SCOTT.DEPT` → `SCOTT.EMP` auf eine Abfrage ab, die Name (`ename`) und Abteilungsnummer (`deptno`) aller Angestellten in `emp` zeigt:
   ```sql
   SELECT XXX
        , XXX
@@ -152,7 +152,7 @@ erDiagram
 | **DCL** | Data Control Language | `GRANT`, `REVOKE` | **Ja** |
 | **TCL** | Transaction Control Language | `COMMIT`, `ROLLBACK`, `SAVEPOINT` | Steuert Transaktion |
 
-- **Selbstlern-Aufgabe**: Zu welcher Familie gehört `TRUNCATE TABLE` und warum ist das in der Praxis gefährlich?
+- **Aufgabe**: Zu welcher Familie gehört `TRUNCATE TABLE` und warum ist das in der Praxis gefährlich?
 
 ??? success "Musterlösung & Erklärung"
     `TRUNCATE TABLE` gehört zur **DDL** (nicht DML wie `DELETE`!). Es löst ein **implizites `COMMIT`** aus und kann daher nicht mit `ROLLBACK` rückgängig gemacht werden.
@@ -173,7 +173,7 @@ erDiagram
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe analog die Anzahl der Zeilen in `scott.emp` (setze `emp` für `XXX` ein):
+- **Aufgabe (Ersetze `XXX`)**: Prüfe analog die Anzahl der Zeilen in `scott.emp` (setze `emp` für `XXX` ein):
   ```sql
   SELECT COUNT(*)
     FROM scott.XXX
@@ -196,7 +196,7 @@ erDiagram
   DESCRIBE scott.dept;
   ```
   **Erwartete Ausgabe**: 3 Spalten (`DEPTNO`, `DNAME`, `LOC`) samt Datentyp.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Inspiziere die Struktur von `scott.emp` (ersetze `XXX` durch `emp`). Wie viele Spalten besitzt `SCOTT.EMP`?
+- **Aufgabe (Ersetze `XXX`)**: Inspiziere die Struktur von `scott.emp` (ersetze `XXX` durch `emp`). Wie viele Spalten besitzt `SCOTT.EMP`?
   ```sql
   DESCRIBE scott.XXX;
   ```
@@ -217,7 +217,7 @@ erDiagram
   ;
   ```
   **Erwartete Ausgabe**: 4 Zeilen (`10 ACCOUNTING`, `20 RESEARCH`, `30 SALES`, `40 OPERATIONS`).
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Frage alle Daten aus `scott.emp` ab (ersetze `XXX` durch `emp`). Wie viele Zeilen liefert die Query?
+- **Aufgabe (Ersetze `XXX`)**: Frage alle Daten aus `scott.emp` ab (ersetze `XXX` durch `emp`). Wie viele Zeilen liefert die Query?
   ```sql
   SELECT *
     FROM scott.XXX
@@ -247,7 +247,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Repariere den fehlerhaften Tabellen- und Spaltennamen in einer lauffähigen Abfrage auf `scott.emp`:
+- **Aufgabe (Ersetze `XXX`)**: Repariere den fehlerhaften Tabellen- und Spaltennamen in einer lauffähigen Abfrage auf `scott.emp`:
   ```sql
   SELECT XXX
     FROM scott.XXX
@@ -277,7 +277,7 @@ erDiagram
   ;
   ```
   **Erwartete Ausgabe**: 5 Zeilen (`100 Steven King 24000`, `101 Neena Kochhar 17000`, `102 Lex De Haan 17000`, `103 Alexander Hunold 9000`, `104 Bruce Ernst 6000`).
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Ersetze `XXX` durch `departments`:
+- **Aufgabe (Ersetze `XXX`)**: Wie viele Abteilungen stehen in `HR.DEPARTMENTS`? Ersetze `XXX` durch `departments`:
   ```sql
   SELECT *
     FROM hr.XXX
@@ -309,7 +309,7 @@ erDiagram
   ;
   ```
   **Erwartete Ausgabe**: 14 Zeilen, aber nur noch 4 statt 8 Spalten.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus:
+- **Aufgabe (Ersetze `XXX`)**: Gib aus `HR.JOBS` nur `job_id`, `job_title` und `max_salary` aus:
   ```sql
   SELECT XXX
        , XXX
@@ -341,7 +341,7 @@ erDiagram
   ;
   ```
   **Erwartete Ausgabe** (Auszug): `SMITH | 800 | 9600 | 10100`, `KING | 5000 | 60000 | 60500`.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus einen einmaligen Bonus von `500`:
+- **Aufgabe (Ersetze `XXX`)**: Berechne für jeden Mitarbeiter in `scott.emp` das Jahresgehalt (`sal * 12`) plus einen einmaligen Bonus von `500`:
   ```sql
   SELECT ename
        , sal * XXX + XXX AS jahrespaket
@@ -369,7 +369,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Sage für `SMITH` (`sal = 800`) das Ergebnis beider Ausdrücke voraus und setze dann `200` für `XXX` ein:
+- **Aufgabe (Ersetze `XXX`)**: Sage für `SMITH` (`sal = 800`) das Ergebnis beider Ausdrücke voraus und setze dann `200` für `XXX` ein:
   ```sql
   SELECT ename
        , sal + XXX * 12 AS ohne_klammern
@@ -409,7 +409,7 @@ erDiagram
 !!! warning "1Z0-171 Exam Trap"
     `NULL` ist **weder `0` noch ein Leerzeichen**. Jede arithmetische Rechnung (`+`, `-`, `*`, `/`) mit `NULL` ergibt `NULL`!
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Prüfe denselben Effekt in `hr.employees`: Ersetze `XXX` durch `commission_pct` und beobachte, bei welchen Mitarbeitenden das Ergebnis `NULL` wird:
+- **Aufgabe (Ersetze `XXX`)**: Prüfe denselben Effekt in `hr.employees`: Ersetze `XXX` durch `commission_pct` und beobachte, bei welchen Mitarbeitenden das Ergebnis `NULL` wird:
   ```sql
   SELECT first_name
        , last_name
@@ -445,7 +445,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne `sal + comm` in `scott.emp` so, dass `NULL` bei `comm` als `0` gezählt wird:
+- **Aufgabe (Ersetze `XXX`)**: Berechne `sal + comm` in `scott.emp` so, dass `NULL` bei `comm` als `0` gezählt wird:
   ```sql
   SELECT ename
        , sal
@@ -480,7 +480,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Benenne in `scott.emp` die Spalte `ename` mit `mitarbeiter` und `sal * 12` mit `jahres_gehalt` um:
+- **Aufgabe (Ersetze `XXX`)**: Benenne in `scott.emp` die Spalte `ename` mit `mitarbeiter` und `sal * 12` mit `jahres_gehalt` um:
   ```sql
   SELECT ename AS XXX
        , sal * 12 AS XXX
@@ -511,7 +511,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Vergib für `sal * 12` den exakten Spaltentitel `"Jahres Gehalt"` (mit Leerzeichen und Großbuchstaben):
+- **Aufgabe (Ersetze `XXX`)**: Vergib für `sal * 12` den exakten Spaltentitel `"Jahres Gehalt"` (mit Leerzeichen und Großbuchstaben):
   ```sql
   SELECT ename AS "Mitarbeiter"
        , sal * 12 AS "XXX"
@@ -537,7 +537,7 @@ erDiagram
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und prüfe vorab: Was liefert `'Hello ' || NULL || 'World'`? (Tipp: Vergleiche mit `L016a`!)
+- **Aufgabe (Ersetze `XXX`)**: Setze `NULL` für `XXX` ein und prüfe vorab: Was liefert `'Hello ' || NULL || 'World'`? (Tipp: Vergleiche mit `L016a`!)
   ```sql
   SELECT 'Hello ' || XXX || 'World' AS greeting
     FROM dual
@@ -561,7 +561,7 @@ erDiagram
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Erzeuge mit `q'[...]'` für jeden Mitarbeiter in `scott.emp` den Text `Employee's Name: SMITH`:
+- **Aufgabe (Ersetze `XXX`)**: Erzeuge mit `q'[...]'` für jeden Mitarbeiter in `scott.emp` den Text `Employee's Name: SMITH`:
   ```sql
   SELECT q'[Employee's Name: ]' || XXX AS emp_label
     FROM scott.emp
@@ -596,7 +596,7 @@ erDiagram
 !!! warning "1Z0-171 Exam Trap"
     `DISTINCT` gilt immer für die **Kombination aller Spalten** und darf nur **einmal direkt nach `SELECT`** stehen (`SELECT DISTINCT deptno, DISTINCT job` wirft `ORA-00936`).
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal sortiert aus:
+- **Aufgabe (Ersetze `XXX`)**: Gib jede eindeutige Kombination aus `deptno` und `job` in `scott.emp` genau einmal sortiert aus:
   ```sql
   SELECT XXX deptno
        , job
@@ -627,7 +627,7 @@ erDiagram
   ;
   ```
   *(26ai/23ai-Hinweis)*: Oracle 26ai/23ai erlaubt auch `SELECT 24 * 60;`, für `1Z0-171` bleibt `FROM dual` der Prüfungsstandard.
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Berechne mit `DUAL` die Anzahl Stunden einer Woche (`7 * 24`):
+- **Aufgabe (Ersetze `XXX`)**: Berechne mit `DUAL` die Anzahl Stunden einer Woche (`7 * 24`):
   ```sql
   SELECT XXX * 24 AS stunden_pro_woche
     FROM dual

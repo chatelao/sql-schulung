@@ -11,14 +11,14 @@
 ### `L123` — Deine beschreibbare Sandbox einrichten (`my_emp` & `my_dept`)
 - **Lernziel**: Du legst eigene schreibbare Tabellenkopien an, um DML gefahrlos zu üben. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L123`](https://chatelao.github.io/sql-schulung/#curriculum/L123) · [SQL Ref: CREATE TABLE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-TABLE.html)
-- **Setup Schritt 1 (`my_dept` anlegen — Copy-Paste ausführbar)**:
+- **Setup Schritt 1 (`my_dept` anlegen)**:
   ```sql
   CREATE TABLE my_dept AS
   SELECT *
     FROM scott.dept
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Erstelle analog deine schreibbare Sandbox-Kopie `my_emp` von `scott.emp`:
+- **Aufgabe (Ersetze `XXX`)**: Erstelle analog deine schreibbare Sandbox-Kopie `my_emp` von `scott.emp`:
   ```sql
   CREATE TABLE my_emp XXX
   SELECT *
@@ -50,7 +50,7 @@
   VALUES (60, 'DESIGN')
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Füge einen neuen Mitarbeiter (`empno = 9001`, `ename = 'MUSTER'`, `sal = 2500`, `deptno = 10`) in `my_emp` ein:
+- **Aufgabe (Ersetze `XXX`)**: Füge einen neuen Mitarbeiter (`empno = 9001`, `ename = 'MUSTER'`, `sal = 2500`, `deptno = 10`) in `my_emp` ein:
   ```sql
   INSERT INTO my_emp (empno, ename, sal, deptno)
   XXX (9001, 'MUSTER', 2500, 10)
@@ -78,7 +78,7 @@
    WHERE deptno = 20
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Erhöhe das Gehalt in `my_emp` ausschließlich für `deptno = 20` um `10 %` (Multiplikator `1.10`):
+- **Aufgabe (Ersetze `XXX`)**: Erhöhe das Gehalt in `my_emp` ausschließlich für `deptno = 20` um `10 %` (Multiplikator `1.10`):
   ```sql
   UPDATE my_emp
      SET sal = sal * XXX
@@ -99,13 +99,13 @@
 - **Lernziel**: Du löschst Zeilen sicher und verstehst `ORA-02292` bei Foreign-Key-Beziehungen. *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L126`](https://chatelao.github.io/sql-schulung/#curriculum/L126) · [SQL Ref: DELETE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/DELETE.html)
 - **Exam Trap**: Das Löschen einer Parent Row in `DEPT` (z. B. `deptno = 10`), solange noch Child Rows in `EMP` existieren, wirft `ORA-02292: integrity constraint violated - child record found`. *(Hinweis: `my_dept`/`my_emp` aus `CTAS` haben noch keinen FK; in Phase 8 baust du diesen explizit ein.)*
-- **Beispiel (Copy-Paste ausführbar — Testzeile `9001` aus `L124` wieder löschen)**:
+- **Beispiel (Testzeile `9001` aus `L124` wieder löschen)**:
   ```sql
   DELETE FROM my_emp
    WHERE empno = 9001
   ;
   ```
-- **Selbstlern-Aufgabe**: Warum scheitert `DELETE FROM scott.dept WHERE deptno = 10;` mit `ORA-02292`, wenn ein Foreign Key aus `scott.emp` existiert?
+- **Aufgabe**: Warum scheitert `DELETE FROM scott.dept WHERE deptno = 10;` mit `ORA-02292`, wenn ein Foreign Key aus `scott.emp` existiert?
 
 ??? success "Musterlösung & Erklärung"
     `ORA-02292` (*integrity constraint violated - child record found*): Solange noch Mitarbeitende auf `deptno = 10` verweisen, verhindert Oracle ohne `ON DELETE CASCADE`/`SET NULL` das Löschen.
@@ -117,7 +117,7 @@
 ### `L127` — `INSERT INTO ... SELECT`
 - **Lernziel**: Du überträgst Zeilen aus einer Abfrage direkt in eine Zieltabelle. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L127`](https://chatelao.github.io/sql-schulung/#curriculum/L127)
-- **Beispiel (Copy-Paste ausführbar — lädt Abteilung `60` aus `hr.employees` in `my_emp`)**:
+- **Beispiel (lädt Abteilung `60` aus `hr.employees` in `my_emp`)**:
   ```sql
   INSERT INTO my_emp (empno, ename, job, sal, deptno)
   SELECT employee_id
@@ -129,7 +129,7 @@
    WHERE department_id = 60
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Lege zuerst `high_earners` an und kopiere dann alle Zeilen aus `scott.emp` mit `sal >= 3000`:
+- **Aufgabe (Ersetze `XXX`)**: Lege zuerst `high_earners` an und kopiere dann alle Zeilen aus `scott.emp` mit `sal >= 3000`:
   ```sql
   CREATE TABLE high_earners (
       empno NUMBER(4)
@@ -162,14 +162,14 @@
 ### `L128a` — Correlated `UPDATE`
 - **Lernziel**: Du aktualisierst Zeilen in einer Tabelle dynamisch anhand von Werten derselben oder einer zweiten Tabelle. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L128`](https://chatelao.github.io/sql-schulung/#curriculum/L128) · [SQL Ref: UPDATE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/UPDATE.html)
-- **Beispiel (Copy-Paste ausführbar — setzt `CLERK`-Gehalt in `my_emp` auf das Abteilungsmaximum)**:
+- **Beispiel (setzt `CLERK`-Gehalt in `my_emp` auf das Abteilungsmaximum)**:
   ```sql
   UPDATE my_emp e
      SET sal = (SELECT MAX(sal) FROM my_emp m WHERE m.deptno = e.deptno)
    WHERE job = 'CLERK'
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze in `my_emp` das Gehalt von `SMITH` auf das Durchschnittsgehalt der `DEPT 10`:
+- **Aufgabe (Ersetze `XXX`)**: Setze in `my_emp` das Gehalt von `SMITH` auf das Durchschnittsgehalt der `DEPT 10`:
   ```sql
   UPDATE my_emp
      SET sal = (SELECT XXX FROM scott.emp WHERE deptno = 10)
@@ -189,13 +189,13 @@
 ### `L128b` — Correlated `DELETE`
 - **Lernziel**: Du löschst Zeilen gezielt über eine korrelierte `NOT EXISTS`- oder `EXISTS`-Bedingung. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L128`](https://chatelao.github.io/sql-schulung/#curriculum/L128) · [SQL Ref: DELETE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/DELETE.html)
-- **Beispiel (Copy-Paste ausführbar — entfernt leere Abteilungen aus `my_dept`)**:
+- **Beispiel (entfernt leere Abteilungen aus `my_dept`)**:
   ```sql
   DELETE FROM my_dept d
    WHERE NOT EXISTS (SELECT 1 FROM my_emp e WHERE e.deptno = d.deptno)
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Lösche aus `my_emp` alle Zeilen, deren `empno` inzwischen nicht mehr in `scott.emp` existiert (z. B. zuvor ergänzte HR-Zeilen):
+- **Aufgabe (Ersetze `XXX`)**: Lösche aus `my_emp` alle Zeilen, deren `empno` inzwischen nicht mehr in `scott.emp` existiert (z. B. zuvor ergänzte HR-Zeilen):
   ```sql
   DELETE FROM my_emp m
    WHERE XXX (SELECT 1 FROM scott.emp s WHERE s.empno = m.empno)
@@ -217,7 +217,7 @@
 ### `L129` — Unconditional `INSERT ALL`
 - **Lernziel**: Du schreibst eine Quellzeile gleichzeitig in mehrere Zieltabellen. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L129`](https://chatelao.github.io/sql-schulung/#curriculum/L129) · [SQL Ref: INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INSERT.html)
-- **Vorbereitung (Zieltabellen anlegen — jeweils per Copy-Paste ausführbar)**:
+- **Vorbereitung (Zieltabellen anlegen)**:
   ```sql
   CREATE TABLE emp_audit (
       empno      NUMBER(4)
@@ -236,7 +236,7 @@
    WHERE sal >= 2500
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze beim zweiten `INTO`-Zweig das Schlüsselwort `INTO`, sodass alle Angestellten der `deptno = 10` in beide Tabellen geschrieben werden:
+- **Aufgabe (Ersetze `XXX`)**: Ergänze beim zweiten `INTO`-Zweig das Schlüsselwort `INTO`, sodass alle Angestellten der `deptno = 10` in beide Tabellen geschrieben werden:
   ```sql
   INSERT ALL
     INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
@@ -266,7 +266,7 @@
 - **Lernziel**: Du verteilst Zeilen mit bedingtem `INSERT ALL`, sodass eine Zeile alle passenden Zieltabellen zugleich erreicht. *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L130`](https://chatelao.github.io/sql-schulung/#curriculum/L130) · [SQL Ref: INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INSERT.html)
 - **Regel**: `INSERT ALL` prüft **jede `WHEN`**-Klausel unabhängig — eine Zeile mit `sal = 5000` erfüllt sowohl `sal >= 3000` als auch `sal >= 1000` und landet in *beiden* Tabellen!
-- **Beispiel (Copy-Paste ausführbar auf `high_earners` & `emp_audit`)**:
+- **Beispiel (auf `high_earners` & `emp_audit`)**:
   ```sql
   INSERT ALL
     WHEN sal >= 3000 THEN INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
@@ -277,7 +277,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe**: Warum werden im Beispiel oben für `KING` (`sal = 5000`) Einträge in **beiden** Tabellen (`high_earners` und `emp_audit`) erzeugt?
+- **Aufgabe**: Warum werden im Beispiel oben für `KING` (`sal = 5000`) Einträge in **beiden** Tabellen (`high_earners` und `emp_audit`) erzeugt?
 
 ??? success "Musterlösung & Erklärung"
     `INSERT ALL` wertet **alle** `WHEN`-Bedingungen unabhängig aus und bricht nach dem ersten Treffer *nicht* ab (`5000 >= 3000` und `5000 >= 2000` sind beide wahr).
@@ -286,7 +286,7 @@
 - **Lernziel**: Du trennst Datenströme exklusiv mit `INSERT FIRST` (Stopp beim ersten passenden `WHEN`). *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L130`](https://chatelao.github.io/sql-schulung/#curriculum/L130) · [SQL Ref: INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/INSERT.html)
 - **Regel**: `INSERT FIRST` stoppt beim **ersten zutreffenden `WHEN`** (optional mit `ELSE`).
-- **Beispiel (Copy-Paste ausführbar — Personen mit `sal >= 3000` gehen *nur* in `high_earners`, übrige `>= 2000` *nur* in `emp_audit`)**:
+- **Beispiel (Personen mit `sal >= 3000` gehen *nur* in `high_earners`, übrige `>= 2000` *nur* in `emp_audit`)**:
   ```sql
   INSERT FIRST
     WHEN sal >= 3000 THEN INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
@@ -297,7 +297,7 @@
     FROM scott.emp
   ;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Ergänze das Schlüsselwort für den Ersttreffer-Stopp bei einem exklusiven `WHEN`/`ELSE`-Insert (nach Anlage der Tabellen `tier_top` und `tier_rest` in `L132`):
+- **Aufgabe (Ersetze `XXX`)**: Ergänze das Schlüsselwort für den Ersttreffer-Stopp bei einem exklusiven `WHEN`/`ELSE`-Insert (nach Anlage der Tabellen `tier_top` und `tier_rest` in `L132`):
   ```sql
   INSERT XXX
     WHEN sal >= 3000 THEN INTO high_earners (empno, ename, sal) VALUES (empno, ename, sal)
@@ -325,7 +325,7 @@
 ### `L131` — Das `MERGE` Statement (Upsert)
 - **Lernziel**: Du kombinierst `UPDATE`, `DELETE` und `INSERT` atomar in einem `MERGE`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L131`](https://chatelao.github.io/sql-schulung/#curriculum/L131) · [SQL Ref: MERGE](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/MERGE.html)
-- **Beispiel (Copy-Paste ausführbar)**:
+- **Beispiel**:
   ```sql
   MERGE INTO my_emp tgt
   USING scott.emp src ON (tgt.empno = src.empno)
@@ -341,7 +341,7 @@
 !!! warning "1Z0-171 Exam Trap"
     `DELETE WHERE` innerhalb eines `MERGE` löscht ausschließlich Zeilen, die in genau diesem `MERGE` **gematcht und aktualisiert** wurden (ausgewertet anhand ihrer *neuen* Werte nach dem `UPDATE`).
 
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Vervollständige das `MERGE`-Statement (Update bei Match, sonst Insert):
+- **Aufgabe (Ersetze `XXX`)**: Vervollständige das `MERGE`-Statement (Update bei Match, sonst Insert):
   ```sql
   MERGE INTO my_emp t
   USING scott.emp s ON (t.empno = s.empno)
@@ -379,7 +379,7 @@
     , sal   NUMBER(7,2)
   );
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Verteile `SCOTT.EMP` per `INSERT FIRST`: `sal >= 3000` in `tier_top`, den Rest in `tier_rest` (erwartet: 3 in `tier_top`, 11 in `tier_rest`):
+- **Aufgabe (Ersetze `XXX`)**: Verteile `SCOTT.EMP` per `INSERT FIRST`: `sal >= 3000` in `tier_top`, den Rest in `tier_rest` (erwartet: 3 in `tier_top`, 11 in `tier_rest`):
   ```sql
   INSERT FIRST
     WHEN sal >= XXX THEN INTO tier_top  VALUES (empno, ename, sal)
@@ -421,7 +421,7 @@
   ```sql
   COMMIT;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Welcher TCL-Befehl beendet die aktuelle Transaktion und schreibt alle offenen Änderungen endgültig in die Datenbank?
+- **Aufgabe (Ersetze `XXX`)**: Welcher TCL-Befehl beendet die aktuelle Transaktion und schreibt alle offenen Änderungen endgültig in die Datenbank?
   ```sql
   XXX;
   ```
@@ -445,7 +445,7 @@
   ```sql
   ROLLBACK;
   ```
-- **Selbstlern-Aufgabe (Ersetze `XXX`)**: Setze den Befehl ein, der alle offenen DML-Befehle seit dem letzten `COMMIT` verwirft:
+- **Aufgabe (Ersetze `XXX`)**: Setze den Befehl ein, der alle offenen DML-Befehle seit dem letzten `COMMIT` verwirft:
   ```sql
   XXX;
   ```
@@ -480,7 +480,7 @@
   ```sql
   ROLLBACK TO SAVEPOINT sp_raise;
   ```
-- **Selbstlern-Aufgabe**: Was ist der Zustand deiner Transaktion direkt nach `ROLLBACK TO SAVEPOINT sp_raise;` (vor einem `COMMIT`)?
+- **Aufgabe**: Was ist der Zustand deiner Transaktion direkt nach `ROLLBACK TO SAVEPOINT sp_raise;` (vor einem `COMMIT`)?
 
 ??? success "Musterlösung & Erklärung"
     Das `DELETE` ist rückgängig gemacht, das `UPDATE` vor `sp_raise` bleibt **uncommitted** bestehen! Die Transaktion läuft also weiter bis `COMMIT` oder vollständigem `ROLLBACK`.
@@ -490,14 +490,14 @@
 - **Studio-Link**: [Tracker `L134`](https://chatelao.github.io/sql-schulung/#curriculum/L134) · [SQL Ref: ROLLBACK](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/ROLLBACK.html)
 - **Auto-`COMMIT`**: Jedes DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`), jedes DCL (`GRANT`, `REVOKE`), reguläres `EXIT` aus `sqlplus`.
 - **Auto-`ROLLBACK`**: Verbindungsabbruch, Session-Absturz, explizites `ROLLBACK`.
-- **Beispiel (Copy-Paste — prüfe vor einem DDL immer offene Änderungen!)**:
+- **Beispiel (prüfe vor einem DDL immer offene Änderungen!)**:
   ```sql
   CREATE TABLE tx_demo_marker (
       id NUMBER
   );
   ```
   Dieses `CREATE TABLE` löst sowohl **vor** als auch **nach** der Ausführung ein implizites `COMMIT` aus!
-- **Selbstlern-Aufgabe:** Nenne zwei Ereignisse, die ein **implizites `COMMIT`** auslösen.
+- **Aufgabe:** Nenne zwei Ereignisse, die ein **implizites `COMMIT`** auslösen.
 
 ??? success "Musterlösung & Erklärung"
     1. Jedes **DDL**-Statement (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`).
@@ -506,7 +506,7 @@
 ### `L135` — Read Consistency (Readers Never Block Writers)
 - **Lernziel**: Du verstehst Oracles Undo-basiertes Snapshot-Modell für parallele Sessions. *(Bloom: Verstehen)*
 - **Studio-Link**: [Tracker `L135`](https://chatelao.github.io/sql-schulung/#curriculum/L135)
-- **Beispiel (Session 2 liest parallel aus `my_emp` — Copy-Paste ausführbar)**:
+- **Beispiel (Session 2 liest parallel aus `my_emp`)**:
   ```sql
   SELECT empno
        , ename
@@ -515,7 +515,7 @@
    WHERE empno = 7369
   ;
   ```
-- **Selbstlern-Aufgabe:** Session 1 führt `UPDATE my_emp SET sal = 9999 WHERE empno = 7369;` ohne `COMMIT` aus. Was sieht Session 2 bei `SELECT sal`?
+- **Aufgabe:** Session 1 führt `UPDATE my_emp SET sal = 9999 WHERE empno = 7369;` ohne `COMMIT` aus. Was sieht Session 2 bei `SELECT sal`?
 
 ??? success "Musterlösung & Erklärung"
     Session 2 sieht weiterhin den **alten Wert** (`800` bzw. den letzten committeten Wert) — Oracle garantiert *Read Consistency* („Readers never block writers“).
@@ -523,7 +523,7 @@
 ### `L136` — Row-Level Locking & `SELECT ... FOR UPDATE`
 - **Lernziel**: Du weißt, dass Oracle nur geänderte Zeilen sperrt, und nutzt `FOR UPDATE [NOWAIT | WAIT n | SKIP LOCKED]`. *(Bloom: Anwenden)*
 - **Studio-Link**: [Tracker `L136`](https://chatelao.github.io/sql-schulung/#curriculum/L136) · [SQL Ref: SELECT (FOR UPDATE)](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html)
-- **Beispiel (Copy-Paste ausführbar — sperrt Zeilen von `DEPT 10` exklusiv bis `COMMIT`/`ROLLBACK`)**:
+- **Beispiel (sperrt Zeilen von `DEPT 10` exklusiv bis `COMMIT`/`ROLLBACK`)**:
   ```sql
   SELECT empno
        , ename
@@ -533,7 +533,7 @@
      FOR UPDATE NOWAIT
   ;
   ```
-- **Selbstlern-Aufgabe:** Was passiert, wenn Session 2 dieselbe Query mit `FOR UPDATE NOWAIT` absetzt, solange Session 1 noch kein `COMMIT`/`ROLLBACK` ausgeführt hat?
+- **Aufgabe:** Was passiert, wenn Session 2 dieselbe Query mit `FOR UPDATE NOWAIT` absetzt, solange Session 1 noch kein `COMMIT`/`ROLLBACK` ausgeführt hat?
 
 ??? success "Musterlösung & Erklärung"
     Es bricht in Session 2 **sofort mit `ORA-00054: resource busy and acquire with NOWAIT specified`** ab, statt endlos auf die Freigabe des Row Locks zu warten.
@@ -550,7 +550,7 @@
 | **3** | — | `UPDATE my_emp SET sal = 1111 WHERE empno = 7369;` | **Blockiert / wartet**, bis Session 1 entscheidet |
 | **4** | `COMMIT;` | *(läuft sofort weiter)* | Erst nach `COMMIT` wird Session 2 entsperrt |
 
-- **Selbstlern-Aufgabe:** Führe das Two-Session-Drehbuch in zwei Tabs (oder im Hybrid-Paar) durch und beobachte, wann der Lock in Session 2 freigegeben wird.
+- **Aufgabe:** Führe das Two-Session-Drehbuch in zwei Tabs (oder im Hybrid-Paar) durch und beobachte, wann der Lock in Session 2 freigegeben wird.
 
 ??? success "Musterlösung & Erklärung"
     Session 2 hängt genau so lange, bis Session 1 `COMMIT` oder `ROLLBACK` ausführt — erst dann wird das `UPDATE` in Session 2 ausgeführt.
