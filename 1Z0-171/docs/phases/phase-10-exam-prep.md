@@ -143,16 +143,40 @@ flowchart LR
 *Alt-Text: Drei-Phasen-Zeitstrategie für die 90-minütige 1Z0-171-Prüfung mit 60 Fragen.*
 
 ```mermaid
+---
+config:
+  quadrantChart:
+    chartWidth: 640
+    chartHeight: 480
+    titleFontSize: 18
+    xAxisLabelFontSize: 15
+    yAxisLabelFontSize: 15
+    quadrantLabelFontSize: 15
+  themeVariables:
+    quadrant1Fill: "rgba(46, 125, 50, 0.14)"
+    quadrant2Fill: "rgba(211, 47, 47, 0.15)"
+    quadrant3Fill: "rgba(245, 124, 0, 0.14)"
+    quadrant4Fill: "rgba(2, 136, 209, 0.14)"
+    quadrantInternalBorderStrokeFill: "rgba(128, 128, 148, 0.45)"
+    quadrantExternalBorderStrokeFill: "rgba(128, 128, 148, 0.65)"
+---
 quadrantChart
     title Blind-Spot-Matrix (Confidence vs. Checkpoint-Score)
     x-axis "Niedriger Score" --> "Hoher Score"
     y-axis "Niedrige Sicherheit" --> "Hohe Sicherheit"
-    quadrant-1 "Zielzustand: sicher & korrekt"
-    quadrant-2 "BLIND SPOT: hohe Sicherheit, niedriger Score!"
-    quadrant-3 "Bekannte Lücke: gezielt lernen"
-    quadrant-4 "Unterschätzt: mehr Routine als gedacht"
+    quadrant-1 "Zielzustand"
+    quadrant-2 "BLIND SPOT (Prio 1)"
+    quadrant-3 "Bekannte Lücke"
+    quadrant-4 "Unterschätzt"
 ```
 *Alt-Text: Vier-Quadranten-Matrix zur Identifikation gefährlicher Blind Spots (hohe Selbsteinschätzung bei niedrigem Score).*
+
+| Quadrant | Konstellation | Handlungsempfehlung |
+| :--- | :--- | :--- |
+| **BLIND SPOT** *(Prio&nbsp;1)* | Hohe Sicherheit, niedriger Score | Gefährlichste Exam Traps — zuerst analysieren und gezielt drillen |
+| **Zielzustand** | Hohe Sicherheit, hoher Score | Sicher & korrekt — prüfungsbereit |
+| **Bekannte Lücke** | Niedrige Sicherheit, niedriger Score | Gezielt nachlernen und Wissenslücken schliessen |
+| **Unterschätzt** | Niedrige Sicherheit, hoher Score | Mehr Routine als gedacht — Sicherheit durch Übung festigen |
 
 ```mermaid
 flowchart LR
